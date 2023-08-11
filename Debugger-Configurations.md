@@ -50,7 +50,16 @@ Process 62497 stopped
 (lldb)
 ```
 
-Within `lldb-vscode`, we can replicate this functionality by using [initCommands](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#launch-configuration-settings):
+Within `lldb-vscode`, we can replicate this functionality by using [initCommands](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#launch-configuration-settings).
+
+Add this to your shell startup file (`.bashrc`, `.zshrc`, `config.fish`, ...):
+
+```sh
+mkdir -p ~/.local/lib
+ln -sf $(rustc --print sysroot)/lib/rustlib ~/.local/lib/rustlib
+```
+
+Then update your `~/.config/helix/languages.toml`:
 
 ```toml
 [[language]]
@@ -65,7 +74,7 @@ command = "lldb-vscode"
 name = "binary"
 request = "launch"
 completion = [ { name = "binary", completion = "filename" } ]
-args = { program = "{0}", initCommands = [ "command script import /opt/homebrew/Cellar/rust/1.71.0/lib/rustlib/etc/lldb_lookup.py", "command source -s 0 /opt/homebrew/Cellar/rust/1.71.0/lib/rustlib/etc/lldb_commands" ] }
+args = { program = "{0}", initCommands = [ "command script import /path/to/your/home/.local/lib/rustlib/etc/lldb_lookup.py", "command source -s 0 /path/to/your/home/.local/lib/rustlib/etc/lldb_commands" ] }
 ```
 
 # Codelldb [![GitHub release (latest by date)](https://img.shields.io/github/v/release/vadimcn/vscode-lldb)](https://github.com/vadimcn/vscode-lldb/releases/)
