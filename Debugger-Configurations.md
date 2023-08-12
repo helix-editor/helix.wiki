@@ -7,7 +7,7 @@ This page can provide additional debugger configurations beyond [the ones shippe
 ### macOS users
 
 1. Install LLVM: `brew install llvm`
-2. Add `/usr/local/opt/llvm/bin` your PATH, usually in your ~/.bashrc or .zshrc file.
+2. Add `$(brew --prefix)/opt/llvm/bin` your PATH, usually in your ~/.bashrc or .zshrc file.
 3. Restart your shell
 
 ## Configure
@@ -16,7 +16,8 @@ This page can provide additional debugger configurations beyond [the ones shippe
 Helix supports debugging Rust, by default, with [`lldb-vscode`](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode), which is part of `llvm/lldb`.
 However, there is an issue where [string variables are displayed as memory addresses instead of their actual values](https://github.com/helix-editor/helix/issues/7007).
 
-To resolve this, [rust-lldb](https://github.com/rust-lang/rust/blob/master/src/etc/rust-lldb) provides a solution by executing specific lldb commands before loading the program:
+To resolve this, [rust-lldb](https://github.com/rust-lang/rust/blob/master/src/etc/rust-lldb) provides a solution by executing specific lldb commands before loading the program  
+(your paths may be different depending on your rust installation):
 
 ```sh
 $ rust-lldb target/debug/hello_cargo
@@ -52,12 +53,24 @@ Process 62497 stopped
 
 Within `lldb-vscode`, we can replicate this functionality by using [initCommands](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#launch-configuration-settings).
 
-Add this to your shell startup file (`.bashrc`, `.zshrc`, `config.fish`, ...):
+Save the following python snipped as `/usr/local/etc/lldb_vscode_rustc_primer.py` (create the directory if it doesn't exist yet):
 
-```sh
-mkdir -p ~/.local/lib
-ln -sf $(rustc --print sysroot)/lib/rustlib ~/.local/lib/rustlib
+```python
+import subprocess
+import pathlib
+import lldb
+
+# determine the sysroot for the active rust interpreter
+rustlib_etc = pathlib.Path(subprocess.getoutput('rustc --print sysroot')) / 'lib' / 'rustlib' / 'etc'
+if not rustlib_etc.exists():
+    raise RuntimeError('Unable to determine rustc sysroot')
+
+# load lldb_lookup.py and execute lldb_commands with the correct path
+lldb.debugger.HandleCommand(f"""command script import "{rustlib_etc / 'lldb_lookup.py'}" """)
+lldb.debugger.HandleCommand(f"""command source -s 0 "{rustlib_etc / 'lldb_commands'}" """)
 ```
+
+This script will take care of finding your active rust installation and execute the lldb setup scripts the same way rust-lldb would.
 
 Then update your `~/.config/helix/languages.toml`:
 
@@ -74,7 +87,7 @@ command = "lldb-vscode"
 name = "binary"
 request = "launch"
 completion = [ { name = "binary", completion = "filename" } ]
-args = { program = "{0}", initCommands = [ "command script import /path/to/your/home/.local/lib/rustlib/etc/lldb_lookup.py", "command source -s 0 /path/to/your/home/.local/lib/rustlib/etc/lldb_commands" ] }
+args = { program = "{0}", initCommands = [ "command script import /usr/local/etc/lldb_vscode_rustc_primer.py" ] }
 ```
 
 # Codelldb [![GitHub release (latest by date)](https://img.shields.io/github/v/release/vadimcn/vscode-lldb)](https://github.com/vadimcn/vscode-lldb/releases/)
