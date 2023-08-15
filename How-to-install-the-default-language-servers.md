@@ -68,6 +68,26 @@ https://github.com/vito/bass/releases/latest
 
 Bass's language server is built in to the `bass` command as `bass --lsp`. See the [Guide](https://bass-lang.org/guide.html#getting-started) for more info.
 
+## Bicep
+
+https://github.com/Azure/bicep/releases/latest
+
+The Bicep language server is published separately as a Windows package.
+Download the bicep-langserver.zip from the releases page.
+
+To run this under Linux/WSL you will need to install the `dotnet` runtime [for your OS](https://learn.microsoft.com/en-nz/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website).
+ 
+Unzip this in a directory of your choosing for example `/home/myUser/.cache/`. 
+Create the following bash script somewhere in your `$PATH`:
+
+`/usr/local/bin/bicep-langserver`
+
+```shell
+#!/usr/bin/env bash
+
+exec dotnet /home/myUser/.cache/bicep-langserver/Bicep.LangServer.dll
+```
+
 ## BQN
 
 bqnlsp: https://git.sr.ht/~detegr/bqnlsp, which depends on:
