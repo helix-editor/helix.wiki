@@ -918,15 +918,24 @@ For integration with `.js` and `.ts` files, see https://www.npmjs.com/package/ty
 
 https://taplo.tamasfe.dev/
 
+The NPM versions of taplo does not contain the language server at this time
 The `full` version (with the language server) can be downloaded from:
 
 `binaries`: [taplo releases](https://github.com/tamasfe/taplo/releases)
+
+or installed with:
 
 `cargo`:
 ```sh
 cargo install taplo-cli --locked --features lsp
 ```
-** The NPM versions of taplo does not contain the language server at this time
+
+`languages.toml`:
+```toml
+[[language]]
+name = "toml"
+formatter = { command = "taplo", args = ["fmt", "-"] }
+```
 
 Run `taplo lsp --help` for more info.
 
