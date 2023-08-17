@@ -17,6 +17,31 @@ language-servers = ["example"]
 ```
 Much of this information was originally sourced from [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md), thanks to those authors!
 
+## Ansible
+```sh
+npm install -g @ansible/ansible-language-server
+```
+`ansible-lint` is a welcome addition, install it (via system package or other means) for a better experience.
+
+Sample settings in `languages.toml`. You’ll need to add ansible-language-server to yaml. 
+
+```toml
+# add in file
+[language-server.ansible-language-server]
+command = "ansible-language-server"
+args = ["--stdio"]
+
+# update language-servers line like below
+[[language]]
+name = "yaml"
+scope = "source.yaml"
+file-types = ["yml", "yaml"]
+roots = []
+indent = { tab-width = 2, unit = "  " }
+language-servers = [ "yaml-language-server", "ansible-language-server" ]
+injection-regex = "yml|yaml"
+```
+
 ## Astro
 
 
