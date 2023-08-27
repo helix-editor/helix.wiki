@@ -536,6 +536,24 @@ It is built via gradle and developed on GitHub.
 Source and additional description:
 https://github.com/fwcd/kotlin-language-server
 
+## LaTex
+
+[TexLab](https://github.com/latex-lsp/texlab): A cross-platform implementation of the [Language Server Protocol](https://microsoft.github.io/language-server-protocol) providing rich cross-editing support for the [LaTeX](https://www.latex-project.org/) typesetting system.
+
+Add the following to your languages.toml to enable build on save:
+
+```toml
+[[language]]
+name = "latex"
+
+# If this doesn't work, you might be on a older release version which handles this differently.
+# Try using [language.config.texlab.build] instead of [language-server.texlab.config.texlab.build]
+[language-server.texlab.config.texlab.build]
+onSave = true
+```
+
+TexLab can be further configured to jump to your current location in the pdf following the build, among other useful things. For all available options, see the [TexLab wiki](https://github.com/latex-lsp/texlab/wiki/Configuration). Everything under the `texlab` key goes under `language-server.texlab.config.texlab` (or possibly `language.config.texlab` on older releases). For instance, setting the `texlab.build.onSave` property to `true` (as per the the [TexLab wiki](https://github.com/latex-lsp/texlab/wiki/Configuration#texlabbuildonsave)) is achieved with the above `languages.toml`.
+
 ## Lean 3
 
 https://github.com/leanprover/lean-client-js/tree/master/lean-language-server
