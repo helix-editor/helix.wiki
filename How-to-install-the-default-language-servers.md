@@ -552,7 +552,7 @@ name = "latex"
 onSave = true
 ```
 
-TexLab can be further configured to jump to your current location in the pdf following the build, among other useful things. For all available options, see the [TexLab wiki](https://github.com/latex-lsp/texlab/wiki/Configuration). Everything under the `texlab` key goes under `language-server.texlab.config.texlab` (or possibly `language.config.texlab` on older releases). For instance, setting the `texlab.build.onSave` property to `true` (as per the the [TexLab wiki](https://github.com/latex-lsp/texlab/wiki/Configuration#texlabbuildonsave)) is achieved with the above `languages.toml`.
+TexLab can be further configured to jump to your current location in the pdf following the build, among other useful things. For all available options, see the [TexLab wiki](https://github.com/latex-lsp/texlab/wiki/Configuration). Everything under the `texlab` key goes under `language-server.texlab.config.texlab` (or possibly `language.config.texlab` on older releases). For instance, setting the `texlab.build.onSave` property to `true` (as per the [TexLab wiki](https://github.com/latex-lsp/texlab/wiki/Configuration#texlabbuildonsave)) is achieved with the above `languages.toml`.
 
 ## Lean 3
 
