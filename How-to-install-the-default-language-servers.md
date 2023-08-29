@@ -54,15 +54,13 @@ npm install -g @astrojs/language-server
 Sample settings in `languages.toml`
 
 ```toml
-[language-server.astro]
-command = "astro-ls"
-args = ["--stdio"]
-config.typescript.tsdk = "/usr/local/lib/node_modules/typescript/lib"
-config.environment = "node"
-
 [[language]]
 name = "astro"
-language-servers = [ "astro" ]
+scope = "source.astro"
+file-types = ["astro"]
+auto-format = true
+language-server = { command = "astro-ls", args = ["--stdio"]}
+config = {typescript = {tsdk = "/Users/user/.bun/install/global/node_modules/typescript/lib"}, environment = "node"}
 ```
 
 Please note that a valid `config.typescript.tsdk` path must be passed to the LSP config. You will need `typescript` installed. If you have `typescript` installed globally you can find where by running `npm list -g | head -1`.
