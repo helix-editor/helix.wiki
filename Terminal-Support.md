@@ -5,6 +5,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Alacritty]| ✅           | ✅              | ✅               | 🆗 (partial)        | ❌                         |
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
+|[foot]     | ✅           | ✅              | ✅               | ❌                  | ✅                         |
 
 [Focus Events]: #focus-events
 [Bracketed Paste]: #bracketed-paste
