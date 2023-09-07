@@ -15,6 +15,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 [Alacritty]: #alacritty
 [Kitty]: #kitty
 [Wezterm]: #wezterm
+[foot]: #foot
 
 ## Unsupported Terminals
 
@@ -84,6 +85,10 @@ The enhanced keyboard protocol must be explicitly enabled in WezTerm. See https:
 ## Wezterm
 
 [Wezterm](https://wezfurlong.org/wezterm/) was tested using version 20220807-113146-c2fee766 on 2022-08-11.
+
+## foot
+
+[foot](https://codeberg.org/dnkl/foot) was tested using version 1.15.3 on 2023-09-07.
 
 # Unsupported Terminals
 
