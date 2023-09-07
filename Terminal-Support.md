@@ -64,7 +64,7 @@ Some terminals support [Kitty's extended underlines.](https://sw.kovidgoyal.net/
 
 Some terminals support [Kitty's progressive keyboard enhancement protocol.](https://sw.kovidgoyal.net/kitty/keyboard-protocol/). The enhanced keyboard protocol disambiguates the escape sequences for some keyboard events that are impossible to tell apart by default. For example the `C-i` key combination sends the same escape sequences to Helix as the Tab key and `C-backspace` sends the same escape sequences as `C-h`.
 
-You can check if the enhanced keyboard protocol is supported by your terminal emulator and Helix by checking the [log file] when running in verbose mode with `hx -vv`. Helix versions with enhanced keyboard protocol support will print a debug line on start-up saying either "The enhanced keyboard protocol is supported on this terminal" or "The enhanced keyboard protocol is not supported on this terminal". If neither of those lines exist, you should use a newer version of Helix.
+You can check if the enhanced keyboard protocol is supported by your terminal emulator and Helix by checking the [log file] when running in verbose mode with `hx -vv`. Helix versions with enhanced keyboard protocol support will print a debug line on start-up saying either "The keyboard enhancement protocol is supported in this terminal" or "The keyboard enhancement protocol is not supported in this terminal". If neither of those lines exist, you should use a newer version of Helix.
 
 The enhanced keyboard protocol must be explicitly enabled in WezTerm. See https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol.
 
