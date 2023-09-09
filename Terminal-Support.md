@@ -2,7 +2,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 
 |           |[Focus Events]|[Bracketed Paste]|[Set OS Clipboard]|[Extended Underlines]|[Enhanced Keyboard Protocol]|
 |-----------|--------------|-----------------|------------------|---------------------|----------------------------|
-|[Alacritty]| ✅           | ✅              | ✅               | 🆗 (partial)        | ❌ ([alacritty#7125](https://github.com/alacritty/alacritty/pull/7125)) |
+|[Alacritty]| ✅           | ✅              | ✅               | ✅         | ❌ ([alacritty#7125](https://github.com/alacritty/alacritty/pull/7125)) |
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[foot]     | ✅           | ✅              | ✅               | ❌                  | ✅                         |
