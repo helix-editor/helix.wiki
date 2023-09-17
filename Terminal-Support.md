@@ -6,6 +6,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[foot]     | ✅           | ✅              | ✅               | ❌                  | ✅                         |
+|[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 
 [Focus Events]: #focus-events
 [Bracketed Paste]: #bracketed-paste
@@ -16,6 +17,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 [Kitty]: #kitty
 [Wezterm]: #wezterm
 [foot]: #foot
+[Rio]: #rio
 
 ## Unsupported Terminals
 
@@ -89,6 +91,10 @@ The enhanced keyboard protocol must be explicitly enabled in WezTerm. See https:
 ## foot
 
 [foot](https://codeberg.org/dnkl/foot) was tested using version 1.15.3 on 2023-09-07.
+
+## Rio
+
+[Rio](https://github.com/raphamorim/rio) was tested using version 1.15.3 on 2023-09-17.
 
 # Unsupported Terminals
 
