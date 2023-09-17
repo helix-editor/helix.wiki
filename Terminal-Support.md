@@ -94,7 +94,7 @@ The enhanced keyboard protocol must be explicitly enabled in WezTerm. See https:
 
 ## Rio
 
-[Rio](https://github.com/raphamorim/rio) was tested using version 1.15.3 on 2023-09-17.
+[Rio](https://github.com/raphamorim/rio) was tested using version 0.0.18 on 2023-09-17.
 
 # Unsupported Terminals
 
