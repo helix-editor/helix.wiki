@@ -5,7 +5,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Alacritty]| ✅           | ✅              | ✅               | ✅         | ❌ ([alacritty#7125](https://github.com/alacritty/alacritty/pull/7125)) |
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
-|[foot]     | ✅           | ✅              | ✅               | ❌                  | ✅                         |
+|[foot]     | ✅           | ✅              | ✅               | ❌ ([foot/1089](https://codeberg.org/dnkl/foot/pulls/1099))                 | ✅                         |
 |[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 
 [Focus Events]: #focus-events
