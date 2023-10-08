@@ -955,6 +955,28 @@ formatter = { command = "taplo", args = ["fmt", "-"] }
 
 Run `taplo lsp --help` for more info.
 
+## Uiua
+
+- language: https://www.uiua.org
+- lsp: https://github.com/uiua-lang/uiua?tab=readme-ov-file#language-server
+
+```toml
+[language-server.uiua-lsp]
+command = "uiua"
+args = ["lsp"]
+
+[[language]]
+name = "uiua"
+scope = "source.uiua"
+injection-regex = "uiua"
+file-types = ["ua"]
+roots = []
+auto-format = true
+comment-token = "#"
+language-servers = [ "uiua-lsp" ]
+indent = { tab-width = 2, unit = "  " }
+```
+
 ## WGSL
 
 https://github.com/wgsl-analyzer/wgsl-analyzer
