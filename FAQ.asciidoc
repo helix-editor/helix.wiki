@@ -103,7 +103,7 @@ You can specify custom grammars per-project/per-directory by placing the `langua
 
 == General Questions
 
-==== How to write plugins / Is there a plugin system in place yet ?
+==== How to write plugins / Is there a plugin system in place yet?
 
 * Current status as of December 2022:
 ____
