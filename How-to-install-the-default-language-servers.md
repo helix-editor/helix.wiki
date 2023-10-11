@@ -422,7 +422,8 @@ https://github.com/haskell/haskell-language-server
 
 https://intelephense.com/ **(proprietary)**
 
-**Warning:** Please be advised that the Intelephense LSP is a **proprietary and closed source product** that necessitates the compliance with a restrictive license that is not disclosed during installation or usage.
+> [!WARNING]
+> Please be advised that the Intelephense LSP is a **proprietary and closed source product** that necessitates the compliance with a restrictive license that is not disclosed during installation or usage.
 
 `intelephense` can be installed via `npm`:
 
