@@ -7,6 +7,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[foot]     | ✅           | ✅              | ✅               | ❌ ([foot/1099](https://codeberg.org/dnkl/foot/pulls/1099))                 | ✅                         |
 |[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅                         |
+|[Windows Terminal] | ✅   | ✅              | ✅               | ❌ ([microsoft/terminal#7228](https://github.com/microsoft/terminal/issues/7228)) | ❌ ([microsoft/terminal#11509](https://github.com/microsoft/terminal/issues/11509)) |
 
 [Focus Events]: #focus-events
 [Bracketed Paste]: #bracketed-paste
@@ -18,6 +19,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 [Wezterm]: #wezterm
 [foot]: #foot
 [Rio]: #rio
+[Windows Terminal]: #windows-terminal
 
 ## Unsupported Terminals
 
@@ -95,6 +97,10 @@ The enhanced keyboard protocol must be explicitly enabled in WezTerm. See https:
 ## Rio
 
 [Rio](https://github.com/raphamorim/rio) was tested using version 0.0.18 on 2023-09-17.
+
+## Windows Terminal
+
+[Windows Terminal](https://github.com/microsoft/terminal) was testing using version 1.18.2822.0 on 2023-10-13.
 
 # Unsupported Terminals
 
