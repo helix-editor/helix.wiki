@@ -420,7 +420,50 @@ https://github.com/haskell/haskell-language-server
 
 ## PHP
 
-https://intelephense.com/ **(proprietary)**
+### Phpactor
+
+https://phpactor.readthedocs.io/en/master/index.html
+
+Phpactor requires PHP 8.1.
+
+You can download `phpactor.phar` as follows:
+
+```sh
+curl -Lo phpactor.phar https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar
+```
+
+Then make it executable and symlink it somewhere in your [PATH](https://en.wikipedia.org/wiki/PATH_(variable)):
+
+```sh
+chmod a+x phpactor.phar
+mv phpactor.phar ~/.local/bin/phpactor
+```
+
+Check support using the status command:
+
+```sh
+phpactor status
+✔ Composer detected - faster class location and more features!
+✔ Git detected - enables faster refactorings in your repository scope!
+```
+
+Then, to enable this LSP you have to create a file `languages.toml` in your project directory `.helix/languages.toml` and place the following code inside (or if you want you could do this to helix languages.toml file globally):
+
+```toml
+[[language]]
+name = "php"
+scope = "source.php"
+injection-regex = "php"
+file-types = ["php", "inc", "php4", "php5", "phtml", "ctp"]
+shebangs = ["php"]
+roots = ["composer.json", "index.php"]
+language-server = { command = "phpactor", args = ["language-server"] }
+indent = { tab-width = 4, unit = "    " }
+```
+
+### Intelephense **(proprietary)**
+
+https://intelephense.com
 
 > [!WARNING]
 > Please be advised that the Intelephense LSP is a **proprietary and closed source product** that necessitates the compliance with a restrictive license that is not disclosed during installation or usage.
