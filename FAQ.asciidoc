@@ -138,6 +138,17 @@ These commands are intentionally separate (with no special casing for `count != 
 If these fundamental primitives had such special handling built in,
 that would limit what could be implemented. Furthermore, helix is slightly opinionated towards unsurprising and consistent behavior.
 
+==== Pressing `x` when on an empty line selects the next line, is that a bug/how do I change that?
+
+This behavior is by design. Pressing `x` will extend the selection to the current line unless the current line is already selected. If the line is already selected it will extend the selection to the next line. This allows repeatedly pressing x to quickly select a few lines.
+
+In the case of an empty line, the entire line is already selected (since there is only a newline character on the line).
+The intention is to use selections interactively so you would not press x in this case because the line is already selected.
+For example, if you wanted to delete an empty line you would just press `d`.
+
+In cases where you always want to extend the selection to the line bounds and never want to extend to the next line you can use `X`. For example, if you want a key combination to blindly mash to delete a line that would be `Xd`. 
+
+
 ==== How do I build or run code from within Helix?
 
 This is not currently supported. You should build and run code in a separate terminal pane or split.
