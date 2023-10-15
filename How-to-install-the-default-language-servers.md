@@ -765,6 +765,29 @@ Implemented as a Language Server using the Microsoft LSP libraries along with Pe
 Perl Navigator can be installed by downloading the latest release for your platform at [the project's releases page](https://github.com/bscan/PerlNavigator/releases) and putting the perlnavigator executable somewhere in your PATH.
 
 
+## PowerShell
+
+Syntax highlighting is not currently possible as there is no PowerShell treesitter.  But auto-completion can be achieved by the following configuration.
+Download the latest [PowerShellEditorServices](https://github.com/PowerShell/PowerShellEditorServices/releases) zip and extract it.  In this example, I extracted it to C:\projects\powershell.
+
+```toml
+[[language]]
+name = "powershell"
+scope = "source.ps1"
+file-types = ["ps1", "psm1"]
+roots = [".git"]
+comment-token = "#"
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["powershell-editor-services"]
+
+[language-server.powershell-editor-services]
+command = "pwsh"
+args = ["-NoLogo", "-NoProfile", "-Command", "C:\\projects\\powershell\\PowerShellEditorServices\\PowerShellEditorServices\\Start-EditorServices.ps1 -BundledModulesPath C:\\projects\\
+powershell\\PowerShellEditorServices -SessionDetailsPath C:\\projects\\powershell\\PowerShellEditorServices\\PowerShellEditorServices.sessions.json -LogPath C:\\projects\\powershell\\
+PowerShellEditorServices\\PowerShellEditorServices.log -FeatureFlags @() -AdditionalModules @() -HostName helix -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal"]
+```
+
+
 ## Prisma
 
 https://github.com/prisma/language-tools/tree/main/packages/language-server
