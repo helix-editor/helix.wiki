@@ -867,6 +867,37 @@ auto-format = true
 As an alternative, [pylsp](#pylsp) has support for ruff via a plugin.
 [See instructions for Helix here](#python-lsp-ruff)
 
+## Python - pyright + ruff + black
+
+[pyright](https://github.com/microsoft/pyright) - `npm install pyright -g`
+
+[ruff](https://github.com/astral-sh/ruff-lsp) - `pip install ruff-lsp`
+
+[black](https://github.com/psf/black) - `pip install black`
+
+```toml
+[[language]]
+name = "python"
+language-servers = ["pyright", "ruff"]
+
+[language-server.pyright]
+command = "pyright-langserver"
+args = ["--stdio"]
+
+[language-server.pyright.config.python.analysis]
+typeCheckingMode = "basic"
+
+[language-server.ruff]
+command = "ruff-lsp"
+
+[language-server.ruff.config.settings]
+args = ["--ignore", "E501"]
+
+[language.formatter]
+command = "black"
+args = ["--line-length", "88", "--quiet", "-"]
+```
+
 ## OpenPolicyAgent
 
 An implementation of the language server protocol for OpenPolicyAgent's rego.
