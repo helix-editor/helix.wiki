@@ -63,6 +63,10 @@ To preview instantly, you can always `:theme <tab><tab>...`.
 
 ![nord theme preview](https://user-images.githubusercontent.com/14265337/135727143-a3b7e3e4-d4ab-47fc-a2a1-4ac2a40b3e76.png)
 
+### [Nord Night](https://github.com/helix-editor/helix/blob/master/runtime/themes/nord-night.toml)
+
+![nord-night](https://github.com/helix-editor/helix/assets/61291075/e216958c-c8ef-4c29-a077-e0a02f4a37ca)
+
 ### [Base16](https://github.com/helix-editor/helix/blob/master/runtime/themes/base16_default_dark.toml)
 
 ![base16_default_dark.toml](https://user-images.githubusercontent.com/14265337/138372260-c5c107c1-ed16-4b4a-8d86-8c41c0b6794a.png)
