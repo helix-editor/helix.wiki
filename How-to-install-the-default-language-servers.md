@@ -710,6 +710,15 @@ https://www.mint-lang.com
 Install Mint using the [instructions](https://www.mint-lang.com/install).
 The language server is included since version 0.12.0.
 
+## Mojo
+
+https://www.modular.com/mojo
+
+- Install the Modular CLI
+- Install the Mojo SDK
+
+See this PR: https://github.com/helix-editor/helix/pull/8583
+
 ## Nim
 
 https://github.com/nim-lang/langserver
