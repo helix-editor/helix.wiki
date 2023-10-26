@@ -1,4 +1,3 @@
-
 To show the list of default language servers for your version of Helix please use `hx --health`.
 
 For Helix to use these language servers they must first be installed onto your computer. Once installed they will be used automatically with no further setup needed.
@@ -9,11 +8,11 @@ If your language server does not support stdio, you can use `netcat` as a drop-i
 ```toml
 [language-server.example]
 command = "nc" 
-args = [ "127.0.0.1", "6008"]
+args = ["127.0.0.1", "6008"]
 
 [[language]]
 name = "example"
-language-servers = ["example"] 
+language-servers = [ "example" ]
 ```
 Much of this information was originally sourced from [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md), thanks to those authors!
 
@@ -22,25 +21,6 @@ Much of this information was originally sourced from [nvim-lspconfig](https://gi
 npm install -g @ansible/ansible-language-server
 ```
 `ansible-lint` is a welcome addition, install it (via system package or other means) for a better experience.
-
-Sample settings in `languages.toml`. You’ll need to add ansible-language-server to yaml. 
-
-```toml
-# add in file
-[language-server.ansible-language-server]
-command = "ansible-language-server"
-args = ["--stdio"]
-
-# update language-servers line like below
-[[language]]
-name = "yaml"
-scope = "source.yaml"
-file-types = ["yml", "yaml"]
-roots = []
-indent = { tab-width = 2, unit = "  " }
-language-servers = [ "yaml-language-server", "ansible-language-server" ]
-injection-regex = "yml|yaml"
-```
 
 ## Astro
 
@@ -54,13 +34,15 @@ npm install -g @astrojs/language-server
 Sample settings in `languages.toml`
 
 ```toml
+[language-server.astro-ls]
+command = "astro-ls"
+args = ["--stdio"]
+config = {typescript = {tsdk = "/Users/user/.bun/install/global/node_modules/typescript/lib"}, environment = "node"}
+
 [[language]]
 name = "astro"
-scope = "source.astro"
-file-types = ["astro"]
 auto-format = true
-language-server = { command = "astro-ls", args = ["--stdio"]}
-config = {typescript = {tsdk = "/Users/user/.bun/install/global/node_modules/typescript/lib"}, environment = "node"}
+language-servers = [ "astro-ls" ]
 ```
 
 Please note that a valid `config.typescript.tsdk` path must be passed to the LSP config. You will need `typescript` installed. If you have `typescript` installed globally you can find where by running `npm list -g | head -1`.
@@ -121,6 +103,9 @@ bqnlsp: https://git.sr.ht/~detegr/bqnlsp, which depends on:
 Sample settings in `languages.toml`
 
 ```toml
+[language-server.bqnlsp]
+command = "bqnlsp"
+
 [[language]]
 name = "bqn"
 file-types = ["bqn"]
@@ -130,7 +115,8 @@ shebangs = ["bqn", "cbqn"]
 roots = []
 injection-regex = "bqn"
 scope = "scope.bqn"
-language-server = { command = "bqnlsp", language-id = "bqn" }
+language-servers = ["bqnlsp"]
+language-id = "bqn"
 ```
 
 Note: you can input the glyphs by [key remapping](https://docs.helix-editor.com/remapping.html) in `config.toml` like:
@@ -177,22 +163,16 @@ Omnisharp requires the [dotnet-sdk](https://dotnet.microsoft.com/download) to be
 
 #### Windows
 
-To use Omnisharp, you only need to have the `OmniSharp` binary in your environment path. The default `languages.toml` configuration should work fine:
-
-```
-[[language]]
-name = "c-sharp"
-language-server.command = "OmniSharp"
-```
+To use Omnisharp, you only need to have the `OmniSharp` binary in your environment path. The default `languages.toml` configuration should work fine.
 
 #### macOS
 
 Because OmniSharp is not shipped as a binary file, instead as `OmniSharp.dll`, it needs to be run using `dotnet`. As such the `languages.toml` config should be changed to this:
 
-```
-[[language]]
-name = "c-sharp"
-language-server = { command = "dotnet", args = [ "path/to/OmniSharp.dll", "--languageserver" ] }
+```toml
+[language-server.omnisharp]
+command = "dotnet"
+args = [ "path/to/OmniSharp.dll", "--languageserver" ]
 ```
 
 If the language server immediately exits or otherwise doesn't appear to work, try running `dotnet restore` and/or `dotnet build` in the current project directory.
@@ -224,33 +204,38 @@ Install Deno from https://deno.land/#installation
 Deno requires custom configuration in `languages.toml` see https://github.com/denoland/deno/issues/14455
 
 ```toml
+[language-server.deno]
+command = "deno"
+args = ["lsp"]
+config = { enable = true, lint = true, unstable = true }
+
 [[language]]
 name = "javascript"
 shebangs = ["deno", "node"]
 roots = ["deno.json", "package.json", "tsconfig.json"]
-config = { enable = true, lint = true, unstable = true }
-language-server = { command = "deno", args = ["lsp"], language-id = "javascript" }
+language-servers = [ "deno" ]
+language-id = "javascript"
 
 [[language]]
 name = "jsx"
 shebangs = ["deno", "node"]
 roots = ["deno.json", "package.json", "tsconfig.json"]
-config = { enable = true, lint = true, unstable = true }
-language-server = { command = "deno", args = ["lsp"], language-id = "javascriptreact" }
+language-servers = [ "deno" ]
+language-id = "javascriptreact"
 
 [[language]]
 name = "typescript"
 shebangs = ["deno", "node"]
 roots = ["deno.json", "package.json", "tsconfig.json"]
-config = { enable = true, lint = true, unstable = true }
-language-server = { command = "deno", args = ["lsp"], language-id = "typescript" }
+language-servers = [ "deno"]
+language-id = "typescript"
 
 [[language]]
 name = "tsx"
 shebangs = ["deno", "node"]
 roots = ["deno.json", "package.json", "tsconfig.json"]
-config = { enable = true, lint = true, unstable = true }
-language-server = { command = "deno", args = ["lsp"], language-id = "typescriptreact" }
+language-servers = [ "deno" ]
+language-id = "typescriptreact"
 ```
 
 Note that some lsp commands are not currently supported, in particular `go_to_definition` because it requires a Deno lsp extension https://deno.land/manual/language_server/overview.
@@ -325,13 +310,13 @@ Requirements:
 To `~/.config/helix/languages.toml` append this code:
 
 ```toml
-[[language]]
-name = "unison"
-language-servers = ["ucm"]
-
 [language-server.ucm]
 command = "ncat"
 args = ["localhost", "5757"]
+
+[[language]]
+name = "unison"
+language-servers = [ "ucm" ]
 ```
 
 ## GDScript
@@ -345,7 +330,7 @@ args = [ "127.0.0.1", "6005"]
 
 [[language]]
 name = "gdscript"
-language-servers = ["godot"] 
+language-servers = [ "godot" ]
 ```
 
 **For Windows 10/11**
@@ -366,7 +351,7 @@ args = [ "127.0.0.1", "6008"]
 
 [[language]]
 name = "gdscript"
-language-servers = ["godot"] 
+language-servers = [ "godot" ]
 ```
 
 ## Gleam
@@ -395,7 +380,7 @@ The LSP formatter (`gofmt`) does not fix imports, `goimports` should be used ins
 
 `languages.toml`
 
-```
+```toml
 [[languages]]
 name = "go"
 auto-format = true
@@ -450,15 +435,12 @@ phpactor status
 Then, to enable this LSP you have to create a file `languages.toml` in your project directory `.helix/languages.toml` and place the following code inside (or if you want you could do this to helix languages.toml file globally):
 
 ```toml
+[language-server.phpactor]
+command = "phpactor"
+args = [ "language-server" ]
 [[language]]
 name = "php"
-scope = "source.php"
-injection-regex = "php"
-file-types = ["php", "inc", "php4", "php5", "phtml", "ctp"]
-shebangs = ["php"]
-roots = ["composer.json", "index.php"]
-language-server = { command = "phpactor", args = ["language-server"] }
-indent = { tab-width = 4, unit = "    " }
+language-servers = [ "phpactor" ]
 ```
 
 ### Intelephense **(proprietary)**
@@ -547,9 +529,8 @@ On macOS installation can also be done via `brew install jdtls`.
 For `jdtls` versions older than `1.16.0`: the `-data` parameter must be passed to `jdtls` and it must be different for each project. This can be achieved by adding a `.helix/languages.toml` configuration to the project root:
 
 ```toml
-[[language]]
-name = "java"
-language-server = { command = "jdtls", args = ["-data", "/home/my_user/.cache/jdtls/my_project"] }
+[language-server.jdtls]
+args = ["-data", "/home/my_user/.cache/jdtls/my_project"]
 ```
 
 Note: the `-data` parameter must be outside the project directory.
@@ -587,11 +568,6 @@ https://github.com/fwcd/kotlin-language-server
 Add the following to your languages.toml to enable build on save:
 
 ```toml
-[[language]]
-name = "latex"
-
-# If this doesn't work, you might be on a older release version which handles this differently.
-# Try using [language.config.texlab.build] instead of [language-server.texlab.config.texlab.build]
 [language-server.texlab.config.texlab.build]
 onSave = true
 ```
@@ -645,12 +621,13 @@ As an alternative you can use `ltex-ls` which provides grammar and spelling erro
 ```toml
 [[language]]
 name = "markdown"
-language-server = { command = "ltex-ls" }
+language-servers = [ "marksman", "ltex-ls" ]
 ```
 
 Additional configuration settings can be added, for example to disable the profanity rules and add the word `builtin` to two dictionaries:
 
 ```toml
+[language-server.ltex-ls]
 config = { ltex.disabledRules = { "en-US" = [
   "PROFANITY",
 ], "en-GB" = [
@@ -685,12 +662,13 @@ npm i -g sql-language-server
 `languages.toml` setting
 
 ```toml
+[language-server.sql-language-server]
+command = "sql-language-server"
+args = ["up", "--method", "stdio"]
+
 [[language]]
 name = "sql"
-scope = "source.sql"
-injection-regex = "sql"
-file-types = ["sql"]
-language-server = { command = "sql-language-server", args = ["up", "--method", "stdio"] }
+language-servers = [ "sql-language-server" ]
 ```
 
 ## Markdoc
@@ -787,7 +765,7 @@ file-types = ["ps1", "psm1"]
 roots = [".git"]
 comment-token = "#"
 indent = { tab-width = 4, unit = "    " }
-language-servers = ["powershell-editor-services"]
+language-servers = [ "powershell-editor-services" ]
 
 [language-server.powershell-editor-services]
 command = "pwsh"
@@ -839,18 +817,15 @@ The language server can be installed by running `npm install --location=global p
 It has odd handling of client configuration so the following addition to `languages.toml` is required:
 
 ```toml
-[[language]]
-name = "python"
-scope = "source.python"
-injection-regex = "python"
-file-types = ["py","pyi","py3","pyw","ptl",".pythonstartup",".pythonrc","SConstruct"]
-shebangs = ["python"]
-roots = ["setup.py", "setup.cfg", "pyproject.toml"]
-comment-token = "#"
-language-server = { command = "pyright-langserver", args = ["--stdio"] }
-indent = { tab-width = 4, unit = "    " }
+[language-server.pyright]
+command = "pyright-langserver"
+args = ["--stdio"]
 # will get "Async jobs timed out" errors if this empty config is not added
 config = {}
+
+[[language]]
+name = "python"
+language-servers = [ "pyright" ]
 ```
 
 ## Python - ruff
@@ -862,9 +837,11 @@ An LSP for it is available through [charliermarsh/ruff-lsp](https://github.com/c
 A suggested Helix configuration using ruff-lsp is given below (based on [charliermarsh/ruff-lsp#example-helix](https://github.com/charliermarsh/ruff-lsp#example-helix)):
 
 ```toml
+[language-server.ruff-lsp]
+command = "ruff-lsp"
 [[language]]
 name = "python"
-language-server = { command = "ruff-lsp" }
+language-servers = [ "ruff-lsp" ]
 
 # In case you'd like to use ruff alongside black for code formatting:
 formatter = { command = "black", args = ["--quiet", "-"] }
@@ -887,7 +864,7 @@ As an alternative, [pylsp](#pylsp) has support for ruff via a plugin.
 ```toml
 [[language]]
 name = "python"
-language-servers = ["pyright", "ruff"]
+language-servers = [ "pyright", "ruff" ]
 
 [language-server.pyright]
 command = "pyright-langserver"
@@ -956,16 +933,11 @@ rustup component add rust-analyzer
 Add the following to your `languages.toml` to enable [clippy](<https://github.com/rust-lang/rust-clippy>) on save:
 
 ```toml
-[[language]]
-name = "rust"
-
-# If this doesn't work, you might be on a older release version which handles this differently.
-# Try using [language.config.check] instead of [language-server.rust-analyzer.config.check]
 [language-server.rust-analyzer.config.check]
 command = "clippy"
 ```
 
-See [docs](https://rust-analyzer.github.io/manual.html) for extra settings. Everything under the rust-analyzer key goes under language.config key in helix (for example, `rust-analyzer.check.command = "clippy"` is translated into the `language.toml` as above.)
+See [docs](https://rust-analyzer.github.io/manual.html) for extra settings. Everything under the rust-analyzer key goes under language-server.rust-analyzer.config key in helix (for example, `rust-analyzer.check.command = "clippy"` is translated into the `language.toml` as above.)
 
 ## SCSS
 
@@ -1116,28 +1088,6 @@ set the v-analyzer to environment variable:
 PATH=your/path/v-analyzer/bin:$PATH
 ```
 
-config helix languages.toml:
-
-```toml
-[language-server]
-vlang-language-server = {command = "v-analyzer", args = [""]}
-
-[[language]]
-auto-format = true
-comment-token = "//"
-file-types = ["v", "vv", "vsh"]
-indent = {tab-width = 4, unit = "\t"}
-language-servers = ["vlang-language-server"]
-name = "v"
-roots = ["v.mod"]
-scope = "source.v"
-shebangs = ["v run"]
-
-[[grammar]]
-name = "v"
-source = {git = "https://github.com/v-analyzer/v-analyzer", subpath = "tree_sitter_v", rev = "e14fdf6e661b10edccc744102e4ccf0b187aa8ad"}
-```
-
 ## Vue
 
 https://github.com/vuejs/language-tools/tree/master/packages/vue-language-server
@@ -1194,4 +1144,3 @@ validation = true
 Zig LSP implementation + Zig Language Server.
 
 https://github.com/zigtools/zls
-
