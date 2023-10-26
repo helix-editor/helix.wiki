@@ -812,15 +812,8 @@ https://github.com/microsoft/pyright
 
 The language server can be installed by running `npm install --location=global pyright`
 
-It has odd handling of client configuration so the following addition to `languages.toml` is required:
-
+`languages.toml`
 ```toml
-[language-server.pyright]
-command = "pyright-langserver"
-args = ["--stdio"]
-# will get "Async jobs timed out" errors if this empty config is not added
-config = {}
-
 [[language]]
 name = "python"
 language-servers = [ "pyright" ]
