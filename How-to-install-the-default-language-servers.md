@@ -625,16 +625,9 @@ language-servers = [ "marksman", "ltex-ls" ]
 Additional configuration settings can be added, for example to disable the profanity rules and add the word `builtin` to two dictionaries:
 
 ```toml
-[language-server.ltex-ls]
-config = { ltex.disabledRules = { "en-US" = [
-  "PROFANITY",
-], "en-GB" = [
-  "PROFANITY",
-] }, ltex.dictionary = { "en-US" = [
-  "builtin",
-], "en-GB" = [
-  "builtin",
-] } }
+[language-server.ltex-ls.config]
+ltex.disabledRules = { "en-US" = ["PROFANITY"], "en-GB" = ["PROFANITY"] }
+ltex.dictionary = { "en-US" = ["builtin"], "en-GB" = ["builtin"] }
 ```
 
 Currently, [the ability to add to your user dictionary while running Helix is not supported](https://github.com/valentjn/ltex-ls/issues/231), so adding words to the config is the best workaround.
