@@ -857,10 +857,6 @@ As an alternative, [pylsp](#pylsp) has support for ruff via a plugin.
 name = "python"
 language-servers = [ "pyright", "ruff" ]
 
-[language-server.pyright]
-command = "pyright-langserver"
-args = ["--stdio"]
-
 [language-server.pyright.config.python.analysis]
 typeCheckingMode = "basic"
 
