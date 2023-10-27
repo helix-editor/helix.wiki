@@ -233,3 +233,16 @@ name = "haskell"
 auto-format = true
 formatter = { command = "stylish-haskell", args = [] }
 ```
+
+# fprettify
+
+https://github.com/pseewald/fprettify
+
+A formatter for modern Fortran code.
+
+```toml
+[[language]]
+name = "fortran"
+formatter = { command = "fprettify" , args = ["--stdout"] }
+auto-format = true
+```
