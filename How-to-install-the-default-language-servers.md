@@ -1070,7 +1070,7 @@ PATH=your/path/v-analyzer/bin:$PATH
 
 ## Vue
 
-https://github.com/vuejs/language-tools/tree/master/packages/vue-language-server
+https://github.com/vuejs/language-tools/tree/master/packages/language-server
 
 The Vue language server `vue-language-server` can be installed via npm, at the moment [later versions than 1.7.8 do not work](https://github.com/vuejs/language-tools/issues/3269).
 
