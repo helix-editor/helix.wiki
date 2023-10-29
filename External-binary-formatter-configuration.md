@@ -246,3 +246,16 @@ name = "fortran"
 formatter = { command = "fprettify" , args = ["--stdout"] }
 auto-format = true
 ```
+
+# typstfmt
+
+https://github.com/astrale-sharp/typstfmt
+
+Basic formatter for the Typst language with a future.
+
+```toml
+[[language]]
+name = "typst"
+formatter = { command = "typstfmt", args = ["--output", "-"] }
+auto-format = true
+```
