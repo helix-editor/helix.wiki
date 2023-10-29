@@ -245,7 +245,7 @@ formatter = { command = "bundle", args = ["exec", "stree", "format"] }
 auto-format = true
 ```
 
-# taplo
+# Taplo
 
 https://github.com/tamasfe/taplo
 
