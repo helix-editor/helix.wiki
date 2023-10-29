@@ -216,6 +216,9 @@ To preview instantly, you can always `:theme <tab><tab>...`.
 ### [Dark high contrast](https://github.com/helix-editor/helix/blob/master/runtime/themes/dark_high_contrast.toml)
 ![dark_high_contrast](https://user-images.githubusercontent.com/106496265/206957640-55a02aa8-0c9c-43bd-86d2-8f03ee6a108d.png)
 
+### [Gruber Darker](https://github.com/helix-editor/helix/blob/master/runtime/themes/gruber-darker.toml)
+![gruber-darker.toml preview](https://github.com/helix-editor/helix/assets/78611383/296b0936-e4fc-40a8-b361-bff0e7e3a5e7)
+
 ## Light
 
 ### [Bogster Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/bogster_light.toml)
