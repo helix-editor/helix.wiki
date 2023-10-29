@@ -259,3 +259,16 @@ name = "typst"
 formatter = { command = "typstfmt", args = ["--output", "-"] }
 auto-format = true
 ```
+
+# taplo
+
+https://github.com/tamasfe/taplo
+
+A versatile, feature-rich TOML toolkit.
+
+```toml
+[[language]]
+name = "toml"
+formatter = { command = "taplo", args = ["format", "-"] }
+auto-format = true
+```
