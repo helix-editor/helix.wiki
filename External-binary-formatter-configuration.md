@@ -5,51 +5,15 @@ Helix can use external formatting programs available in the system `$PATH`.
 - Specifying an external formatter will replace any formatting supplied by the language server
 - Windows users [*may* need to specify the full path to the executable](https://github.com/helix-editor/helix/discussions/3198#discussioncomment-3325065)
 
-# Prettier
+# Black
 
-https://prettier.io/
-
-As of `v2.8.4` these languages are supported:
-
-`flow|babel|babel-flow|babel-ts|typescript|acorn|espree|meriyah|css|less|scss|json|json5|json-stringify|graphql|markdown|mdx|vue|yaml|glimmer|html|angular|lwc`
-
-The following have been tested: *Note: the args `--parser` is unlikely needed.*
+- `black` is an opinionated formatter for Python
 
 ```toml
 [[language]]
-name = "html"
-formatter = { command = 'prettier', args = ["--parser", "html"] }
-
-[[language]]
-name = "json"
-formatter = { command = 'prettier', args = ["--parser", "json"] }
-
-[[language]]
-name = "css"
-formatter = { command = 'prettier', args = ["--parser", "css"] }
-
-[[language]]
-name = "javascript"
-formatter = { command = 'prettier', args = ["--parser", "typescript"] }
+name = "python"
+formatter = { command = "black", args = ["--quiet", "-"] }
 auto-format = true
-
-[[language]]
-name = "typescript"
-formatter = { command = 'prettier', args = ["--parser", "typescript"] }
-auto-format = true
-```
-
-```toml
-[[language]]
-name = "tsx"
-formatter = { command = 'prettier', args = ["--parser", "typescript"] }
-auto-format = true
-```
-
-Note: For **Windows** you may need to add `.cmd` to the command, example:
-
-```
-command = 'prettier.cmd'
 ```
 
 # Deno
@@ -98,6 +62,127 @@ formatter = { command = 'deno', args = ["fmt", "-", "--ext", "tsx" ] }
 auto-format = true
 ```
 
+# fish_indent
+
+`fish_indent` is built into fish!
+
+The following has been tested:
+
+```toml
+[[language]]
+name = "fish"
+formatter = { command = "fish_indent" }
+auto-format = true
+```
+
+# fourmolu
+
+https://github.com/fourmolu/fourmolu
+
+Fourmolu is a formatter for Haskell source code. It is a fork of Ormolu, with the intention to continue to merge upstream improvements.
+
+```toml
+[[language]]
+name = "haskell"
+auto-format = true
+formatter = { command = "zsh", args = ["-c", "fourmolu --stdin-input-file $(pwd)" ] }
+```
+
+# fprettify
+
+https://github.com/pseewald/fprettify
+
+A formatter for modern Fortran code.
+
+```toml
+[[language]]
+name = "fortran"
+formatter = { command = "fprettify" , args = ["--stdout"] }
+auto-format = true
+```
+
+# gdformat
+
+https://github.com/Scony/godot-gdscript-toolkit
+
+A formatter for GDScript.
+
+```toml
+[[language]]
+name = "gdscript"
+formatter = { command = "gdformat", args = ["-"] }
+auto-format = true
+```
+
+# Prettier
+
+https://prettier.io/
+
+As of `v2.8.4` these languages are supported:
+
+`flow|babel|babel-flow|babel-ts|typescript|acorn|espree|meriyah|css|less|scss|json|json5|json-stringify|graphql|markdown|mdx|vue|yaml|glimmer|html|angular|lwc`
+
+The following have been tested: *Note: the args `--parser` is unlikely needed.*
+
+```toml
+[[language]]
+name = "html"
+formatter = { command = 'prettier', args = ["--parser", "html"] }
+
+[[language]]
+name = "json"
+formatter = { command = 'prettier', args = ["--parser", "json"] }
+
+[[language]]
+name = "css"
+formatter = { command = 'prettier', args = ["--parser", "css"] }
+
+[[language]]
+name = "javascript"
+formatter = { command = 'prettier', args = ["--parser", "typescript"] }
+auto-format = true
+
+[[language]]
+name = "typescript"
+formatter = { command = 'prettier', args = ["--parser", "typescript"] }
+auto-format = true
+
+[[language]]
+name = "tsx"
+formatter = { command = 'prettier', args = ["--parser", "typescript"] }
+auto-format = true
+```
+
+Note: For **Windows** you may need to add `.cmd` to the command, example:
+
+```
+command = 'prettier.cmd'
+```
+
+# RuboCop
+
+A Ruby static code analyzer and formatter, based on the community Ruby style guide.
+
+```toml
+[[language]]
+name = "ruby"
+config = { solargraph = { diagnostics = true, formatting = false } }
+formatter = { command = "bundle", args = ["exec", "rubocop", "--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
+auto-format = true
+```
+
+Argument explanations:
+- `--stdin foo.rb`: RuboCop requires a filename for its reports, this is a dummy value to fulfill this. Call it whatever. Make it your own. Have fun with it.
+- `--stderr`: RuboCop absolutely ALWAYS prints any errors it identifies. This sends them to stderr, otherwise they'd show up in your editor.
+- `--fail-level`: Any error in the RuboCop formatter will fail with error code "1." This can prevent your files from saving. Raising the `fail-level` to "fatal" will leave it on just for cases were RuboCop is not working at all.
+
+The "config" block will prevent diagnostics from also breaking if formatting fails.
+
+If not using RuboCop via Bundler, you can modify the `formatter` command accordingly (omitting the `bundle exec` prepend):
+```ruby
+formatter = { command = "rubocop", args = ["--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
+```
+
 # shfmt
 
 https://github.com/mvdan/sh#shfmt or https://github.com/patrickvane/shfmt
@@ -125,54 +210,6 @@ formatter = { command = "shfmt" }
 auto-format = true
 ```
 
-# fish_indent
-
-`fish_indent` is built into fish!
-
-The following has been tested:
-
-```toml
-[[language]]
-name = "fish"
-formatter = { command = "fish_indent" }
-auto-format = true
-```
-
-# Black
-
-- `black` is an opinionated formatter for Python
-
-```toml
-[[language]]
-name = "python"
-formatter = { command = "black", args = ["--quiet", "-"] }
-auto-format = true
-```
-
-# RuboCop
-
-A Ruby static code analyzer and formatter, based on the community Ruby style guide.
-
-```toml
-[[language]]
-name = "ruby"
-config = { solargraph = { diagnostics = true, formatting = false } }
-formatter = { command = "bundle", args = ["exec", "rubocop", "--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
-auto-format = true
-```
-
-Argument explanations:
-- `--stdin foo.rb`: RuboCop requires a filename for its reports, this is a dummy value to fulfill this. Call it whatever. Make it your own. Have fun with it.
-- `--stderr`: RuboCop absolutely ALWAYS prints any errors it identifies. This sends them to stderr, otherwise they'd show up in your editor.
-- `--fail-level`: Any error in the RuboCop formatter will fail with error code "1." This can prevent your files from saving. Raising the `fail-level` to "fatal" will leave it on just for cases were RuboCop is not working at all.
-
-The "config" block will prevent diagnostics from also breaking if formatting fails.
-
-If not using RuboCop via Bundler, you can modify the `formatter` command accordingly (omitting the `bundle exec` prepend):
-```ruby
-formatter = { command = "rubocop", args = ["--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
-```
-
 # StandardRB
 
 A Ruby formatter that supports very little configuration so we can stop arguing about format and get on with our jobs. It's a wrapper around Rubocop so commands are basically identical.
@@ -182,43 +219,6 @@ A Ruby formatter that supports very little configuration so we can stop arguing 
 name = "ruby"
 formatter = { command = "bundle", args = ["exec", "standardrb", "--stdin", "foo.rb", "--fix", "--stderr"] }
 auto-format = true
-```
-
-# SyntaxTree
-
-Another formatting option for Ruby is [SyntaxTree](https://github.com/ruby-syntax-tree/syntax_tree), which is used "under the hood" by [Prettier for Ruby](https://github.com/prettier/plugin-ruby). It provides a few [configuration](https://github.com/ruby-syntax-tree/syntax_tree#configuration) options, either passed in as arguments or with a local `.streerc` file.
-
-```toml
-[[language]]
-name = "ruby"
-formatter = { command = "bundle", args = ["exec", "stree", "format"] }
-auto-format = true
-```
-
-# gdformat
-
-https://github.com/Scony/godot-gdscript-toolkit
-
-A formatter for GDScript.
-
-```toml
-[[language]]
-name = "gdscript"
-formatter = { command = "gdformat", args = ["-"] }
-auto-format = true
-```
-
-# fourmolu
-
-https://github.com/fourmolu/fourmolu
-
-Fourmolu is a formatter for Haskell source code. It is a fork of Ormolu, with the intention to continue to merge upstream improvements.
-
-```toml
-[[language]]
-name = "haskell"
-auto-format = true
-formatter = { command = "zsh", args = ["-c", "fourmolu --stdin-input-file $(pwd)" ] }
 ```
 
 # stylish-haskell
@@ -234,29 +234,14 @@ auto-format = true
 formatter = { command = "stylish-haskell", args = [] }
 ```
 
-# fprettify
+# SyntaxTree
 
-https://github.com/pseewald/fprettify
-
-A formatter for modern Fortran code.
+Another formatting option for Ruby is [SyntaxTree](https://github.com/ruby-syntax-tree/syntax_tree), which is used "under the hood" by [Prettier for Ruby](https://github.com/prettier/plugin-ruby). It provides a few [configuration](https://github.com/ruby-syntax-tree/syntax_tree#configuration) options, either passed in as arguments or with a local `.streerc` file.
 
 ```toml
 [[language]]
-name = "fortran"
-formatter = { command = "fprettify" , args = ["--stdout"] }
-auto-format = true
-```
-
-# typstfmt
-
-https://github.com/astrale-sharp/typstfmt
-
-Basic formatter for the Typst language with a future.
-
-```toml
-[[language]]
-name = "typst"
-formatter = { command = "typstfmt", args = ["--output", "-"] }
+name = "ruby"
+formatter = { command = "bundle", args = ["exec", "stree", "format"] }
 auto-format = true
 ```
 
@@ -270,5 +255,18 @@ A versatile, feature-rich TOML toolkit.
 [[language]]
 name = "toml"
 formatter = { command = "taplo", args = ["format", "-"] }
+auto-format = true
+```
+
+# typstfmt
+
+https://github.com/astrale-sharp/typstfmt
+
+Basic formatter for the Typst language with a future.
+
+```toml
+[[language]]
+name = "typst"
+formatter = { command = "typstfmt", args = ["--output", "-"] }
 auto-format = true
 ```
