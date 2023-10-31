@@ -1072,10 +1072,24 @@ PATH=your/path/v-analyzer/bin:$PATH
 
 https://github.com/vuejs/language-tools/tree/master/packages/language-server
 
-The Vue language server `vue-language-server` can be installed via npm, at the moment [later versions than 1.7.8 do not work](https://github.com/vuejs/language-tools/issues/3269).
+The Vue language server `vue-language-server` can be installed via `npm`:
 
 ```sh
-npm install -g @vue/language-server@1.7.8
+npm install -g @vue/language-server
+```
+
+To autoformat your `.vue` files upon save, you can first install `prettier` via `npm`:
+
+```sh
+npm install -g prettier
+```
+
+And then add this to your `languages.toml` file in your Helix configuration directory:
+```toml
+[[language]]
+name = "vue"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "vue"] }
 ```
 
 To make TypeScript recognize imports of `.vue` files, install [typescript-vue-plugin](https://www.npmjs.com/package/typescript-vue-plugin) and add the following to `tsconfig.json`:
