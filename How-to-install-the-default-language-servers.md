@@ -989,7 +989,26 @@ https://github.com/sveltejs/language-tools/tree/master/packages/language-server
 npm install -g svelte-language-server
 ```
 
-For integration with `.js` and `.ts` files, see https://www.npmjs.com/package/typescript-svelte-plugin.
+For integration with `.js` and `.ts` files install `typescript-svelte-plugin` via `npm`:
+
+```sh
+npm install -g typescript-svelte-plugin
+```
+
+Then for each svelte project update your `tsconfig.json`/`jsconfig.json` to add the `typescript-svelte-plugin`
+
+```json
+{
+    "compilerOptions": {
+        ...
+        "plugins": [{
+            "name": "typescript-svelte-plugin"
+        }]
+    }
+}
+```
+
+Further information on `js` and `ts` integration for svelte can be found [here](https://github.com/sveltejs/language-tools/tree/master/packages/typescript-plugin).
 
 ## TOML
 
