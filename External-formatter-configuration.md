@@ -234,6 +234,21 @@ auto-format = true
 formatter = { command = "stylish-haskell", args = [] }
 ```
 
+# swift-format
+
+https://github.com/apple/swift-format
+
+`swift-format` provides the formatting technology for [SourceKit-LSP](https://github.com/apple/sourcekit-lsp) and the building blocks for doing code formatting transformations.
+
+```toml
+[[language]]
+name = "swift"
+formatter = { command = "swift-format", args = ["format"] }
+auto-format = true
+```
+
+*note:* older version of swift-format does not seem to work with helix (e.g. v0.50500.0). v509.0.0 verified as working.
+
 # SyntaxTree
 
 Another formatting option for Ruby is [SyntaxTree](https://github.com/ruby-syntax-tree/syntax_tree), which is used "under the hood" by [Prettier for Ruby](https://github.com/prettier/plugin-ruby). It provides a few [configuration](https://github.com/ruby-syntax-tree/syntax_tree#configuration) options, either passed in as arguments or with a local `.streerc` file.
