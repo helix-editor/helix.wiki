@@ -234,6 +234,18 @@ auto-format = true
 formatter = { command = "stylish-haskell", args = [] }
 ```
 
+# sqlformat
+
+https://github.com/andialbrecht/sqlparse
+
+You can install sqlparse with pip to make the sqlformat command available.
+
+```toml
+[[language]]
+name = "sql"
+formatter = { command = "sqlformat", args = ["--reindent", "--indent_width", "2", "--keywords", "upper", "--identifiers", "lower", "-"] }
+```
+
 # swift-format
 
 https://github.com/apple/swift-format
