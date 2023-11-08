@@ -792,7 +792,7 @@ You can fine-tune what to install following the instructions [here](https://gith
 
 ### python-lsp-ruff
 
-[python-lsp/python-lsp-ruff](https://github.com/python-lsp/python-lsp-ruff) is a plugin for pylsp that provides support for [ruff (see below)](#ruff).
+[python-lsp/python-lsp-ruff](https://github.com/python-lsp/python-lsp-ruff) is a plugin for pylsp that provides support for [ruff (see below)](#python---ruff).
 See [installation instructions](https://github.com/python-lsp/python-lsp-ruff#install).
 
 The plugin supports [some configuration](https://github.com/python-lsp/python-lsp-ruff#configuration), but it should work out of the box after installing.
