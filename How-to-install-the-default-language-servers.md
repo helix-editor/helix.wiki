@@ -28,7 +28,7 @@ npm i -g @ansible/ansible-language-server
 https://github.com/withastro/language-tools/tree/main/packages/language-server
 
 ```sh
-npm install -g @astrojs/language-server
+npm i -g @astrojs/language-server
 ```
 
 Sample settings in `languages.toml`
