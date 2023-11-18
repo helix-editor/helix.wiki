@@ -18,7 +18,7 @@ Much of this information was originally sourced from [nvim-lspconfig](https://gi
 
 ## Ansible
 ```sh
-npm install -g @ansible/ansible-language-server
+npm i -g @ansible/ansible-language-server
 ```
 `ansible-lint` is a welcome addition, install it (via system package or other means) for a better experience.
 
