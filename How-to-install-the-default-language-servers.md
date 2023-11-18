@@ -52,7 +52,7 @@ Please note that a valid `config.typescript.tsdk` path must be passed to the LSP
 https://github.com/Beaglefoot/awk-language-server
 
 ```sh
-npm install -g "awk-language-server@>=0.5.2"
+npm i -g "awk-language-server@>=0.5.2"
 ```
 
 ## Bash
