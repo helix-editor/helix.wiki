@@ -986,13 +986,13 @@ https://github.com/sveltejs/language-tools/tree/master/packages/language-server
 `svelte-language-server` can be installed via `npm`:
 
 ```sh
-npm install -g svelte-language-server
+npm i -g svelte-language-server
 ```
 
 For integration with `.js` and `.ts` files install `typescript-svelte-plugin` via `npm`:
 
 ```sh
-npm install -g typescript-svelte-plugin
+npm i -g typescript-svelte-plugin
 ```
 
 Then for each svelte project update your `tsconfig.json`/`jsconfig.json` to add the `typescript-svelte-plugin`
@@ -1094,13 +1094,13 @@ https://github.com/vuejs/language-tools/tree/master/packages/language-server
 The Vue language server `vue-language-server` can be installed via `npm`:
 
 ```sh
-npm install -g @vue/language-server
+npm i -g @vue/language-server
 ```
 
 To autoformat your `.vue` files upon save, you can first install `prettier` via `npm`:
 
 ```sh
-npm install -g prettier
+npm i -g prettier
 ```
 
 And then add this to your `languages.toml` file in your Helix configuration directory:
