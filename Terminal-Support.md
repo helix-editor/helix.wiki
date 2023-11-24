@@ -6,7 +6,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[foot]     | ✅           | ✅              | ✅               | ❌ ([foot/1099](https://codeberg.org/dnkl/foot/pulls/1099))                 | ✅                         |
-|[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅                         |
+|[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[Windows Terminal] | ✅   | ✅              | ✅               | ❌ ([microsoft/terminal#7228](https://github.com/microsoft/terminal/issues/7228)) | ❌ ([microsoft/terminal#11509](https://github.com/microsoft/terminal/issues/11509)) |
 
 [Focus Events]: #focus-events
@@ -72,7 +72,7 @@ Some terminals support [Kitty's progressive keyboard enhancement protocol.](http
 
 You can check if the enhanced keyboard protocol is supported by your terminal emulator and Helix by checking the [log file] when running in verbose mode with `hx -vv`. Helix versions with enhanced keyboard protocol support will print a debug line on start-up saying either "The keyboard enhancement protocol is supported in this terminal" or "The keyboard enhancement protocol is not supported in this terminal". If neither of those lines exist, you should use a newer version of Helix.
 
-The enhanced keyboard protocol must be explicitly enabled in WezTerm. See https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol.
+Some terminals have this protocol disabled by default. To enable it in WezTerm, see https://wezfurlong.org/wezterm/config/key-encoding.html#kitty-keyboard-protocol. Also, to enable it in Rio, see https://raphamorim.io/rio/docs/features/kitty-keyboard-protocol.
 
 [log file]: https://github.com/helix-editor/helix/wiki/FAQ#access-the-log-file
 
