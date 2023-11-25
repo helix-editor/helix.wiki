@@ -587,7 +587,7 @@ npm install -g lean-language-server
 
 ## Lua 
 
-https://github.com/sumneko/lua-language-server/wiki/Precompiled-Binaries
+https://github.com/LuaLS/lua-language-server/releases
 
 `mac`
 ```sh
