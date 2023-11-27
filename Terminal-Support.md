@@ -7,7 +7,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[foot]     | ✅           | ✅              | ✅               | ❌ ([foot/1099](https://codeberg.org/dnkl/foot/pulls/1099))                 | ✅                         |
 |[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
-|[Windows Terminal] | ✅   | ✅              | ✅               | ❌ ([microsoft/terminal#7228](https://github.com/microsoft/terminal/issues/7228)) | ❌ ([microsoft/terminal#11509](https://github.com/microsoft/terminal/issues/11509)) |
+|[Windows Terminal] | ✅   | ✅              | ✅               | ✅ | ❌ ([microsoft/terminal#11509](https://github.com/microsoft/terminal/issues/11509)) |
 
 [Focus Events]: #focus-events
 [Bracketed Paste]: #bracketed-paste
