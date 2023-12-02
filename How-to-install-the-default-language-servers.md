@@ -129,7 +129,7 @@ minus = [ ":insert-output /bin/echo -n ÷", "move_char_right" ]
 # ...
 ```
 
-## clangd
+## C/C++
 
 https://clangd.llvm.org/installation.html
 
