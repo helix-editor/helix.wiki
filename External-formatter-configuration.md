@@ -114,6 +114,19 @@ formatter = { command = "gdformat", args = ["-"] }
 auto-format = true
 ```
 
+# ocamlformat
+
+https://github.com/ocaml-ppx/ocamlformat
+
+```toml
+[[language]]
+name = "ocaml"
+formatter = { command = "ocamlformat", args = ["-q", "--name=foo.ml", "-"] }
+auto-format = true
+```
+
+The `--name` argument is required by ocamlformat when reading from stdin. `foo.ml` is a dummy value, the file does not have to exist for the formatter to work.
+
 # Prettier
 
 https://prettier.io/
