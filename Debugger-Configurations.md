@@ -1,50 +1,56 @@
-This page can provide additional debugger configurations beyond [the ones shipped by default in Helix](https://github.com/helix-editor/helix/blob/master/languages.toml).
+This page provides additional debugger configurations beyond the default ones included with Helix, which can be found in [languages.toml](https://github.com/helix-editor/helix/blob/master/languages.toml).
 
 # lldb-vscode
 
-## Install
+Helix natively supports debugging Rust with `lldb-vscode`, which is part of `llvm/lldb`.
 
-### macOS users
+## Installation Instructions
 
-1. Install LLVM: `brew install llvm`
-2. Add `$(brew --prefix)/opt/llvm/bin` your PATH, usually in your ~/.bashrc or .zshrc file.
-3. Restart your shell
+### For macOS Users
 
-### Debian 12 users
+1. Install LLVM using Homebrew:
+   ```sh
+   brew install llvm
+   ```
+2. Add LLVM to your `PATH` by including `$(brew --prefix)/opt/llvm/bin` in your `~/.bashrc` or `~/.zshrc` file.
+3. Restart your shell to apply the changes.
 
-1. `sudo apt install lldb-15`
-2. `cd $(dirname $(which lldb-vscode-15))`
-3. `sudo ln -s lldb-vscode-15 lldb-vscode`
+### For Debian 12 Users
 
-### General Linux users: install from official pre-compiled binaries
+1. Install lldb-15:
+   ```sh
+   sudo apt install lldb-15
+   ```
+2. Navigate to the directory containing `lldb-vscode-15`:
+   ```sh
+   cd $(dirname $(which lldb-vscode-15))
+   ```
+3. Create a symbolic link for `lldb-vscode`:
+   ```sh
+   sudo ln -s lldb-vscode-15 lldb-vscode
+   ```
 
-1. Install `LLVM`.
+### For General Linux Users: Installing from Official Pre-compiled Binaries
 
-The easiest way to install `LLVM` is to use the pre-compiled binaries from the releases page: https://github.com/llvm/llvm-project/releases, for example, at the time of writing the latest version for Linux is: https://github.com/llvm/llvm-project/releases/download/llvmorg-15.0.2/clang+llvm-15.0.2-x86_64-unknown-linux-gnu-rhel86.tar.xz
+1. Download the latest pre-compiled LLVM binaries for Linux from the [releases page](https://github.com/llvm/llvm-project/releases). For example, at the time of writing, the latest version is available at:
+   ```
+   https://github.com/llvm/llvm-project/releases/download/llvmorg-17.0.6/clang+llvm-17.0.6-x86_64-linux-gnu-ubuntu-22.04.tar.xz
+   ```
+2. Unpack the binaries to a directory within your system's `$PATH`, such as `~/bin`, and create a symbolic link to the `lldb-vscode` executable located in the `bin` directory.
 
-2. Unpack the entire directory somewhere accessible in your system `$PATH` and create a symbolic link.
+![Screenshot depicting the unpacking process](https://user-images.githubusercontent.com/12832280/195423210-fea5970c-9453-4a8d-8acc-b0cfd5d626e6.png)
 
-If you have `~/bin` in your path then unpack `LLVM` there and make a symlink to the `lldb-vscode` file that lives in the `bin` directory.
+## Configuration for Rust
 
-![Screenshot from 2022-10-12 19-43-46](https://user-images.githubusercontent.com/12832280/195423210-fea5970c-9453-4a8d-8acc-b0cfd5d626e6.png)
-
-## Configure
-### Rust
-
-Helix supports debugging Rust, by default, with [`lldb-vscode`](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode), which is part of `llvm/lldb`.
-However, there is an issue where [string variables are displayed as memory addresses instead of their actual values](https://github.com/helix-editor/helix/issues/7007).
-
-To resolve this, [rust-lldb](https://github.com/rust-lang/rust/blob/master/src/etc/rust-lldb) provides a solution by executing specific lldb commands before loading the program  
-(your paths may be different depending on your rust installation):
+An issue exists where [string variables display as memory addresses instead of their actual values](https://github.com/helix-editor/helix/issues/7007). To address this, `rust-lldb` offers a workaround by running specific lldb commands before loading the program. The paths may differ based on your Rust installation:
 
 ```sh
-$ rust-lldb target/debug/hello_cargo
+rust-lldb target/debug/hello_cargo
 (lldb) command script import "/opt/homebrew/Cellar/rust/1.71.0/lib/rustlib/etc/lldb_lookup.py"
 (lldb) command source -s 0 '/opt/homebrew/Cellar/rust/1.71.0/lib/rustlib/etc/lldb_commands'
-Executing commands in '/opt/homebrew/Cellar/rust/1.71.0/lib/rustlib/etc/lldb_commands'.
 ```
 
-Once these commands are executed, the debugger can display the contents of local string variables:
+By executing these commands, the debugger can display the contents of local string variables as shown below:
 
 ```lldb
 (lldb) b src/main.rs:5
@@ -69,28 +75,24 @@ Process 62497 stopped
 (lldb)
 ```
 
-Within `lldb-vscode`, we can replicate this functionality by using [initCommands](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#launch-configuration-settings).
-
-Save the following python snipped as `/usr/local/etc/lldb_vscode_rustc_primer.py` (create the directory if it doesn't exist yet):
+For `lldb-vscode`, replicate this functionality using [initCommands](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#launch-configuration-settings). Save the following Python snippet as `/usr/local/etc/lldb_vscode_rustc_primer.py` (create the directory if necessary):
 
 ```python
 import subprocess
 import pathlib
 import lldb
 
-# determine the sysroot for the active rust interpreter
+# Determine the sysroot for the active Rust interpreter
 rustlib_etc = pathlib.Path(subprocess.getoutput('rustc --print sysroot')) / 'lib' / 'rustlib' / 'etc'
 if not rustlib_etc.exists():
     raise RuntimeError('Unable to determine rustc sysroot')
 
-# load lldb_lookup.py and execute lldb_commands with the correct path
+# Load lldb_lookup.py and execute lldb_commands with the correct path
 lldb.debugger.HandleCommand(f"""command script import "{rustlib_etc / 'lldb_lookup.py'}" """)
 lldb.debugger.HandleCommand(f"""command source -s 0 "{rustlib_etc / 'lldb_commands'}" """)
 ```
 
-This script will take care of finding your active rust installation and execute the lldb setup scripts the same way rust-lldb would.
-
-Then update your `~/.config/helix/languages.toml`:
+This script locates your active Rust installation and executes the lldb setup scripts as `rust-lldb` would. Update your `~/.config/helix/languages.toml` accordingly:
 
 ```toml
 [[language]]
@@ -108,57 +110,48 @@ completion = [ { name = "binary", completion = "filename" } ]
 args = { program = "{0}", initCommands = [ "command script import /usr/local/etc/lldb_vscode_rustc_primer.py" ] }
 ```
 
-# Codelldb [![GitHub release (latest by date)](https://img.shields.io/github/v/release/vadimcn/vscode-lldb)](https://github.com/vadimcn/vscode-lldb/releases/)
-## Install
+# Codelldb
 
-### Linux (tested in ubuntu)
+## Installation Instructions for Linux (Tested on Ubuntu)
 
-Access your user folder.
-```sh
-cd ~
-```
+1. Navigate to your home directory:
+   ```sh
+   cd ~
+   ```
+2. Determine your CPU's architecture to download the correct version of `codelldb`:
+   ```sh
+   lscpu | grep -oP 'Architecture:\s*\K.+'
+   ```
+3. Create a `bin` directory and access it:
+   ```sh
+   mkdir bin && cd bin
+   ```
+4. Use `curl` to download `codelldb`:
+   ```sh
+   sudo curl -L "https://github.com/vadimcn/vscode-lldb/releases/download/v1.7.0/codelldb-x86_64-linux.vsix" -o "codelldb-x86_64-linux.zip"
+   ```
+5. Unzip only the required folders (`extension/adapter` and `extension/lldb`):
+   ```sh
+   unzip "codelldb-x86_64-linux.zip" "extension/adapter/*" "extension/lldb/*"
+   ```
+6. Rename the `extension/` directory to `codelldb_adapter/`:
+   ```sh
+   mv extension/ codelldb_adapter
+   ```
+7. Remove the downloaded zip file:
+   ```sh
+   sudo rm "codelldb-x86_64-linux.zip"
+   ```
+8. Create a symbolic link from `codelldb_adapter/adapter/codelldb` to `/usr/bin/codelldb`:
+   ```sh
+   ln -s $(pwd)/codelldb_adapter/adapter/codelldb /usr/bin/codelldb
+   ```
 
-Check the architecture of the cpu to later download the correct version of `codelldb`.
-```sh
-lscpu | grep -oP 'Architecture:\s*\K.+'
-```
+Test the installation by running `codelldb -h`.
 
-create a folder named `bin` and access it.
-```sh
-mkdir bin && cd bin
-```
+## Configuration for Rust
 
-Will download `codelldb` through `curl`. ( `.vsix` can be opened as `.zip` ).
-```sh
-sudo curl -L "https://github.com/vadimcn/vscode-lldb/releases/download/v1.7.0/codelldb-x86_64-linux.vsix" -o "codelldb-x86_64-linux.zip"
-```
-
-Unzip only the necessary folders, in this case `extension/adapter` and `extension/lldb`.
-```sh
-unzip "codelldb-x86_64-linux.zip" "extension/adapter/*" "extension/lldb/*"
-```
-
-Rename the `extension/` folder to `codelldb_adapter/`
-```sh
-mv extension/ codelldb_adapter
-```
-
-Delete the unneeded `codelldb-x86_64-linux.zip` at this time.
-```sh
-sudo rm "codelldb-x86_64-linux.zip"
-```
-
-Create the symlink from `codelldb_adapter/adapter/codelldb` to `/usr/bin/codelldb` and you're done.
-```sh
-ln -s $(pwd)/codelldb_adapter/adapter/codelldb /usr/bin/codelldb
-```
-
-Test: `codelldb -h`
-
-## Configure
-### Rust
-
-You can also use [`vscode-lldb`](https://github.com/vadimcn/vscode-lldb)'s [adapter](https://github.com/vadimcn/vscode-lldb/tree/master/adapter) named `codelldb`. (Note, the names can be confusing. `vscode-lldb` is a separate project from the aforementioned `lldb-vscode`.)
+You can also use `vscode-lldb`'s `codelldb` adapter for debugging Rust:
 
 ```toml
 [[language]]
@@ -182,13 +175,13 @@ program = "{0}"
 runInTerminal = true
 ```
 
-Test with: `debug-start binary target/debug/zellij`, for example.
-Status: start/stop debugging works, breakpoints work
+Test with `debug-start binary target/debug/zellij`, for example. Starting/stopping debugging and setting breakpoints should work as expected.
 
-## Addendum For users who installed a debugger successfully but cannot attach to a running process
+## Additional Information for Users Unable to Attach to a Running Process
 
-If on Linux, trying to attach to a running process for debugging and being refused by the adapter due to a message similar to `Operation not permitted`, ensure `ptrace` is not blocking you. This can be done by following this [Microsoft troubleshooting guide](https://github.com/Microsoft/MIEngine/wiki/Troubleshoot-attaching-to-processes-using-GDB).
+If you're on Linux and unable to attach to a running process due to an "Operation not permitted" error, check if `ptrace` is blocking you. Consult this [Microsoft troubleshooting guide](https://github.com/Microsoft/MIEngine/wiki/Troubleshoot-attaching-to-processes-using-GDB) for solutions.
 
-Summary of steps needed to be done are one of:
-1. Ensure `/proc/sys/kernel/yama/ptrace_scope` has a `0` as value, instead of 1
-2. If the file is not present or Yama is not used, use `libcap2-bin` to assign ptrace specific permissions to the debug adapter (overriding the command used by Helix, usually set in a `languages.toml` file).
+Possible solutions include:
+
+1. Setting the value of `/proc/sys/kernel/yama/ptrace_scope` to `0` rather than `1`.
+2. If the file is not present or Yama is not used, use `libcap2-bin` to grant `ptrace` permissions to the debug adapter (typically configured in `languages.toml`).
