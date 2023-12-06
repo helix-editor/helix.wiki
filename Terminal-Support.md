@@ -2,7 +2,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 
 |           |[Focus Events]|[Bracketed Paste]|[Set OS Clipboard]|[Extended Underlines]|[Enhanced Keyboard Protocol]|
 |-----------|--------------|-----------------|------------------|---------------------|----------------------------|
-|[Alacritty]| ✅           | ✅              | ✅               | ✅         | ❌ ([alacritty#7125](https://github.com/alacritty/alacritty/pull/7125)) |
+|[Alacritty]| ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[foot]     | ✅           | ✅              | ✅               | ❌ ([foot/1099](https://codeberg.org/dnkl/foot/pulls/1099))                 | ✅                         |
@@ -80,7 +80,7 @@ Some terminals have this protocol disabled by default. To enable it in WezTerm, 
 
 ## Alacritty
 
-[Alacritty](https://alacritty.org/) was tested using version 0.10.0 on 2022-08-11.
+[Alacritty](https://alacritty.org/) was tested using version 0.13.0-dev on 2023-12-06.
 
 ## Kitty
 
