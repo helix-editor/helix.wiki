@@ -10,6 +10,12 @@ This page can provide additional debugger configurations beyond [the ones shippe
 2. Add `$(brew --prefix)/opt/llvm/bin` your PATH, usually in your ~/.bashrc or .zshrc file.
 3. Restart your shell
 
+## Debian 12 users
+
+1. `sudo apt install lldb-15`
+2. `cd $(dirname $(which lldb-vscode-15))`
+3. `sudo ln -s lldb-vscode-15 lldb-vscode`
+
 ## Configure
 ### Rust
 
