@@ -2,7 +2,7 @@ This page provides additional debugger configurations beyond the default ones in
 
 # lldb-vscode
 
-Helix natively supports debugging Rust with `lldb-vscode`, which is part of `llvm/lldb`.
+Helix natively supports debugging Rust, Zig, C, and C++ with `lldb-vscode`, which is part of `llvm/lldb`.
 
 ## Installation Instructions
 
