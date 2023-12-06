@@ -10,11 +10,23 @@ This page can provide additional debugger configurations beyond [the ones shippe
 2. Add `$(brew --prefix)/opt/llvm/bin` your PATH, usually in your ~/.bashrc or .zshrc file.
 3. Restart your shell
 
-## Debian 12 users
+### Debian 12 users
 
 1. `sudo apt install lldb-15`
 2. `cd $(dirname $(which lldb-vscode-15))`
 3. `sudo ln -s lldb-vscode-15 lldb-vscode`
+
+### General Linux users: install from official pre-compiled binaries
+
+1. Install `LLVM`.
+
+The easiest way to install `LLVM` is to use the pre-compiled binaries from the releases page: https://github.com/llvm/llvm-project/releases, for example, at the time of writing the latest version for Linux is: https://github.com/llvm/llvm-project/releases/download/llvmorg-15.0.2/clang+llvm-15.0.2-x86_64-unknown-linux-gnu-rhel86.tar.xz
+
+2. Unpack the entire directory somewhere accessible in your system `$PATH` and create a symbolic link.
+
+If you have `~/bin` in your path then unpack `LLVM` there and make a symlink to the `lldb-vscode` file that lives in the `bin` directory.
+
+![Screenshot from 2022-10-12 19-43-46](https://user-images.githubusercontent.com/12832280/195423210-fea5970c-9453-4a8d-8acc-b0cfd5d626e6.png)
 
 ## Configure
 ### Rust
@@ -173,23 +185,7 @@ runInTerminal = true
 Test with: `debug-start binary target/debug/zellij`, for example.
 Status: start/stop debugging works, breakpoints work
 
-## Addendum: For users who can't make any of the above work
-
-To simply install the default debugger that will work out of the box you need to:
-
-1. Install `LLVM`.
-
-The easiest way to do this is to use the pre-compiled binaries from the releases page: https://github.com/llvm/llvm-project/releases, for example, at the time of writing the latest version for Linux is: https://github.com/llvm/llvm-project/releases/download/llvmorg-15.0.2/clang+llvm-15.0.2-x86_64-unknown-linux-gnu-rhel86.tar.xz
-
-2. Unpack the entire directory somewhere accessible in your system `$PATH` and create a symbolic link.
-
-If you have `~/bin` in your path then unpack `LLVM` there and make a symlink to the `lldb-vscode` file that lives in the `bin` directory.
-
-![Screenshot from 2022-10-12 19-43-46](https://user-images.githubusercontent.com/12832280/195423210-fea5970c-9453-4a8d-8acc-b0cfd5d626e6.png)
-
-Now when you run the debugger in Helix select `launch debug target` and `binary`, then for example, to debug Rust, `target/debug/` and the name of your executable.
-
-## Addendum 2: For users who installed a debugger successfully but cannot attach to a running process
+## Addendum For users who installed a debugger successfully but cannot attach to a running process
 
 If on Linux, trying to attach to a running process for debugging and being refused by the adapter due to a message similar to `Operation not permitted`, ensure `ptrace` is not blocking you. This can be done by following this [Microsoft troubleshooting guide](https://github.com/Microsoft/MIEngine/wiki/Troubleshoot-attaching-to-processes-using-GDB).
 
