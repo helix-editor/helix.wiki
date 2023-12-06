@@ -1056,6 +1056,7 @@ comment-token = "#"
 language-servers = [ "uiua-lsp" ]
 indent = { tab-width = 2, unit = "  " }
 shebangs = ["uiua"]
+auto-pairs = {'(' = ')', '{' = '}', '[' = ']', '"' = '"'}
 ```
 
 ## WGSL
