@@ -139,6 +139,33 @@ clangd relies on a [JSON compilation database](https://clang.llvm.org/docs/JSONC
 as `compile_commands.json` or, for simpler projects, a `compile_flags.txt`.
 For details on how to automatically generate one using CMake look [here](https://cmake.org/cmake/help/latest/variable/CMAKE_EXPORT_COMPILE_COMMANDS.html). Alternatively, you can use [Bear](https://github.com/rizsotto/Bear).
 
+## Crystal
+
+Core `languages.toml` contains configuration options, view at the top level of this repo.  
+Install the unofficial LSP server [Crystalline](https://github.com/elbywan/crystalline). Below is copied from the LSP repo.
+
+##### Linux (x86_64)
+
+```sh
+wget https://github.com/elbywan/crystalline/releases/latest/download/crystalline_x86_64-unknown-linux-musl.gz -O crystalline.gz &&\
+gzip -d crystalline.gz &&\
+chmod u+x crystalline
+```
+
+###### ArchLinux
+
+```sh
+yay -S crystalline
+```
+
+##### MacOS
+
+Install using [homebrew](https://brew.sh):
+
+```sh
+brew install crystalline
+```
+
 ## CSS
 
 https://github.com/hrsh7th/vscode-langservers-extracted
