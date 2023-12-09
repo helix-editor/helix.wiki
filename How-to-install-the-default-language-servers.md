@@ -1066,6 +1066,7 @@ Run `taplo lsp --help` for more info.
 
 - language: https://www.uiua.org
 - lsp: https://github.com/uiua-lang/uiua?tab=readme-ov-file#language-server
+- tree-sitter: https://github.com/shnarazk/tree-sitter-uiua
 
 ```toml
 [language-server.uiua-lsp]
