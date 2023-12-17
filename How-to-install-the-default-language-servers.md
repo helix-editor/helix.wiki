@@ -1044,7 +1044,7 @@ https://github.com/tailwindlabs/tailwindcss-intellisense
 `tailwindcss-language-server` can be installed via `npm`:
 
 ```sh
-npm i -g @tailwindcss/language-server
+npm i -g @tailwindcss/language-server@insiders
 ```
 
 Add this to your local languages.toml file to enable it
@@ -1066,6 +1066,10 @@ language-servers = [ "typescript-language-server", "tailwindcss-ls" ]
 [[language]]
 name = "tsx"
 language-servers = [ "typescript-language-server", "tailwindcss-ls" ]
+
+[[language]]
+name = "svelte"
+language-servers = [ "svelteserver", "tailwindcss-ls" ]
 ```
 
 ## TOML
