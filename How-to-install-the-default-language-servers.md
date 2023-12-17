@@ -473,7 +473,7 @@ language-servers = [ "phpactor" ]
 https://intelephense.com
 
 > [!WARNING]
-> Please be advised that the Intelephense LSP is a **proprietary and closed source product** that necessitates the compliance with a restrictive license that is not disclosed during installation or usage.
+> Intelephense is proprietary. Please read its licensing terms beforehand.
 
 `intelephense` can be installed via `npm`:
 
