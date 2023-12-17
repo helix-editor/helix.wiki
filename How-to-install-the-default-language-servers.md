@@ -468,12 +468,12 @@ name = "php"
 language-servers = [ "phpactor" ]
 ```
 
-### Intelephense **(proprietary)**
+### Intelephense
 
 https://intelephense.com
 
 > [!WARNING]
-> Intelephense is proprietary. Please read its licensing terms beforehand.
+> Intelephense is proprietary, so be sure to review its licensing terms.
 
 `intelephense` can be installed via `npm`:
 
