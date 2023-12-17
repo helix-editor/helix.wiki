@@ -470,10 +470,10 @@ language-servers = [ "phpactor" ]
 
 ### Intelephense
 
-https://intelephense.com
-
 > [!WARNING]
 > Intelephense is proprietary, so be sure to review its licensing terms.
+
+https://intelephense.com
 
 `intelephense` can be installed via `npm`:
 
