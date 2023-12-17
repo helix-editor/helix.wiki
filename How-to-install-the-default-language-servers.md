@@ -1037,6 +1037,37 @@ Then for each svelte project update your `tsconfig.json`/`jsconfig.json` to add 
 
 Further information on `js` and `ts` integration for svelte can be found [here](https://github.com/sveltejs/language-tools/tree/master/packages/typescript-plugin).
 
+## TailwindCSS
+
+https://github.com/tailwindlabs/tailwindcss-intellisense
+
+`tailwindcss-language-server` can be installed via `npm`:
+
+```sh
+npm i -g @tailwindcss/language-server
+```
+
+Add this to your local languages.toml file to enable it
+
+`languages.toml`:
+```toml
+[[language]]
+name = "html"
+language-servers = [ "vscode-html-language-server", "tailwindcss-ls" ]
+
+[[language]]
+name = "css"
+language-servers = [ "vscode-css-language-server", "tailwindcss-ls" ]
+
+[[language]]
+name = "jsx"
+language-servers = [ "typescript-language-server", "tailwindcss-ls" ]
+
+[[language]]
+name = "tsx"
+language-servers = [ "typescript-language-server", "tailwindcss-ls" ]
+```
+
 ## TOML
 
 https://taplo.tamasfe.dev/
