@@ -1044,7 +1044,7 @@ https://github.com/tailwindlabs/tailwindcss-intellisense
 `tailwindcss-language-server` can be installed via `npm`:
 
 ```sh
-npm i -g @tailwindcss/language-server@insiders
+npm i -g @tailwindcss/language-server
 ```
 
 Add this to your local languages.toml file to enable it
