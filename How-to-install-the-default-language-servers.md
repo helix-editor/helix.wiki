@@ -1072,6 +1072,17 @@ name = "svelte"
 language-servers = [ "svelteserver", "tailwindcss-ls" ]
 ```
 
+If you want to use TailwindCSS language server with other languages, configure like example below. The example is with rust.
+
+```toml
+[[language]]
+name = "rust"
+language-servers = ["rust-analyzer", "tailwindcss-ls"]
+
+[language-server.tailwindcss-ls]
+config = { userLanguages = { rust = "html", "*.rs" = "html" } }
+```
+
 ## TOML
 
 https://taplo.tamasfe.dev/
