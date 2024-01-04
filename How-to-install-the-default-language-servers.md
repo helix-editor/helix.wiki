@@ -176,7 +176,7 @@ https://github.com/hrsh7th/vscode-langservers-extracted
 npm i -g vscode-langservers-extracted
 ```
 
-## OmniSharp
+## C#
 
 https://github.com/omnisharp/omnisharp-roslyn
 OmniSharp server based on Roslyn workspaces
@@ -194,7 +194,7 @@ To use Omnisharp, you only need to have the `OmniSharp` binary in your environme
 
 #### macOS
 
-Because OmniSharp is not shipped as a binary file, instead as `OmniSharp.dll`, it needs to be run using `dotnet`. As such the `languages.toml` config should be changed to this:
+Download the `-netX.0` build. Because OmniSharp is not shipped as a binary file, instead as `OmniSharp.dll`, it needs to be run using `dotnet`. As such the `languages.toml` config should be changed to this:
 
 ```toml
 [language-server.omnisharp]
