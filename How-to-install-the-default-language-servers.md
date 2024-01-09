@@ -518,6 +518,8 @@ go install github.com/grafana/jsonnet-language-server@latest
 
 ## TypeScript
 
+### typescript-language-server
+
 https://github.com/typescript-language-server/typescript-language-server
 
 `typescript-language-server` depends on `typescript`. Both packages can be installed via `npm`:
@@ -543,6 +545,16 @@ Here's an example that disables type checking in JavaScript files.
   "exclude": ["node_modules"]
 }
 ```
+### Biome
+
+Biome is a fast and efficient toolchain for web development that formats and lints code, supporting JavaScript, TypeScript, JSX, and JSON, with over 190 rules and high compatibility with existing tools like Prettier. 
+
+```sh
+npm install --save-dev --save-exact @biomejs/biome
+```
+
+Follow the official instructions on [how to configure Biome for Helix](https://github.com/biomejs/biome/blob/main/editors/helix/manual.md).
+
 ## Java
 
 https://github.com/eclipse/eclipse.jdt.ls
