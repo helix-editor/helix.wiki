@@ -711,6 +711,33 @@ Install using
 npm install -g markdoc-ls
 ```
 
+## MATLAB
+
+[matlab-language-server](https://github.com/mathworks/MATLAB-language-server)
+
+Note: as per the README, "MATLAB language server requires MATLAB version R2021a or later."
+
+```toml
+[language-server.matlab-ls]
+command = "matlab-language-server"
+args = ["--stdio"]
+
+[language-server.matlab-ls.config.MATLAB]
+indexWorkspace = false
+installPath = "/PATH/TO/MATLAB/INSTALLATION"
+matlabConnectionTiming = "onStart"
+telemetry = false
+
+[[language]]
+name = "matlab"
+scope = "source.m"
+file-types = ["m"]
+language-servers = ["matlab-ls"]
+comment-token = "%"
+shebangs = ["octave-cli", "matlab"]
+indent = { tab-width = 2, unit = "  " }
+```
+
 ## Mint
 
 https://www.mint-lang.com
