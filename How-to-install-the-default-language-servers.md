@@ -1183,12 +1183,12 @@ cargo install --git https://github.com/wgsl-analyzer/wgsl-analyzer wgsl_analyzer
 
 ## V
 
-https://github.com/v-analyzer/v-analyzer
+https://github.com/vlang/v-analyzer
 
 install and build:
 
 ```sh
-git clone https://github.com/v-analyzer/v-analyzer
+git clone https://github.com/vlang/v-analyzer
 cd v-analyzer
 v build.vsh release
 ```
