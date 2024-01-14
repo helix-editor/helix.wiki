@@ -39,7 +39,7 @@ You can also set the timeout to a low value instead:
 - For tmux.conf, `set -sg escape-time 10`
 - For screenrc, `maptimeout 10`
 
-For why this doesn't appear to happen in Neovim and Vim, see: https://github.com/neovim/neovim/wiki/FAQ#esc-in-tmux-or-gnu-screen-is-delayed
+For why this doesn't appear to happen in Neovim and Vim, [see `ESC IN TMUX OR GNU SCREEN IS DELAYED` in Neovim's FAQ](https://github.com/neovim/neovim/wiki/FAQ#esc-in-tmux-or-gnu-screen-is-delayed).
 
 ### Copy/paste from/to system clipboard not working
 
