@@ -1122,6 +1122,10 @@ language-servers = ["rust-analyzer", "tailwindcss-ls"]
 config = { userLanguages = { rust = "html", "*.rs" = "html" } }
 ```
 
+## Terraform
+
+You'll need `terraform-ls` installed; the instructions are [here](https://github.com/hashicorp/terraform-ls/blob/main/docs/installation.md).
+
 ## TOML
 
 https://taplo.tamasfe.dev/
