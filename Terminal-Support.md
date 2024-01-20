@@ -104,12 +104,14 @@ Some terminals have this protocol disabled by default. To enable it in WezTerm, 
 
 [Windows Terminal](https://github.com/microsoft/terminal) was testing using version 1.18.2822.0 on 2023-10-13.
 
+## iTerm2
+
+[iTerm2](https://iterm2.com) was checked on 2024-01-19
+
 # Unsupported Terminals
 
 ## Terminal.app
 
 As of version 2.12.7 (445) on Mac OS 12.5, it doesn't support [truecolor](https://github.com/termstandard/colors).
 
-## iTerm2
 
-[iTerm2](https://iterm2.com) was checked on 2024-01-19
