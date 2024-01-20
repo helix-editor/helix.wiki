@@ -5,10 +5,10 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Alacritty]| ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
-|[foot]     | ✅           | ✅              | ✅               | ❌ ([foot/1099](https://codeberg.org/dnkl/foot/pulls/1099))                 | ✅                         |
+|[foot]     | ✅           | ✅              | ✅               | ❌ ([foot#1099](https://codeberg.org/dnkl/foot/pulls/1099))                 | ✅                         |
 |[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[Windows Terminal] | ✅   | ✅              | ✅               | ✅ | ❌ ([microsoft/terminal#11509](https://github.com/microsoft/terminal/issues/11509)) |
-| [iTerm2]  | ✅           | ✅              | ✅               | ✅                  | ❌ ([iterm2/10017](https://gitlab.com/gnachman/iterm2/-/issues/10017)) |
+| [iTerm2]  | ✅           | ✅              | ✅               | ✅                  | ❌ ([iterm2#10017](https://gitlab.com/gnachman/iterm2/-/issues/10017)) |
 
 [Focus Events]: #focus-events
 [Bracketed Paste]: #bracketed-paste
