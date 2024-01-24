@@ -93,3 +93,11 @@ setting a bookmark (bookmarking a location):
 * helix: there are no named bookmarks, but you can save a location in the jumplist with `C-s`, then jump back to that location by opening the jumplist picker with `<space>-j`, or back in the jumplist with `C-o` and forward with `C-i`
 
 Helix allows [some limited movement in `insert` mode](https://docs.helix-editor.com/keymap.html#insert-mode) without switching to `normal` mode.
+
+Unlike Vim, under Helix, the cursor shape is the same (block) in insert mode and normal mode.
+This can be adjusted in configuration:
+
+```toml
+[editor.cursor-shape]
+insert = "bar"
+```
