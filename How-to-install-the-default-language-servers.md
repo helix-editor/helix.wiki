@@ -139,6 +139,15 @@ clangd relies on a [JSON compilation database](https://clang.llvm.org/docs/JSONC
 as `compile_commands.json` or, for simpler projects, a `compile_flags.txt`.
 For details on how to automatically generate one using CMake look [here](https://cmake.org/cmake/help/latest/variable/CMAKE_EXPORT_COMPILE_COMMANDS.html). Alternatively, you can use [Bear](https://github.com/rizsotto/Bear).
 
+## Clojure
+Please go to the installation page. https://clojure-lsp.io/installation/
+
+An example for MacOs/Linux (copied from the installation page)
+```shell
+brew remove clojure-lsp # if you have old clojure-lsp installed via brew
+brew install clojure-lsp/brew/clojure-lsp-native
+```
+
 ## Crystal
 
 Core `languages.toml` contains configuration options, view at the top level of this repo.  
