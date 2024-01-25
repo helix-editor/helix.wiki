@@ -949,6 +949,16 @@ You can download it from its [releases page](https://github.com/kitagry/regols/r
 $ go install github.com/kitagry/regols@latest
 ```
 
+## Prolog
+An implementation of the language server protocol for SWI-Prolog
+
+https://github.com/jamesnvc/lsp_server
+
+Install the `swi-prolog` package. and run `swipl`
+```
+?- pack_install(lsp_server).
+```
+
 ## R
 
 An implementation of the Language Server Protocol for R.
