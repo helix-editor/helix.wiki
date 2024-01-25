@@ -1,4 +1,4 @@
-Current keymap ([KLE](http://www.keyboard-layout-editor.com/#/gists/0e45da1f7e56b54c7f287551415b3fa8)):
+Somewhat outdated keymap ([KLE](http://www.keyboard-layout-editor.com/#/gists/0e45da1f7e56b54c7f287551415b3fa8)):
 
 ![preview](https://user-images.githubusercontent.com/91177333/192541110-19a94459-9467-41f6-bbd8-56d02e99ba32.png)
 
