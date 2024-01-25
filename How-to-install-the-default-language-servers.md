@@ -954,7 +954,7 @@ An implementation of the language server protocol for SWI-Prolog
 
 https://github.com/jamesnvc/lsp_server
 
-Install the `swi-prolog` package. and run `swipl`
+Install the `swi-prolog` package and run `swipl`:
 ```
 ?- pack_install(lsp_server).
 ```
