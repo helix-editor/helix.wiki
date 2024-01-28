@@ -533,14 +533,30 @@ Installation instructions can be found on the [projects README](https://github.c
 
 On macOS installation can also be done via `brew install jdtls`.
 
-For `jdtls` versions older than `1.16.0`: the `-data` parameter must be passed to `jdtls` and it must be different for each project. This can be achieved by adding a `.helix/languages.toml` configuration to the project root:
+On debian based distros try a fantastic install script made by [eruizc-dev](https://github.com/eruizc-dev): [jdtls-launcher](https://github.com/eruizc-dev/jdtls-launcher). 
+
+For the Arch Linux: `yay -Sy jdtls` [AUR jdtls source](https://aur.archlinux.org/packages/jdtls).
+
+After installing, test to see if the `jdtls` works out of the box (it should work for the debian script). For versions older than `1.16.0`: the `-data` parameter must be passed to `jdtls` and it must be different for each project. This can be achieved by adding a `.helix/languages.toml` configuration to the project root:
 
 ```toml
-[language-server.jdtls]
-args = ["-data", "/home/my_user/.cache/jdtls/my_project"]
+[language-server]
+jdtls = { command = "jdtls" }
+language-server = { command = "jdtls", args = [
+  "-data", "/home/<USER>/.cache/jdtls/workspace"
+  ]}
+
+[[language]]
+name = "java"
+scope = "source.java"
+injection-regex = "java"
+file-types = ["java"]
+roots = ["pom.xml", "build.gradle", ]
+indent = { tab-width = 4, unit = "    " }
+language-servers = [ "jdtls" ]
 ```
 
-Note: the `-data` parameter must be outside the project directory.
+Note: the `-data` parameter must be up one directory from the project directory.
 
 ## Julia
 
