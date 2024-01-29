@@ -34,7 +34,7 @@ Helix natively supports debugging Rust, Zig, C, and C++ with `lldb-vscode`, whic
 
 ### For Arch Linux users
 
-`pacman -S llvm`
+`pacman -S lldb`
 
 ### For General Linux Users: Installing from Official Pre-compiled Binaries
 
