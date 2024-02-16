@@ -331,6 +331,14 @@ https://github.com/fsharp/FsAutoComplete
 dotnet tool install --global fsautocomplete
 ```
 
+## GraphQL
+
+https://github.com/graphql/graphiql/blob/main/packages/graphql-language-service-cli/
+
+```sh
+npm i -g graphql-language-service-cli
+```
+
 ## Unison
 
 Unison language server.
