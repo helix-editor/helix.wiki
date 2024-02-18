@@ -112,6 +112,8 @@ There's two prototypes we're exploring that could potentially exist side by side
 _Originally posted in https://github.com/helix-editor/helix/discussions/3806#discussioncomment-4438007_
 ____
 
+As of February 2024, this is being worked on in https://github.com/helix-editor/helix/pull/8675
+
 * Past discussions:
  ** https://github.com/helix-editor/helix/issues/122[Initial discussion]
  ** https://github.com/helix-editor/helix/discussions/580[Pre-RFC discussion]
