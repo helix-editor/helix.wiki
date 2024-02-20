@@ -165,3 +165,51 @@ KEYS*: All KEYS other than U, K and C
 |`A-{`|`A-}`    |
 |`A-^`|`A-*`    |
 |`A-&`|`S-arrow`|
+
+# Nix / Home Manager snippet
+
+This snippet was designed to transparently honor the changes from normal mode to select mode when you have rebound a lot of things:
+
+(_I disabled a lot of keys with `no_op` to essentially redo the entire layout. This mapping helped me "align" the selection mode._)
+```nix
+{
+    keys = let
+      normal = importTOML ./keys.normal.toml;
+      mapping_table = {
+        # searching for all command having a correspondence with extend_ prefix
+        # https://github.com/helix-editor/helix/blob/master/helix-term/src/commands.rs
+        # see also: https://docs.helix-editor.com/keymap.html#select--extend-mode
+        # > Select mode echoes Normal mode, but changes any movements to extend
+        # > selections rather than replace them. Goto motions are also changed to extend [...]
+        # goto commands seems to have a different handling
+        "move_char_left" = "extend_char_left";
+        "move_char_right" = "extend_char_right";
+        "move_line_down" = "extend_line_down";
+        "move_line_up" = "extend_line_up";
+        "move_visual_line_down" = "extend_line_down";
+        "move_visual_line_up" = "extend_line_up";
+        "move_prev_word_start" = "extend_prev_word_start";
+        "move_next_word_end" = "extend_next_word_end";
+        "move_prev_long_word_start" = "extend_prev_long_word_start";
+        "move_next_long_word_end" = "extend_next_long_word_end";
+        "move_parent_node_start" = "extend_parent_node_start";
+        "move_parent_node_end" = "extend_parent_node_end";
+        "find_till_char" = "extend_till_char";
+        "find_next_char" = "extend_next_char";
+        "till_prev_char" = "extend_till_prev_char";
+        "find_prev_char" = "extend_prev_char";
+        "search_next" = "extend_search_prev";
+        "search_prev" = "extend_search_prev";
+      };
+    in {
+      inherit normal;
+      select =
+        mapAttrs (_: v: mapping_table.${v} or v) normal
+        // {
+          # rebound select mode key in normal mode -> override "append" in select mode
+          "a" = "no_op";
+          "C-a" = "no_op";
+        };
+    };
+}
+```
