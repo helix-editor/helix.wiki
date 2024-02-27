@@ -197,7 +197,7 @@ Omnisharp requires the [dotnet-sdk](https://dotnet.microsoft.com/download) to be
 
 ### Usage
 
-#### Windows
+#### Linux and Windows
 
 To use Omnisharp, you only need to have the `OmniSharp` binary in your environment path. The default `languages.toml` configuration should work fine.
 
