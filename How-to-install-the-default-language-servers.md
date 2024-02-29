@@ -665,6 +665,24 @@ ltex.dictionary = { "en-US" = ["builtin"], "en-GB" = ["builtin"] }
 
 Currently, [the ability to add to your user dictionary while running Helix is not supported](https://github.com/valentjn/ltex-ls/issues/231), so adding words to the config is the best workaround.
 
+### `markdown-oxide` 
+
+An alternative to `marksman` that provides support for advanced markdown PKM systems in your favorite text editor. It features complete compatibility with Obsidian.md markdown syntax and bases its features on the features of the Obsidian.md editor. For a list of all features, check out the [README](https://github.com/Feel-ix-343/markdown-oxide?tab=readme-ov-file#features)
+
+- It can be installed for Arch from the AUR under the name `markdown-oxide-git`
+
+```sh
+paru -S markdown-oxide-git
+```
+
+- Or it can be installed by `cargo`
+
+```sh
+cargo install --git https://github.com/Feel-ix-343/markdown-oxide.git markdown-oxide
+```
+
+- And finally by following [these directions](https://github.com/Feel-ix-343/markdown-oxide?tab=readme-ov-file#manual-for-macos-windows-and-other-linux-distributions)
+
 
 ## Scala
 
