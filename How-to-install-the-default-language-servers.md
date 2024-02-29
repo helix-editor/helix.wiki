@@ -692,6 +692,7 @@ markdown-oxide = { command = "markdown-oxide" }
 # ...
 
 [[language]]
+name = "markdown"
 language-servers = [ "markdown-oxide" ] # or [ "markdown-oxide", "ltex-ls", ...]; just make sure to remove marksman so markdown-oxide functions properly
  ```
 
