@@ -683,6 +683,18 @@ cargo install --git https://github.com/Feel-ix-343/markdown-oxide.git markdown-o
 
 - And finally by following [these directions](https://github.com/Feel-ix-343/markdown-oxide?tab=readme-ov-file#manual-for-macos-windows-and-other-linux-distributions)
 
+If #9758 is merged, the above steps should be all that is required. However, until then update your helix config with the following after installing the language server:
+
+```toml
+[language-servers]
+markdown-oxide = { command = "markdown-oxide" }
+
+# ...
+
+[[language]]
+language-servers = [ "markdown-oxide" ] # or [ "markdown-oxide", "ltex-ls", ...]
+ ```
+
 
 ## Scala
 
