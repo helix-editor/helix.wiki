@@ -423,7 +423,7 @@ The LSP formatter (`gofmt`) does not fix imports, `goimports` should be used ins
 `languages.toml`
 
 ```toml
-[[languages]]
+[[language]]
 name = "go"
 auto-format = true
 formatter = { command = "goimports" }
