@@ -429,6 +429,18 @@ auto-format = true
 formatter = { command = "goimports" }
 ```
 
+## Haskell
+
+Haskell Language Server.
+
+https://github.com/haskell/haskell-language-server
+
+## Helm
+
+The Helm-ls installation guide can be found under the "Getting Started" section in the readme.
+
+https://github.com/mrjosh/helm-ls#getting-started
+
 ## HTML
 
 https://github.com/hrsh7th/vscode-langservers-extracted
@@ -438,12 +450,6 @@ https://github.com/hrsh7th/vscode-langservers-extracted
 ```sh
 npm i -g vscode-langservers-extracted
 ```
-
-## Haskell
-
-Haskell Language Server.
-
-https://github.com/haskell/haskell-language-server
 
 ## PHP
 
