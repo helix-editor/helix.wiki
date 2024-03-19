@@ -833,6 +833,16 @@ Implemented as a Language Server using the Microsoft LSP libraries along with Pe
 
 Perl Navigator can be installed by downloading the latest release for your platform at [the project's releases page](https://github.com/bscan/PerlNavigator/releases) and putting the perlnavigator executable somewhere in your PATH.
 
+## PKGBUILD
+
+https://github.com/termux/termux-language-server
+
+### Archlinux
+
+```bash
+yay -S termux-language-server
+```
+
 
 ## PowerShell
 
