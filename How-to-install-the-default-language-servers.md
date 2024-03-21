@@ -897,6 +897,26 @@ pip install -U 'python-lsp-server[all]'
 The `[all]` above refers to the optional providers supported.
 You can fine-tune what to install following the instructions [here](https://github.com/python-lsp/python-lsp-server#installation).
 
+### Python - pylsp-mypy
+[python-lsp/pylsp-mypy](https://github.com/python-lsp/pylsp-mypy)  (`pylsp-mypy`) is a Mypy (type checker) plugin for Pylsp.
+First do the steps in Pylsp section and then install pylsp-mypy:
+
+```console
+pip install pylsp-mypy
+```
+
+`languages.toml`
+```toml
+[[language]]
+name = "python"
+language-servers = ["pylsp"]
+
+[language-server.pylsp.config.pylsp]
+plugins.pyls_mypy.enabled = true
+plugins.pyls_mypy.live_mode = true
+```
+
+
 ### python-lsp-ruff
 
 [python-lsp/python-lsp-ruff](https://github.com/python-lsp/python-lsp-ruff) is a plugin for pylsp that provides support for [ruff (see below)](#python---ruff).
