@@ -310,3 +310,27 @@ name = "typst"
 formatter = { command = "typstfmt", args = ["--output", "-"] }
 auto-format = true
 ```
+
+# google-java-format
+
+https://github.com/google/google-java-format
+
+Java code formatter. Reformats Java source code to comply with [Google Java Style](https://google.github.io/styleguide/javaguide.html).
+
+Create a shell script with the content below with execution permission, include it in the PATH to use four spaces instead of tabs.
+
+```bash
+#!/usr/bin/env bash
+
+$JAVA_HOME/bin/java -jar <path-to-jar-file>/google-java-format-1.21.0-all-deps.jar -a $1
+```
+
+In languages.toml file:
+
+```toml
+[[language]]
+name = "java"
+indent = { tab-width = 4, unit = "    " }
+formatter = { command = "google-java-format", args = ["-"] }
+auto-format = true
+```
