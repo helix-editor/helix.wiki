@@ -241,12 +241,34 @@ Deno requires custom configuration in `languages.toml` see https://github.com/de
 
 ```toml
 [[language]]
+name = "javascript"
+shebangs = ["deno"]
+roots = ["deno.json", "deno.jsonc"]
+file-types = ["js"]
+language-servers = ["deno-lsp", "biome"]
+auto-format = true
+[[language]]
 name = "typescript"
 shebangs = ["deno"]
 roots = ["deno.json", "deno.jsonc"]
-file-types = ["js", "ts", "jsx", "tsx"]
-language-servers = ["deno-lsp"]
+file-types = ["ts"]
+language-servers = ["deno-lsp", "biome"]
 auto-format = true
+[[language]]
+name = "jsx"
+shebangs = ["deno"]
+roots = ["deno.json", "deno.jsonc"]
+file-types = ["jsx"]
+language-servers = ["deno-lsp", "biome"]
+auto-format = true
+[[language]]
+name = "tsx"
+shebangs = ["deno"]
+roots = ["deno.json", "deno.jsonc"]
+file-types = ["tsx"]
+language-servers = ["deno-lsp", "biome"]
+auto-format = true
+
 
 [language-server.deno-lsp]
 command = "deno"
