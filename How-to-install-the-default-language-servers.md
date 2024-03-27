@@ -245,29 +245,30 @@ name = "javascript"
 shebangs = ["deno"]
 roots = ["deno.json", "deno.jsonc"]
 file-types = ["js"]
-language-servers = ["deno-lsp", "biome"]
+language-servers = ["deno-lsp"]
 auto-format = true
 [[language]]
 name = "typescript"
 shebangs = ["deno"]
 roots = ["deno.json", "deno.jsonc"]
 file-types = ["ts"]
-language-servers = ["deno-lsp", "biome"]
+language-servers = ["deno-lsp"]
 auto-format = true
 [[language]]
 name = "jsx"
 shebangs = ["deno"]
 roots = ["deno.json", "deno.jsonc"]
 file-types = ["jsx"]
-language-servers = ["deno-lsp", "biome"]
+language-servers = ["deno-lsp"]
 auto-format = true
 [[language]]
 name = "tsx"
 shebangs = ["deno"]
 roots = ["deno.json", "deno.jsonc"]
 file-types = ["tsx"]
-language-servers = ["deno-lsp", "biome"]
+language-servers = ["deno-lsp"]
 auto-format = true
+
 
 
 [language-server.deno-lsp]
