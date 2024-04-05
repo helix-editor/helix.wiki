@@ -866,17 +866,6 @@ opam install ocaml-lsp-server
 
 Provides syntax highlighting, auto-complete, code formatting and more for Odin.
 
-Extend your helix language config file:
-
-```toml
-[language-server.ols]
-command = "ols"
-
-[[language]]
-name = "odin"
-language-servers = ["ols"]
-```
-
 ## Perl
 
 https://github.com/bscan/PerlNavigator
