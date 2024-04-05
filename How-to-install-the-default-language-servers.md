@@ -860,6 +860,23 @@ The OCaml language server `ocamllsp` can be installed via OPAM:
 opam install ocaml-lsp-server
 ```
 
+## Odin
+
+[ols](https://github.com/DanielGavin/ols) - https://github.com/DanielGavin/ols
+
+Provides syntax highlighting, auto-complete, code formatting and more for Odin.
+
+Extend your helix language config file:
+
+```toml
+[language-server.ols]
+command = "ols"
+
+[[language]]
+name = "odin"
+language-servers = ["ols"]
+```
+
 ## Perl
 
 https://github.com/bscan/PerlNavigator
