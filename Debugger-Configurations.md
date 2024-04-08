@@ -2,7 +2,7 @@ This page provides additional debugger configurations beyond the default ones in
 
 # lldb-vscode
 
-> 💡`lldb-vscode` has recently changed its name to `lldb-dap`. You can find the source code [here](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-dap).
+> 💡`lldb-vscode` has recently changed its name to `lldb-dap`. You can find the source code [here](https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-dap). If you are using the Helix master branch, since [#10091](https://github.com/helix-editor/helix/commit/b24c465a086b60096d7e95852d4d2db84f5ccbd3) `lldb-dap` is used
 
 Helix natively supports debugging Rust, Zig, C, and C++ with `lldb-vscode`, which is part of `llvm/lldb`.
 
@@ -27,7 +27,7 @@ Helix natively supports debugging Rust, Zig, C, and C++ with `lldb-vscode`, whic
    ```sh
    cd $(dirname $(which lldb-vscode-15))
    ```
-3. Create a symbolic link for `lldb-vscode`:
+3. Create a symbolic link for `lldb-vscode` (or since [#10091](https://github.com/helix-editor/helix/commit/b24c465a086b60096d7e95852d4d2db84f5ccbd3) `lldb-dap`):
    ```sh
    sudo ln -s lldb-vscode-15 lldb-vscode
    ```
