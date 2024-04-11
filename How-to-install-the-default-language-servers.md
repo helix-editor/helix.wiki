@@ -179,7 +179,7 @@ brew install crystalline
 
 https://github.com/hrsh7th/vscode-langservers-extracted
 
-`css-languageserver` can be installed via `npm`:
+`vscode-css-language-server` can be installed via `npm`:
 
 ```sh
 npm i -g vscode-langservers-extracted
