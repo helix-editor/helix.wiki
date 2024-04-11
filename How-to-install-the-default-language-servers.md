@@ -1382,20 +1382,12 @@ And then add this to your `languages.toml` file in your Helix configuration dire
 name = "vue"
 auto-format = true
 formatter = { command = "prettier", args = ["--parser", "vue"] }
-```
+language-servers = ["typescript-language-server"]
 
-To make TypeScript recognize imports of `.vue` files, install [typescript-vue-plugin](https://www.npmjs.com/package/typescript-vue-plugin) and add the following to `tsconfig.json`:
-
-```json
-{
-  "compilerOptions": {
-    "plugins": [
-       {
-         "name": "typescript-vue-plugin"
-       }
-    ]
-  } 
-}
+[[language-server.typescript-language-server.config.plugins]]
+name = "@vue/typescript-plugin"
+location = "/usr/lib/node_modules/@vue/language-server/"
+languages = ["javascript", "typescript", "vue"]
 ```
 
 ## YAML
