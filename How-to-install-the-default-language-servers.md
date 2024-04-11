@@ -1386,8 +1386,8 @@ language-servers = ["typescript-language-server"]
 
 [[language-server.typescript-language-server.config.plugins]]
 name = "@vue/typescript-plugin"
-location = "/usr/lib/node_modules/@vue/language-server/"
-languages = ["javascript", "typescript", "vue"]
+location = <path to "node_modules/@vue/language-server/">
+languages = ["vue"]
 ```
 
 ## YAML
