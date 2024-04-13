@@ -108,6 +108,12 @@ Some terminals have this protocol disabled by default. To enable it in WezTerm, 
 
 [Windows Terminal](https://github.com/microsoft/terminal) was testing using version 1.18.2822.0 on 2023-10-13.
 
+### Known Issues
+
+#### Key Mappings
+
+* The default key mapping for the "Paste" action, `Ctrl-v`, conflicts with Helix.
+
 ## iTerm2
 
 [iTerm2](https://iterm2.com) was checked on 2024-01-19
