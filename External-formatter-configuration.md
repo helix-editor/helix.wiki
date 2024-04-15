@@ -334,3 +334,14 @@ indent = { tab-width = 4, unit = "    " }
 formatter = { command = "google-java-format", args = ["-"] }
 auto-format = true
 ```
+
+# XML
+
+Format XML files using [GNOME XML library](http://xmlsoft.org/) (libxml2)
+
+```toml
+[[language]]
+name = "xml"
+auto-format = true
+formatter = { command = "xmllint", args = ["--format", "-"] }
+```
