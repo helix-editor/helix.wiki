@@ -42,10 +42,19 @@ j = { k = "normal_mode" }
 
 ==== Use my terminal's 16 color palette as a theme
 
-- You can use color names like `red`, `light-blue`, etc to refer to
+- Add this to your https://docs.helix-editor.com/configuration.html#configuration[`config.toml`]:
++
+[source,toml]
+----
+# to see more "adaptive" themes,
+# type `:theme base16_` in Normal mode.
+theme = "base16_default"
+----
+- You can also use color names like `red`, `light-blue`, etc to refer to
 the terminal's colors in a theme file; refer the
 https://docs.helix-editor.com/themes.html#color-palettes[theme color palette]
 documentation.
+
 
 ==== Perform find-and-replace
 
