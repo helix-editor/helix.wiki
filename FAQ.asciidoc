@@ -50,6 +50,7 @@ j = { k = "normal_mode" }
 # type `:theme base16_` in Normal mode.
 theme = "base16_default"
 ----
+refer to https://github.com/helix-editor/helix/wiki/Themes[Theme docs]
 - You can also use color names like `red`, `light-blue`, etc to refer to
 the terminal's colors in a theme file; refer the
 https://docs.helix-editor.com/themes.html#color-palettes[theme color palette]
