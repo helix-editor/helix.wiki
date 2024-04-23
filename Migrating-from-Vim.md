@@ -16,13 +16,17 @@ delete a character:
 
 copy a line:
 * vim: `yy`
-* helix: `xy`
+* helix: `Xy` (`X` extends all selections to whole lines)
 
 global replace:
 * vim: `:%s/word/replacement/g<ret>`
 * helix: `%sword<ret>creplacement<esc>`
 
-Explanation: `%` selects the entire buffer, `s` opens a prompt for a regex, `<ret>` validates the regex and replace the selection with one per matches (hence, all occurences of word are selected). `c` deletes the selection contents and enter insert mode, replacement is typed and then `<esc>` goes back to normal mode.
+Explanation: `%` selects the entire buffer, `s` opens a prompt for a regex, `<ret>` validates the regex and reduces the selection to each match (hence, all occurrences of word are selected). `c` deletes the selection contents and enter insert mode, replacement is typed and then `<esc>` goes back to normal mode.
+
+go to first line:
+* vim: `gg`
+* helix: `gg`
 
 go to last line:
 * vim: `G`
@@ -62,9 +66,9 @@ comment lines:
 
 search for the word under the cursor:
 * vim: `*`
-* helix: `A-o*n` (if there's an LSP) or `be*n`
+* helix: `A-o*n` (if there's a tree-sitter grammar or LSP) or `be*n`
 
-Explanation: if there's an LSP, `A-o` expands selection to the parent syntax node (with would be the word in our case). Then `*` uses the current selection as the search pattern, and `n` goes to the next occurence. `b` selects to the begining of the word, and `e` selects to the end of the word, effectively selecting the whole word.
+Explanation: if there's a grammar or LSP, `A-o` expands selection to the parent syntax node (with would be the word in our case). Then `*` uses the current selection as the search pattern, and `n` goes to the next occurrence. `b` selects to the beginning of the word, and `e` selects to the end of the word, effectively selecting the whole word.
 
 block selection:
 * vim: `C-v`, then expand your selection vertically and horizontally
@@ -86,7 +90,7 @@ reload a file from disk:
 
 run shell command:
 * vim: `:!command`
-* helix: `:sh command`
+* helix: `:sh command` (or `!command` to insert its output into the buffer)
 
 setting a bookmark (bookmarking a location):
 * vim: `ma` to set bookmark with name a. Use `` `a `` to go back to this bookmarked location.
@@ -94,7 +98,7 @@ setting a bookmark (bookmarking a location):
 
 Helix allows [some limited movement in `insert` mode](https://docs.helix-editor.com/keymap.html#insert-mode) without switching to `normal` mode.
 
-Unlike Vim, under Helix, the cursor shape is the same (block) in insert mode and normal mode.
+Unlike Vim, under Helix, the cursor shape is the same (block) in insert mode and normal mode by default.
 This can be adjusted in configuration:
 
 ```toml
