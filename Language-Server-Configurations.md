@@ -307,6 +307,16 @@ https://github.com/rcjsuen/dockerfile-language-server-nodejs
 npm install -g dockerfile-language-server-nodejs
 ```
 
+## Docker Compose
+
+https://github.com/microsoft/compose-language-service
+
+`docker-compose-langserver` can be installed via `npm`:
+
+```sh
+npm install -g @microsoft/compose-language-service
+```
+
 ## dot Graphviz
 
 https://github.com/nikeee/dot-language-server
