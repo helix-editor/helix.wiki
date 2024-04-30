@@ -872,6 +872,13 @@ Implemented as a Language Server using the Microsoft LSP libraries along with Pe
 
 Perl Navigator can be installed by downloading the latest release for your platform at [the project's releases page](https://github.com/bscan/PerlNavigator/releases) and putting the perlnavigator executable somewhere in your PATH.
 
+## Pest
+
+https://github.com/pest-parser/pest-ide-tools
+
+This repository contains an implementation of the Language Server Protocol in Rust, for the Pest parser generator.
+
+
 ## PKGBUILD
 
 https://github.com/termux/termux-language-server
