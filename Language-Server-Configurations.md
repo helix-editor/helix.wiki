@@ -6,13 +6,13 @@ Check if your operating system repository has them available, or install them ma
 
 If your language server does not support stdio, you can use `netcat` as a drop-in proxy, just add this to your `languages.toml`:
 ```toml
-[language-server.example]
+[language-server.example-language-server]
 command = "nc" 
 args = ["127.0.0.1", "6008"]
 
 [[language]]
-name = "example"
-language-servers = [ "example" ]
+name = "example-language"
+language-servers = [ "example-language-server" ]
 ```
 Much of this information was originally sourced from [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md), thanks to those authors!
 
