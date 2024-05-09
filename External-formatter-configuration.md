@@ -345,3 +345,11 @@ name = "xml"
 auto-format = true
 formatter = { command = "xmllint", args = ["--format", "-"] }
 ```
+
+Or using [tidy](https://www.html-tidy.org/)
+
+```toml
+[[language]]
+name = "xml"
+formatter = { command = "tidy", args = ["-q", "-xml", "--show-errors", "0", "--show-warnings", "0", "--force-output", "--indent", "auto",  "--vertical-space", "yes", "--tidy-mark", "no", "-wrap", "120"] }
+```
