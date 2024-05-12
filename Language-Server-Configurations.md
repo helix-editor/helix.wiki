@@ -17,13 +17,33 @@ language-servers = [ "example-language-server" ]
 Much of this information was originally sourced from [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md), thanks to those authors!
 
 ## Ansible
+
+If you OS package manager hasn't packaged [`ansible-language-server`](https://ansible.readthedocs.io/projects/vscode-ansible/als/), you can install it from NPM: 
+
 ```sh
 npm i -g @ansible/ansible-language-server
 ```
-`ansible-lint` is a welcome addition, install it (via system package or other means) for a better experience.
+In turn, this binary will look to see `ansible-lint` and `yamllint` are installed on your system, and also use those if found.
+
+In `~/.config/helix/languages.toml`, add:
+
+```toml
+[[language]]
+name = "yaml"
+# Also install ansible-lint and yamllint for full experience
+language-servers = ["ansible"]
+```
+And also this, adjusting the path to match your installed location:
+
+```toml
+[language-server.ansible]
+command = "/usr/bin/ansible-language-server"
+args = ["--stdio"]
+```
+
+In addition to highlighting and linting your code, the Ansible language server can also be used to look up docs for Ansible keywords. With your cursor on a keyword use "\<space\>k". 
 
 ## Astro
-
 
 https://github.com/withastro/language-tools/tree/main/packages/language-server
 
