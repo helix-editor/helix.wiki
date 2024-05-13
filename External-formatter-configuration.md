@@ -198,7 +198,7 @@ formatter = { command = "rubocop", args = ["--stdin", "foo.rb", "-a", "--stderr"
 
 # shfmt
 
-> Since Bash Language Server 5.3.0 shfmt formatting is built into the language server, so you don't need this config if you have the shfmt binary installed
+> Since [Bash Language Server 5.3.0](https://github.com/bash-lsp/bash-language-server/blob/main/server/CHANGELOG.md#530) shfmt formatting is built into the language server, so you don't need this config if you have the shfmt binary installed
 
 https://github.com/mvdan/sh#shfmt or https://github.com/patrickvane/shfmt
 
