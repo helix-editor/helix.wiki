@@ -5,6 +5,18 @@ Helix can use external formatting programs available in the system `$PATH`.
 - Specifying an external formatter will replace any formatting supplied by the language server
 - Windows users [*may* need to specify the full path to the executable](https://github.com/helix-editor/helix/discussions/3198#discussioncomment-3325065)
 
+# AWK
+
+GNU AWK can pretty-print scripts, which can be used as a formatter.
+
+```toml
+[[language]]
+name = "awk"
+formatter = { command = "awk", timeout = 5, args = [ "--file=/dev/stdin", "--pretty-print=/dev/stdout" ] }
+```
+
+On macOS, GNU AWK installed via Homebrew is named `gawk` to not conflict with the system `awk`. Adjust the configuration accordingly.
+
 # Black
 
 - `black` is an opinionated formatter for Python
