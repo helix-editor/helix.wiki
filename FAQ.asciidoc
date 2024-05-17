@@ -86,7 +86,7 @@ You can use `:config-open` to open the config in Helix.
 
 ==== Access the log file
 
-Enable logging via the `-v` flag, with each use (up to `-vvv`) increasing the verbosity.
+Enable logging via the `-v` flag, with each use (up to `-vvv`) increasing the verbosity. However, `-vv` and `-vvv` are only useful for developing Helix. `hx -v` is sufficient for diagnosing issues with language servers.
 
 You can use `:log-open` to open the log in Helix.
 
