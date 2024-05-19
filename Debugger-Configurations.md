@@ -36,6 +36,12 @@ Helix natively supports debugging Rust, Zig, C, and C++ with `lldb-vscode`, whic
 
 `pacman -S lldb`
 
+### For Fedora Users
+
+```sh
+sudo dnf install lldb
+```
+
 ### For General Linux Users: Installing from Official Pre-compiled Binaries
 
 1. Download the latest pre-compiled LLVM binaries for Linux from the [releases page](https://github.com/llvm/llvm-project/releases). For example, at the time of writing, the latest version is available at:
