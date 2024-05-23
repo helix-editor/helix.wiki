@@ -1,8 +1,8 @@
 To show the list of default language servers for your version of Helix please use `hx --health`.
 
-For Helix to use these language servers they must first be installed onto your computer. Once installed they will be used automatically with no further setup needed.
+For Helix to use these language servers, they must first be installed onto your computer. Once installed, they will be used automatically with no further setup needed.
 
-Check if your operating system repository has them available, or install them manually following the instructions below.
+Check if your operating system repository has them available, or install them manually, following the instructions below.
 
 If your language server does not support stdio, you can use `netcat` as a drop-in proxy, just add this to your `languages.toml`:
 ```toml
@@ -18,14 +18,14 @@ Much of this information was originally sourced from [nvim-lspconfig](https://gi
 
 ## Ansible
 
-If you OS package manager hasn't packaged [`ansible-language-server`](https://ansible.readthedocs.io/projects/vscode-ansible/als/), you can install it from NPM: 
+If your OS package manager hasn't packaged [`ansible-language-server`](https://ansible.readthedocs.io/projects/vscode-ansible/als/), you can install it from NPM: 
 
 ```sh
 npm i -g @ansible/ansible-language-server
 ```
-In turn, this binary will look to see `ansible-lint` and `yamllint` are installed on your system, and also use those if found.
+In turn, this binary will check if `ansible-lint` and `yamllint` are installed on your system and use them if found.
 
-In addition to highlighting and linting your code, the Ansible language server can also be used to look up docs for Ansible keywords. With your cursor on a keyword use "\<space\>k". 
+In addition to highlighting and linting your code, the Ansible language server can also be used to look up docs for Ansible keywords. With your cursor on a keyword, use "\<space\>k". 
 
 ## Astro
 
@@ -86,7 +86,7 @@ Download the bicep-langserver.zip from the releases page.
 
 To run this under Linux/WSL you will need to install the `dotnet` runtime [for your OS](https://learn.microsoft.com/en-nz/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website).
  
-Unzip this in a directory of your choosing for example `/home/myUser/.cache/`. 
+Unzip this in a directory of your choosing for example, `/home/myUser/.cache/`. 
 Create the following bash script somewhere in your `$PATH`:
 
 `/usr/local/bin/bicep-langserver`
@@ -342,7 +342,7 @@ unzip elixir-ls.zip -d /path/to/elixir-ls
 chmod +x /path/to/elixir-ls/language_server.sh
 ```
 
-You also need to rename `language_server.sh` to `elixir-ls` and add it to your `$PATH`, because that's how `helix` expects to find it.
+Rename `language_server.sh` to `elixir-ls` and add it to your `$PATH` as this is how `helix` expects to find it.
 
 ##### MacOS
 
