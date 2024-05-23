@@ -567,7 +567,7 @@ npm install -g intelephense
 
 ## JavaScript
 
-See [tsserver](https://github.com/helix-editor/helix/wiki/How-to-install-the-default-language-servers#typescript).
+See [tsserver](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#typescript).
 
 ## JSON
 
