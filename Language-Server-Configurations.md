@@ -1351,13 +1351,15 @@ cargo install --git https://github.com/wgsl-analyzer/wgsl-analyzer wgsl_analyzer
 
 https://github.com/vlang/v-analyzer
 
-install and build:
+Clone, install and build:
 
 ```sh
-git clone https://github.com/vlang/v-analyzer
+git clone --filter=blob:none --recursive --shallow-submodules https://github.com/vlang/v-analyzer
 cd v-analyzer
 v build.vsh release
 ```
+or use the installer, and follow the instructions that it will print:
+`v -e "$(curl -fsSL https://raw.githubusercontent.com/vlang/v-analyzer/main/install.vsh)"` 
 
 config path:
 
