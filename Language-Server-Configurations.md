@@ -716,7 +716,7 @@ scoop install marksman
 
 ### ltex-ls
 
-As an alternative you can use `ltex-ls` which provides grammar and spelling errors in markup documents: https://valentjn.github.io/ltex/ltex-ls/installation.html
+As an alternative you can use `ltex-ls` which provides grammar and spelling errors in markup documents: https://valentjn.github.io/ltex/
 
 ```toml
 [[language]]
