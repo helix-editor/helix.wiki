@@ -549,6 +549,24 @@ https://intelephense.com
 npm install -g intelephense
 ```
 
+#### Premium version
+
+To enable the premium features you have to provide a license key for which you have a few options:
+
+1. Adding the license key directly to your languages.toml file:
+```toml
+[language-server.intelephense.config]
+licenceKey = "MY_LICENSE_KEY"
+```
+2. Adding the path to your license file
+```toml
+[language-server.intelephense.config]
+licenceKey = "/home/username/.config/intelephense/license.txt"
+```
+3. Adding the license file to your home directory under ```$HOME/intelephense/licence.txt```
+
+**Note**: Keep in mind how the word is written licen**c**eKey and not licen**s**eKey, also for step 3) it has to be licen**c**e.txt.
+
 ## JavaScript
 
 See [tsserver](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#typescript).
