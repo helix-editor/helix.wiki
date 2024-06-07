@@ -2,6 +2,12 @@
 
 == How to...
 
+==== Run Helix
+
+```shell
+hx
+```
+
 ==== Collapse to single cursor after using multiple cursors / Keep only primary cursor
 - Use the default keybind `,` bound to the `keep_primary_selection` command.
 
