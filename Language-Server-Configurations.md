@@ -781,6 +781,8 @@ name = "sql"
 language-servers = [ "sql-language-server" ]
 ```
 
+* Note: There is also https://github.com/sqls-server/sqls written in Go
+
 ## Markdoc
 
 [markdoc-ls](https://github.com/markdoc-extra/markdoc-ls) - an experimental language server for markdoc.
