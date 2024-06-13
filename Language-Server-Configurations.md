@@ -1261,6 +1261,25 @@ config = { userLanguages = { rust = "html", "*.rs" = "html" } }
 
 You'll need `terraform-ls` installed; the instructions are [here](https://github.com/hashicorp/terraform-ls/blob/main/docs/installation.md).
 
+Add this to your local languages.toml file to enable it
+
+`languages.toml`:
+```toml
+[[language]]
+name = "hcl"
+language-servers = [ "terraform-ls" ]
+language-id = "terraform"
+
+[[language]]
+name = "tfvars"
+language-servers = [ "terraform-ls" ]
+language-id = "terraform-vars"
+
+[language-server.terraform-ls]
+command = "terraform-ls"
+args = ["serve"]
+```
+
 ## TOML
 
 https://taplo.tamasfe.dev/
