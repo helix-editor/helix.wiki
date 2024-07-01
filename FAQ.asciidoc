@@ -143,7 +143,7 @@ As of February 2024, this is being worked on in https://github.com/helix-editor/
 
 ==== When will the next release be?
 
-We shoot to cut a release around every two to three months. We use CalVer versioning, so if the current release is v22.08, it was released in August of 2022.
+Releases don't have exact timelines. The maintainers aim for a few releases per year and cut a release when they feel that enough changes have collected in master and the branch has stabilized.
 
 ==== Is a Vi/Vim keymap planned?
 
