@@ -785,12 +785,12 @@ language-servers = [ "sql-language-server" ]
 
 ## Markdoc
 
-[markdoc-ls](https://github.com/markdoc-extra/markdoc-ls) - an experimental language server for markdoc.
+[@markdoc/language-server](https://www.npmjs.com/package/@markdoc/language-server) - an experimental language server for markdoc. `markdoc-ls` should be available after installation.
 
 Install using
 
 ```sh
-npm install -g markdoc-ls
+npm install -g @markdoc/language-server
 ```
 
 ## MATLAB
