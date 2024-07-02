@@ -5,7 +5,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Alacritty]| ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Kitty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Wezterm]  | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
-|[foot]     | ✅           | ✅              | ✅               | ❌ ([foot#1747](https://codeberg.org/dnkl/foot/pulls/1747))                 | ✅                         |
+|[foot]     | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 |[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[Windows Terminal] | ✅   | ✅ [(borked)](https://github.com/crossterm-rs/crossterm/issues/737)      | ✅               | ✅ | ❌ ([microsoft/terminal#11509](https://github.com/microsoft/terminal/issues/11509)) |
 | [iTerm2]  | ✅           | ✅              | ✅               | ✅                  | ❌ ([iterm2#10017](https://gitlab.com/gnachman/iterm2/-/issues/10017)) |
