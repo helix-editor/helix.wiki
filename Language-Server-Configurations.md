@@ -1120,6 +1120,34 @@ command = "clippy"
 
 See [docs](https://rust-analyzer.github.io/manual.html) for extra settings. Everything under the rust-analyzer key goes under language-server.rust-analyzer.config key in helix (for example, `rust-analyzer.check.command = "clippy"` is translated into the `language.toml` as above.)
 
+## Scheme
+
+### Steel Dialect
+
+Steel's language server is available at [github.com/mattwparas/crates/steel-language-server](https://github.com/mattwparas/steel/tree/master/crates/steel-language-server).
+
+Recommended installation for LSP + interpreter ([link](https://github.com/mattwparas/steel?tab=readme-ov-file#full-install)):
+
+```sh
+git clone git@github.com:mattwparas/steel.git
+cd steel
+cargo xtask install
+```
+
+Then follow the [configuration](https://github.com/mattwparas/steel/tree/master/crates/steel-language-server#configuration) instructions.
+
+Finally, add the following to your language configuration file:
+
+```toml
+[[language]]
+name = "scheme"
+language-servers = ["steel-language-server"]
+
+[language-server.steel-language-server]
+command = "steel-language-server"
+args = []
+```
+
 ## SCSS
 
 SCSS's language server is available from the vscode-langservers-extracted collection:
