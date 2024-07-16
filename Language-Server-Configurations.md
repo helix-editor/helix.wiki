@@ -1380,21 +1380,7 @@ Follow the official instructions on [how to configure Biome for Helix](https://b
 ```sh
 npm i -g vscode-langservers-extracted
 ```
-2. Add this to your `languages.toml`:
-```toml
-[[language]]
-name = "typescript"
-# you can copy-paste this config for javascript too
-language-servers = [
-  "typescript-language-server",
-  "vscode-eslint-language-server",
-]
-
-# optional, depends on preference
-[language-server.vscode-eslint-language-server.config.codeActionOnSave]
-enable = true
-mode = "fixAll"
-```
+2. Add [this](https://github.com/helix-editor/helix/discussions/8452) to your `languages.toml`
 3. [Install TS-ESL](https://typescript-eslint.io/getting-started) or just [Install ESL for your project/repo](https://eslint.org/docs/latest/use/getting-started)
 
 ## Typst
