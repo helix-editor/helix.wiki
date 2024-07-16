@@ -1466,6 +1466,29 @@ location = <path to "node_modules/@vue/language-server/">
 languages = ["vue"]
 ```
 
+## XML
+
+https://github.com/redhat-developer/vscode-xml
+
+wget https://github.com/redhat-developer/vscode-xml/releases/download/0.27.1/lemminx-linux.zip
+
+1. Download lemminx-linux.zip
+2. Extract and copy limminx-linux binary to location in $PATH
+3. Install xmllint via package manger yay, dnf, pacman apt-get etc (rpm: dnf install libxml2)
+
+Configuration:
+```
+[[language]]
+name = "xml"
+file-types = [ "xml", "svg", "xsd", "xslt", "xsl" ]
+auto-format = true
+formatter = { command = "xmllint", args = ["--format", "-"] }
+language-servers = [ "xml" ]
+
+[language-server.xml]
+command = "lemminx-linux"
+```
+
 ## YAML
 
 https://github.com/redhat-developer/yaml-language-server
