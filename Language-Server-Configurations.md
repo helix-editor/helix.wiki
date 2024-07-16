@@ -1101,9 +1101,7 @@ https://github.com/rescript-lang/rescript-vscode
 
 ## Rust
 
-rust-analyzer (aka rls 2.0), a language server for Rust.
-
-https://github.com/rust-analyzer/rust-analyzer
+[rust-analyzer](https://github.com/rust-analyzer/rust-analyzer), a language server for Rust.
 
 You can install rust-analyzer using `rustup` starting from Rust 1.64, and it will be added to your system's `$PATH` [starting from Rustup 1.26.0](https://blog.rust-lang.org/2023/04/25/Rustup-1.26.0.html#whats-new-in-rustup-1260):
 
@@ -1118,7 +1116,7 @@ Add the following to your `languages.toml` to enable [clippy](<https://github.co
 command = "clippy"
 ```
 
-See [docs](https://rust-analyzer.github.io/manual.html) for extra settings. Everything under the rust-analyzer key goes under language-server.rust-analyzer.config key in helix (for example, `rust-analyzer.check.command = "clippy"` is translated into the `language.toml` as above.)
+See [docs](https://rust-analyzer.github.io/manual.html) for extra settings. Everything under the rust-analyzer key goes under `language-server.rust-analyzer.config` key in helix (for example, `rust-analyzer.check.command = "clippy"` is translated into the `language.toml` as above.)
 
 ## Scheme
 
