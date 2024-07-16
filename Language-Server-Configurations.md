@@ -1,6 +1,9 @@
-To show the list of default language servers for your version of Helix please use `hx --health`.
+# Introduction
+Use `hx --health` to check the status of any of the language servers that are configured by default or in your personal `languages.toml` file. See [the documentation](https://docs.helix-editor.com/languages.html) for more information about where these files are and how they work.
 
-For Helix to use these language servers, they must first be installed onto your computer. Once installed, they will be used automatically with no further setup needed.
+For Helix to use a language server, it must first be installed onto your computer. Once installed, it will be used automatically with no further setup needed.
+
+You can see the configuration of the default language servers for each language in the [helix repo `languages.toml` file](https://github.com/helix-editor/helix/blob/master/languages.toml). By adding the configurations below, you can supplement or replace the default configurations.
 
 Check if your operating system repository has them available, or install them manually, following the instructions below.
 
@@ -16,6 +19,7 @@ language-servers = [ "example-language-server" ]
 ```
 Much of this information was originally sourced from [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md), thanks to those authors!
 
+# Languages
 ## Ansible
 
 If your OS package manager hasn't packaged [`ansible-language-server`](https://ansible.readthedocs.io/projects/vscode-ansible/als/), you can install it from NPM: 
