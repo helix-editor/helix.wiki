@@ -1374,6 +1374,29 @@ npm install --save-dev --save-exact @biomejs/biome
 
 Follow the official instructions on [how to configure Biome for Helix](https://biomejs.dev/guides/editors/third-party-plugins/#helix).
 
+### ESLint
+
+1. Install the LSP:
+```sh
+npm i -g vscode-langservers-extracted
+```
+2. Add this to your `languages.toml`:
+```toml
+[[language]]
+name = "typescript"
+# you can copy-paste this config for javascript too
+language-servers = [
+  "typescript-language-server",
+  "vscode-eslint-language-server",
+]
+
+# optional, depends on preference
+[language-server.vscode-eslint-language-server.config.codeActionOnSave]
+enable = true
+mode = "fixAll"
+```
+3. [Install it for your project/repo](https://eslint.org/docs/latest/use/getting-started)
+
 ## Typst
 
 <https://github.com/uben0/tree-sitter-typst/>
