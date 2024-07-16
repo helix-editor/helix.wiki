@@ -11,6 +11,8 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 | [iTerm2]  | ✅           | ✅              | ✅               | ✅                  | ❌ ([iterm2#10017](https://gitlab.com/gnachman/iterm2/-/issues/10017)) |
 | [Warp]    | ✅           | ✅              | ✅               | ❌                  | ❌ ([warpdotdev/Warp#2528](https://github.com/warpdotdev/Warp/issues/2528))    |
 | [GNOME Terminal] | ✅    | ✅              | ✅               | ✅                  | ❌ ([vte#2601](https://gitlab.gnome.org/GNOME/vte/-/issues/2601))                        |
+|[Ghostty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
+## 
 
 [Focus Events]: #focus-events
 [Bracketed Paste]: #bracketed-paste
@@ -26,6 +28,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 [iTerm2]: #iterm2
 [Warp]: #warp
 [GNOME Terminal]: #gnome-terminal
+[Ghostty]: #ghostty
 
 ## Unsupported Terminals
 
@@ -125,6 +128,8 @@ Some terminals have this protocol disabled by default. To enable it in WezTerm, 
 ## GNOME Terminal
 [GNOME Terminal](https://help.gnome.org/users/gnome-terminal/stable/) was tested using version 23.10 on 2024-03-17.
 
+## Ghostty
+[Ghostty](https://github.com/ghostty-org) was tested unsing version 0.1.0-8a5826b-nix on 2024-07-16.
 
 # Unsupported Terminals
 
