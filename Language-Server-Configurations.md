@@ -1395,7 +1395,8 @@ language-servers = [
 enable = true
 mode = "fixAll"
 ```
-3. [Install it for your project/repo](https://eslint.org/docs/latest/use/getting-started)
+3. [Install TS-ESL](https://typescript-eslint.io/getting-started) (TS-specific)
+4. [Install ESL for your project/repo](https://eslint.org/docs/latest/use/getting-started) (intended for JS, but works with TS even if you don't install TS-ESL)
 
 ## Typst
 
