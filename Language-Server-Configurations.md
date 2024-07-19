@@ -1484,7 +1484,7 @@ https://github.com/redhat-developer/vscode-xml
 wget https://github.com/redhat-developer/vscode-xml/releases/download/0.27.1/lemminx-linux.zip
 
 1. Download lemminx-linux.zip
-2. Extract and copy limminx-linux binary to location in $PATH
+2. Extract and copy lemminx-linux binary to location in $PATH
 3. Install xmllint via package manger yay, dnf, pacman apt-get etc (rpm: dnf install libxml2)
 
 Configuration:
