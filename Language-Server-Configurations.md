@@ -1,7 +1,7 @@
 # Introduction
 Use `hx --health` to check the status of any of the language servers that are configured by default or in your personal `languages.toml` file. See [the documentation](https://docs.helix-editor.com/languages.html) for more information about where these files are and how they work.
 
-For Helix to use a language server, it must first be installed onto your computer. Once installed, it will be used automatically with no further setup needed.
+For Helix to use a language server, it must first be installed onto your computer. If it is one of the default language servers, it will be used automatically with no further setup needed once it is installed.
 
 You can see the configuration of the default language servers for each language in the [helix repo `languages.toml` file](https://github.com/helix-editor/helix/blob/master/languages.toml). By adding the configurations below, you can supplement or replace the default configurations.
 
