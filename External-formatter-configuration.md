@@ -372,3 +372,13 @@ Or using [tidy](https://www.html-tidy.org/)
 name = "xml"
 formatter = { command = "tidy", args = ["-q", "-xml", "--show-errors", "0", "--show-warnings", "0", "--force-output", "--indent", "auto",  "--vertical-space", "yes", "--tidy-mark", "no", "-wrap", "120"] }
 ```
+
+# StyLua
+
+Format lua files using [StyLua](https://github.com/JohnnyMorganz/StyLua)
+
+```toml
+[[language]]
+name = "lua"
+formatter = { command = "stylua", args = [ "-" ] }
+```
