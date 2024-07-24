@@ -156,6 +156,12 @@ brew remove clojure-lsp # if you have old clojure-lsp installed via brew
 brew install clojure-lsp/brew/clojure-lsp-native
 ```
 
+## CMake
+
+CMake LSP Implementation.
+
+https://github.com/regen100/cmake-language-server
+
 ## Crystal
 
 Core `languages.toml` contains configuration options, view at the top level of this repo.  
@@ -220,12 +226,6 @@ args = [ "path/to/OmniSharp.dll", "--languageserver" ]
 ```
 
 If the language server immediately exits or otherwise doesn't appear to work, try running `dotnet restore` and/or `dotnet build` in the current project directory.
-
-## CMake
-
-CMake LSP Implementation.
-
-https://github.com/regen100/cmake-language-server
 
 ## D
 
@@ -380,36 +380,6 @@ https://github.com/fsharp/FsAutoComplete
 dotnet tool install --global fsautocomplete
 ```
 
-## GraphQL
-
-https://github.com/graphql/graphiql/blob/main/packages/graphql-language-service-cli/
-
-```sh
-npm i -g graphql-language-service-cli
-```
-
-## Unison
-
-Unison language server.
-
-More info: https://github.com/unisonweb/unison/blob/trunk/docs/language-server.markdown
-
-Requirements:
-- `ucm` started
-- `ncat`, `nc` or `netcat`
-
-To `~/.config/helix/languages.toml` append this code:
-
-```toml
-[language-server.ucm]
-command = "ncat"
-args = ["localhost", "5757"]
-
-[[language]]
-name = "unison"
-language-servers = [ "ucm" ]
-```
-
 ## GDScript
 
 We need to install `nc` or `netcat`. Port 6005 is used in Godot 4.0 beta6. You will find the right value in the editor configuration panel.
@@ -479,6 +449,14 @@ auto-format = true
 formatter = { command = "goimports" }
 ```
 
+## GraphQL
+
+https://github.com/graphql/graphiql/blob/main/packages/graphql-language-service-cli/
+
+```sh
+npm i -g graphql-language-service-cli
+```
+
 ## Haskell
 
 Haskell Language Server.
@@ -501,76 +479,38 @@ https://github.com/hrsh7th/vscode-langservers-extracted
 npm i -g vscode-langservers-extracted
 ```
 
-## PHP
+## Java
 
-### Phpactor
+https://github.com/eclipse/eclipse.jdt.ls
 
-https://phpactor.readthedocs.io/en/master/index.html
+Installation instructions can be found on the [projects README](https://github.com/eclipse/eclipse.jdt.ls).
 
-Phpactor requires PHP 8.1.
+On macOS installation can also be done via `brew install jdtls`.
 
-You can download `phpactor.phar` as follows:
+On debian based distros try a fantastic install script made by [eruizc-dev](https://github.com/eruizc-dev): [jdtls-launcher](https://github.com/eruizc-dev/jdtls-launcher). 
 
-```sh
-curl -Lo phpactor.phar https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar
-```
+For the Arch Linux: `yay -Sy jdtls` [AUR jdtls source](https://aur.archlinux.org/packages/jdtls).
 
-Then make it executable and symlink it somewhere in your [PATH](https://en.wikipedia.org/wiki/PATH_(variable)):
-
-```sh
-chmod a+x phpactor.phar
-mv phpactor.phar ~/.local/bin/phpactor
-```
-
-Check support using the status command:
-
-```sh
-phpactor status
-✔ Composer detected - faster class location and more features!
-✔ Git detected - enables faster refactorings in your repository scope!
-```
-
-Then, to enable this LSP you have to create a file `languages.toml` in your project directory `.helix/languages.toml` and place the following code inside (or if you want you could do this to helix languages.toml file globally):
+After installing, test to see if the `jdtls` works out of the box (it should work for the debian script). For versions older than `1.16.0`: the `-data` parameter must be passed to `jdtls` and it must be different for each project. This can be achieved by adding a `.helix/languages.toml` configuration to the project root:
 
 ```toml
-[language-server.phpactor]
-command = "phpactor"
-args = [ "language-server" ]
+[language-server]
+jdtls = { command = "jdtls" }
+language-server = { command = "jdtls", args = [
+  "-data", "/home/<USER>/.cache/jdtls/workspace"
+  ]}
+
 [[language]]
-name = "php"
-language-servers = [ "phpactor" ]
+name = "java"
+scope = "source.java"
+injection-regex = "java"
+file-types = ["java"]
+roots = ["pom.xml", "build.gradle", ]
+indent = { tab-width = 4, unit = "    " }
+language-servers = [ "jdtls" ]
 ```
 
-### Intelephense
-
-> [!WARNING]
-> Intelephense is proprietary, so be sure to review its licensing terms.
-
-https://intelephense.com
-
-`intelephense` can be installed via `npm`:
-
-```sh
-npm install -g intelephense
-```
-
-#### Premium version
-
-To enable the premium features you have to provide a license key for which you have a few options:
-
-1. Adding the license key directly to your languages.toml file:
-```toml
-[language-server.intelephense.config]
-licenceKey = "MY_LICENSE_KEY"
-```
-2. Adding the path to your license file
-```toml
-[language-server.intelephense.config]
-licenceKey = "/home/username/.config/intelephense/license.txt"
-```
-3. Adding the license file to your home directory under ```$HOME/intelephense/licence.txt```
-
-**Note**: Keep in mind how the word is written licen**c**eKey and not licen**s**eKey, also for step 3) it has to be licen**c**e.txt.
+Note: the `-data` parameter must be up one directory from the project directory.
 
 ## JavaScript
 
@@ -606,39 +546,6 @@ or if you have golang installed, you can use:
 ```sh
 go install github.com/grafana/jsonnet-language-server@latest
 ```
-
-## Java
-
-https://github.com/eclipse/eclipse.jdt.ls
-
-Installation instructions can be found on the [projects README](https://github.com/eclipse/eclipse.jdt.ls).
-
-On macOS installation can also be done via `brew install jdtls`.
-
-On debian based distros try a fantastic install script made by [eruizc-dev](https://github.com/eruizc-dev): [jdtls-launcher](https://github.com/eruizc-dev/jdtls-launcher). 
-
-For the Arch Linux: `yay -Sy jdtls` [AUR jdtls source](https://aur.archlinux.org/packages/jdtls).
-
-After installing, test to see if the `jdtls` works out of the box (it should work for the debian script). For versions older than `1.16.0`: the `-data` parameter must be passed to `jdtls` and it must be different for each project. This can be achieved by adding a `.helix/languages.toml` configuration to the project root:
-
-```toml
-[language-server]
-jdtls = { command = "jdtls" }
-language-server = { command = "jdtls", args = [
-  "-data", "/home/<USER>/.cache/jdtls/workspace"
-  ]}
-
-[[language]]
-name = "java"
-scope = "source.java"
-injection-regex = "java"
-file-types = ["java"]
-roots = ["pom.xml", "build.gradle", ]
-indent = { tab-width = 4, unit = "    " }
-language-servers = [ "jdtls" ]
-```
-
-Note: the `-data` parameter must be up one directory from the project directory.
 
 ## Julia
 
@@ -701,6 +608,16 @@ Binaries are available from: https://github.com/LuaLS/lua-language-server/releas
 brew install lua-language-server
 ```
 
+## Markdoc
+
+[@markdoc/language-server](https://www.npmjs.com/package/@markdoc/language-server) - an experimental language server for markdoc. `markdoc-ls` should be available after installation.
+
+Install using
+
+```sh
+npm install -g @markdoc/language-server
+```
+
 ## Markdown
 
 ### Marksman
@@ -756,47 +673,6 @@ cargo install --git https://github.com/Feel-ix-343/markdown-oxide.git markdown-o
 ```
 
 - Or manually by following [these directions](https://github.com/Feel-ix-343/markdown-oxide?tab=readme-ov-file#manual-for-macos-windows-and-other-linux-distributions)
-
-## Scala
-
-Scala language server with rich IDE features. 
-
-https://scalameta.org/metals/
-
-1. Install [Coursier](https://get-coursier.io/)
-2. Run `coursier install metals`
-
-## Sql
-
-https://github.com/joe-re/sql-language-server
-
-```sh
-npm i -g sql-language-server
-```
-
-`languages.toml` setting
-
-```toml
-[language-server.sql-language-server]
-command = "sql-language-server"
-args = ["up", "--method", "stdio"]
-
-[[language]]
-name = "sql"
-language-servers = [ "sql-language-server" ]
-```
-
-* Note: There is also https://github.com/sqls-server/sqls written in Go
-
-## Markdoc
-
-[@markdoc/language-server](https://www.npmjs.com/package/@markdoc/language-server) - an experimental language server for markdoc. `markdoc-ls` should be available after installation.
-
-Install using
-
-```sh
-npm install -g @markdoc/language-server
-```
 
 ## MATLAB
 
@@ -891,6 +767,16 @@ opam install ocaml-lsp-server
 
 Provides syntax highlighting, auto-complete, code formatting and more for Odin.
 
+## OpenPolicyAgent
+
+An implementation of the language server protocol for OpenPolicyAgent's rego.
+
+You can download it from its [releases page](https://github.com/kitagry/regols/releases), or
+
+```sh
+$ go install github.com/kitagry/regols@latest
+```
+
 ## Perl
 
 https://github.com/bscan/PerlNavigator
@@ -907,6 +793,76 @@ https://github.com/pest-parser/pest-ide-tools
 
 This repository contains an implementation of the Language Server Protocol in Rust, for the Pest parser generator.
 
+## PHP
+
+### Phpactor
+
+https://phpactor.readthedocs.io/en/master/index.html
+
+Phpactor requires PHP 8.1.
+
+You can download `phpactor.phar` as follows:
+
+```sh
+curl -Lo phpactor.phar https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar
+```
+
+Then make it executable and symlink it somewhere in your [PATH](https://en.wikipedia.org/wiki/PATH_(variable)):
+
+```sh
+chmod a+x phpactor.phar
+mv phpactor.phar ~/.local/bin/phpactor
+```
+
+Check support using the status command:
+
+```sh
+phpactor status
+✔ Composer detected - faster class location and more features!
+✔ Git detected - enables faster refactorings in your repository scope!
+```
+
+Then, to enable this LSP you have to create a file `languages.toml` in your project directory `.helix/languages.toml` and place the following code inside (or if you want you could do this to helix languages.toml file globally):
+
+```toml
+[language-server.phpactor]
+command = "phpactor"
+args = [ "language-server" ]
+[[language]]
+name = "php"
+language-servers = [ "phpactor" ]
+```
+
+### Intelephense
+
+> [!WARNING]
+> Intelephense is proprietary, so be sure to review its licensing terms.
+
+https://intelephense.com
+
+`intelephense` can be installed via `npm`:
+
+```sh
+npm install -g intelephense
+```
+
+#### Premium version
+
+To enable the premium features you have to provide a license key for which you have a few options:
+
+1. Adding the license key directly to your languages.toml file:
+```toml
+[language-server.intelephense.config]
+licenceKey = "MY_LICENSE_KEY"
+```
+2. Adding the path to your license file
+```toml
+[language-server.intelephense.config]
+licenceKey = "/home/username/.config/intelephense/license.txt"
+```
+3. Adding the license file to your home directory under ```$HOME/intelephense/licence.txt```
+
+**Note**: Keep in mind how the word is written licen**c**eKey and not licen**s**eKey, also for step 3) it has to be licen**c**e.txt.
 
 ## PKGBUILD
 
@@ -941,7 +897,6 @@ powershell\\PowerShellEditorServices -SessionDetailsPath C:\\projects\\powershel
 PowerShellEditorServices\\PowerShellEditorServices.log -FeatureFlags @() -AdditionalModules @() -HostName helix -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal"]
 ```
 
-
 ## Prisma
 
 https://github.com/prisma/language-tools/tree/main/packages/language-server
@@ -950,6 +905,16 @@ https://github.com/prisma/language-tools/tree/main/packages/language-server
 
 ```sh
 npm install -g @prisma/language-server
+```
+
+## Prolog
+An implementation of the language server protocol for SWI-Prolog
+
+https://github.com/jamesnvc/lsp_server
+
+Install the `swi-prolog` package and run `swipl`:
+```
+?- pack_install(lsp_server).
 ```
 
 ## Python - pylsp
@@ -984,7 +949,6 @@ language-servers = ["pylsp"]
 plugins.pyls_mypy.enabled = true
 plugins.pyls_mypy.live_mode = true
 ```
-
 
 ### python-lsp-ruff
 
@@ -1060,26 +1024,6 @@ command = "black"
 args = ["--line-length", "88", "--quiet", "-"]
 ```
 
-## OpenPolicyAgent
-
-An implementation of the language server protocol for OpenPolicyAgent's rego.
-
-You can download it from its [releases page](https://github.com/kitagry/regols/releases), or
-
-```sh
-$ go install github.com/kitagry/regols@latest
-```
-
-## Prolog
-An implementation of the language server protocol for SWI-Prolog
-
-https://github.com/jamesnvc/lsp_server
-
-Install the `swi-prolog` package and run `swipl`:
-```
-?- pack_install(lsp_server).
-```
-
 ## R
 
 An implementation of the Language Server Protocol for R.
@@ -1122,6 +1066,15 @@ command = "clippy"
 ```
 
 See [docs](https://rust-analyzer.github.io/manual.html) for extra settings. Everything under the rust-analyzer key goes under `language-server.rust-analyzer.config` key in helix (for example, `rust-analyzer.check.command = "clippy"` is translated into the `language.toml` as above.)
+
+## Scala
+
+Scala language server with rich IDE features. 
+
+https://scalameta.org/metals/
+
+1. Install [Coursier](https://get-coursier.io/)
+2. Run `coursier install metals`
 
 ## Scheme
 
@@ -1180,19 +1133,6 @@ https://github.com/awslabs/smithy-language-server
 [coursier](https://get-coursier.io/) must be installed so that the language server can be launched. To install coursier please see their [installation instructions](https://get-coursier.io/docs/cli-installation#native-launcher).
 Since coursier will take care of everything else, no other steps are necessary!
 
-
-## Swift
-
-A language server for Swift, formatting provided via swift-format
-
-https://github.com/apple/sourcekit-lsp
-
-https://github.com/apple/swift-format
-
-Follow the [Getting Started](https://github.com/apple/sourcekit-lsp#getting-started) guide to get sourcekit-lsp installed correctly for your OS.
-No additional configuration is needed, though note to use the same toolchain for both your installed LSP, and that you use to build.
-
-
 ## Solargraph
 
 https://solargraph.org/
@@ -1241,6 +1181,39 @@ Then for each svelte project update your `tsconfig.json`/`jsconfig.json` to add 
 ```
 
 Further information on `js` and `ts` integration for svelte can be found [here](https://github.com/sveltejs/language-tools/tree/master/packages/typescript-plugin).
+
+## Swift
+
+A language server for Swift, formatting provided via swift-format
+
+https://github.com/apple/sourcekit-lsp
+
+https://github.com/apple/swift-format
+
+Follow the [Getting Started](https://github.com/apple/sourcekit-lsp#getting-started) guide to get sourcekit-lsp installed correctly for your OS.
+No additional configuration is needed, though note to use the same toolchain for both your installed LSP, and that you use to build.
+
+## Sql
+
+https://github.com/joe-re/sql-language-server
+
+```sh
+npm i -g sql-language-server
+```
+
+`languages.toml` setting
+
+```toml
+[language-server.sql-language-server]
+command = "sql-language-server"
+args = ["up", "--method", "stdio"]
+
+[[language]]
+name = "sql"
+language-servers = [ "sql-language-server" ]
+```
+
+* Note: There is also https://github.com/sqls-server/sqls written in Go
 
 ## TailwindCSS
 
@@ -1417,13 +1390,26 @@ shebangs = ["uiua"]
 auto-pairs = {'(' = ')', '{' = '}', '[' = ']', '"' = '"'}
 ```
 
-## WGSL
+## Unison
 
-https://github.com/wgsl-analyzer/wgsl-analyzer
+Unison language server.
 
-`wgsl_analyzer` can be installed via `cargo`:
-```sh
-cargo install --git https://github.com/wgsl-analyzer/wgsl-analyzer wgsl_analyzer
+More info: https://github.com/unisonweb/unison/blob/trunk/docs/language-server.markdown
+
+Requirements:
+- `ucm` started
+- `ncat`, `nc` or `netcat`
+
+To `~/.config/helix/languages.toml` append this code:
+
+```toml
+[language-server.ucm]
+command = "ncat"
+args = ["localhost", "5757"]
+
+[[language]]
+name = "unison"
+language-servers = [ "ucm" ]
 ```
 
 ## V
@@ -1476,6 +1462,15 @@ language-servers = ["typescript-language-server"]
 name = "@vue/typescript-plugin"
 location = <path to "node_modules/@vue/language-server/">
 languages = ["vue"]
+```
+
+## WGSL
+
+https://github.com/wgsl-analyzer/wgsl-analyzer
+
+`wgsl_analyzer` can be installed via `cargo`:
+```sh
+cargo install --git https://github.com/wgsl-analyzer/wgsl-analyzer wgsl_analyzer
 ```
 
 ## XML
