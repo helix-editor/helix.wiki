@@ -28,6 +28,17 @@ formatter = { command = "black", args = ["--quiet", "-"] }
 auto-format = true
 ```
 
+# Ruff
+
+- The [Ruff](https://docs.astral.sh/ruff/formatter) formatter is an extremely fast Python code formatter designed as a drop-in replacement for [Black](https://pypi.org/project/black/).
+
+```toml
+[[language]]
+name = "python"
+formatter = { command = "ruff", args = ["format", "--line-length", "88", "-"] }
+auto-format = true
+```
+
 # Deno
 
 https://deno.land/
