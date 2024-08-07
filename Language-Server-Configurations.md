@@ -977,9 +977,9 @@ language-servers = [ "pyright" ]
 
 [charliermarsh/ruff](https://github.com/charliermarsh/ruff) is an extremely fast Python linter, written in Rust (see [installation instructions](https://github.com/charliermarsh/ruff#installation-and-usage)).
 
-An LSP for it is available through [charliermarsh/ruff-lsp](https://github.com/charliermarsh/ruff-lsp) (see [installation instructions](https://github.com/charliermarsh/ruff-lsp#installation-and-usage)).
+An LSP for it is available through [ruff-lsp](https://github.com/astral-sh/ruff-lsp) (see [installation instructions](https://github.com/astral-sh/ruff-lsp?tab=readme-ov-file#installation)) or [ruff](https://github.com/astral-sh/ruff) with arg `server`.
 
-A suggested Helix configuration using ruff-lsp is given below (based on [charliermarsh/ruff-lsp#example-helix](https://github.com/charliermarsh/ruff-lsp#example-helix)):
+A suggested Helix configuration using ruff as lsp is given below:
 
 ```toml
 [language-server.ruff-lsp]
@@ -987,10 +987,18 @@ command = "ruff-lsp"
 [[language]]
 name = "python"
 language-servers = [ "ruff-lsp" ]
+```
 
-# In case you'd like to use ruff alongside black for code formatting:
-formatter = { command = "black", args = ["--quiet", "-"] }
+or
+
+```toml
+[[language]]
+name = "python"
+language-servers = [ "ruff" ]
 auto-format = true
+[language-server.ruff]
+command = "ruff"
+config = { settings = { args = ["server"] } }
 ```
 
 **Note** that ruff lacks basic features and is meant to be used alongside another LSP ([helix-editor/helix#5399 (comment)](https://github.com/helix-editor/helix/issues/5399#issuecomment-1373470899), [charliermarsh/ruff-lsp#23](https://github.com/charliermarsh/ruff-lsp/issues/23), [charliermarsh/ruff-lsp#23 (comment)](https://github.com/charliermarsh/ruff-lsp/issues/23#issuecomment-1367903296)).
@@ -998,13 +1006,11 @@ auto-format = true
 As an alternative, [pylsp](#pylsp) has support for ruff via a plugin.
 [See instructions for Helix here](#python-lsp-ruff)
 
-## Python - pyright + ruff + black
+## Python - pyright + ruff
 
 [pyright](https://github.com/microsoft/pyright) - `npm install pyright -g`
 
-[ruff](https://github.com/astral-sh/ruff-lsp) - `pip install ruff-lsp`
-
-[black](https://github.com/psf/black) - `pip install black`
+[ruff-lsp](https://github.com/astral-sh/ruff-lsp) - `pip install ruff-lsp` or [ruff](https://github.com/astral-sh/ruff) - `pip install ruff` (ruff-lsp is A [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) implementation for ruff, you can choose one)
 
 ```toml
 [[language]]
@@ -1014,16 +1020,39 @@ language-servers = [ "pyright", "ruff" ]
 [language-server.pyright.config.python.analysis]
 typeCheckingMode = "basic"
 
+# if you choose `ruff-lsp`
 [language-server.ruff]
 command = "ruff-lsp"
-
 [language-server.ruff.config.settings]
 args = ["--ignore", "E501"]
-
-[language.formatter]
-command = "black"
-args = ["--line-length", "88", "--quiet", "-"]
+# if you choose `ruff` itself
+[language-server.ruff]
+command = "ruff"
+config = { settings = { args = ["server"] } }
 ```
+
+## Python - ruff + pyright + pylyzer
+
+- [ruff](https://github.com/astral-sh/ruff)
+
+- [pyright](https://github.com/microsoft/pyright)
+
+- [pylyzer](https://github.com/mtshiba/pylyzer)
+
+```toml
+# in languages.toml
+[[language]]
+name = "python"
+language-servers = ["pyright", "ruff", "pylyzer"]
+[language-server.pyright.config.python.analysis]
+typeCheckingMode = "basic"
+[language-server.ruff]
+command = "ruff"
+config = { settings = { args = ["server"] } }
+[language-server.pylyzer]
+command = "pylyzer"
+config = { settings = { args = ["--serve"] } }
+``` 
 
 ## R
 
