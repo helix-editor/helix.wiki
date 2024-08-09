@@ -1051,7 +1051,7 @@ command = "ruff"
 config = { settings = { args = ["server"] } }
 [language-server.pylyzer]
 command = "pylyzer"
-config = { settings = { args = ["--serve"] } }
+config = { settings = { args = ["--server"] } }
 ``` 
 
 ## R
