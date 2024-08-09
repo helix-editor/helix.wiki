@@ -1387,6 +1387,16 @@ npm i -g vscode-langservers-extracted
 2. Add [this](https://github.com/helix-editor/helix/discussions/8452) to your `languages.toml`
 3. [Install TS-ESL](https://typescript-eslint.io/getting-started) or just [Install ESL for your project/repo](https://eslint.org/docs/latest/use/getting-started)
 
+## TypeSpec
+
+<https://github.com/microsoft/typespec>
+
+The language server is installed along with the compiler using `npm`:
+
+```sh
+npm install -g @typespec/compiler
+```
+
 ## Typst
 
 <https://github.com/uben0/tree-sitter-typst/>
