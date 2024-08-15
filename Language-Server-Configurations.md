@@ -434,7 +434,6 @@ go install golang.org/x/tools/gopls@latest                         # LSP
 go install github.com/go-delve/delve/cmd/dlv@latest                # Debugger
 go install golang.org/x/tools/cmd/goimports@latest                 # Formatter
 go install github.com/nametake/golangci-lint-langserver@latest     # Linter
-curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.59.1   # Linter binary
 ```
 
 ### Autoformatting
