@@ -88,3 +88,7 @@ There is an issue with tmux where the itacic modifier is not shown italic and ha
 set-option -sa terminal-overrides ",xterm*:Tc"
 #set -g default-terminal "xterm-256color" # Try this if the line above doesn't work
 ```
+
+### `(` and `)` does not cycle the selections
+
+Some themes do not highlight the primary and secondary selections differently and so you will not see a visible difference. Collapsing the selections with `,` or using a theme that highlights them differently will reveal that the selections are being cycled.
