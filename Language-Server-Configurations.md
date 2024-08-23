@@ -1575,21 +1575,20 @@ Non language-specific Language Server Protocols, non-coding LSPs, and others.
 
 ## Harper-ls
 
-Harper is an English grammer and spelling checker for comments and text.  
-https://github.com/elijah-potter/harper/
-
+[Harper](https://github.com/elijah-potter/harper/) is an English grammer and spelling checker for comments and text.  
+Installing:
 ```sh
 cargo install harper-ls --locked
 ```
 
-Harper will need to be manually added to each language you'd like check's language server list.
-Usage
+Harper will need to be manually added to each language you'd like check's language server list.  
+Usage:  
 ```TOML
 [language-server.harper-ls]
 command = "harper-ls"
 args = ["--stdio"]
 ```
-Disabling specific [linters](https://github.com/elijah-potter/harper/blob/master/harper-ls/README.md#configuration).
+Disabling specific [linters](https://github.com/elijah-potter/harper/blob/master/harper-ls/README.md#configuration).  
 ```TOML
 [language-server.harper-ls.config.harper-ls.linters]
 spaces = false
