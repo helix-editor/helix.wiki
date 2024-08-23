@@ -976,7 +976,7 @@ language-servers = [ "pyright" ]
 
 [charliermarsh/ruff](https://github.com/charliermarsh/ruff) is an extremely fast Python linter, written in Rust (see [installation instructions](https://github.com/charliermarsh/ruff#installation-and-usage)).
 
-An LSP for it is available through [ruff-lsp](https://github.com/astral-sh/ruff-lsp) (see [installation instructions](https://github.com/astral-sh/ruff-lsp?tab=readme-ov-file#installation)) or [ruff](https://github.com/astral-sh/ruff) with arg `server`.
+An LSP for it is available through [ruff-lsp](https://github.com/astral-sh/ruff-lsp) (see [installation instructions](https://github.com/astral-sh/ruff-lsp?tab=readme-ov-file#installation)) or [ruff](https://github.com/astral-sh/ruff) with arg `server`. Also check out the [ruff docs for integration with helix](https://docs.astral.sh/ruff/editors/setup/#helix).
 
 A suggested Helix configuration using ruff as lsp is given below:
 
@@ -997,7 +997,7 @@ language-servers = [ "ruff" ]
 auto-format = true
 [language-server.ruff]
 command = "ruff"
-config = { settings = { args = ["server"] } }
+args = ["server"]
 ```
 
 **Note** that ruff lacks basic features and is meant to be used alongside another LSP ([helix-editor/helix#5399 (comment)](https://github.com/helix-editor/helix/issues/5399#issuecomment-1373470899), [charliermarsh/ruff-lsp#23](https://github.com/charliermarsh/ruff-lsp/issues/23), [charliermarsh/ruff-lsp#23 (comment)](https://github.com/charliermarsh/ruff-lsp/issues/23#issuecomment-1367903296)).
@@ -1027,7 +1027,7 @@ args = ["--ignore", "E501"]
 # if you choose `ruff` itself
 [language-server.ruff]
 command = "ruff"
-config = { settings = { args = ["server"] } }
+args = ["server"]
 ```
 
 ## Python - ruff + pyright + pylyzer
@@ -1047,7 +1047,7 @@ language-servers = ["pyright", "ruff", "pylyzer"]
 typeCheckingMode = "basic"
 [language-server.ruff]
 command = "ruff"
-config = { settings = { args = ["server"] } }
+args = ["server"]
 [language-server.pylyzer]
 command = "pylyzer"
 config = { settings = { args = ["--server"] } }
