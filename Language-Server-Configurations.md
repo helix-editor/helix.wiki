@@ -946,8 +946,8 @@ name = "python"
 language-servers = ["pylsp"]
 
 [language-server.pylsp.config.pylsp]
-plugins.pyls_mypy.enabled = true
-plugins.pyls_mypy.live_mode = true
+plugins.pylsp_mypy.enabled = true
+plugins.pylsp_mypy.live_mode = true
 ```
 
 ### python-lsp-ruff
