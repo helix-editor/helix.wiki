@@ -1593,3 +1593,32 @@ Disabling specific [linters](https://github.com/elijah-potter/harper/blob/master
 [language-server.harper-ls.config.harper-ls.linters]
 spaces = false
 ```
+
+## Vale-ls
+
+Vale is a markup-aware linter for prose built with speed and extensibility in mind.
+
+https://github.com/errata-ai/vale
+
+| Tool       | Extensible           | Checks          | Supports Markup                                                         | Built With | License      |
+| ---------- | -------------------- | --------------- | ----------------------------------------------------------------------- | ---------- | ------------ |
+| Vale       | Yes (via YAML)       | spelling, style | Yes (Markdown, AsciiDoc, reStructuredText, HTML, XML, Org)              | Go         | MIT          |
+
+
+The Vale Language Server is an implementation of the Language Server Protocol for Vale.
+
+https://github.com/errata-ai/vale-ls
+
+Vale supports [linting source code comments in a number of languages](https://vale.sh/docs/topics/scoping/#code-1)
+
+You must install both `vale` and `vale-ls` into your `$PATH` and add it to each language you wish to lint, for example:
+
+`languages.toml`
+```sh
+[language-server.vale]
+command = "vale-ls"
+
+[[language]]
+name = "html"
+language-servers = [ "vscode-html-language-server", "vale" ]
+``` 
