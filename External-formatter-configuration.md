@@ -27,6 +27,19 @@ name = "python"
 formatter = { command = "black", args = ["--quiet", "-"] }
 auto-format = true
 ```
+# Blade
+[Blade Formatter](https://github.com/shufo/blade-formatter)
+
+- An opinionated blade template formatter for Laravel that respects readability. 
+
+```toml
+[[language]]
+name = "blade"
+roots = ["composer.json", "index.php"]
+formatter = { command = "blade-formatter", args = ["--write", "--stdin", "--wrap-line-length", "9999", "--wrap-attributes", "preserve-aligned"] }
+auto-format = true
+```
+
 
 # Ruff
 
