@@ -972,6 +972,21 @@ name = "python"
 language-servers = [ "pyright" ]
 ```
 
+### Python - basedpyright
+
+Basedpyright is a fork of pyright with various type checking improvements, improved vscode support and pylance features built into the language server.
+
+https://docs.basedpyright.com
+
+The language server can be installed by running `pip install basedpyright`
+
+`languages.toml`
+```toml
+[[language]]
+name = "python"
+language-servers = [ "basedpyright" ]
+```
+
 ## Python - ruff
 
 [charliermarsh/ruff](https://github.com/charliermarsh/ruff) is an extremely fast Python linter, written in Rust (see [installation instructions](https://github.com/charliermarsh/ruff#installation-and-usage)).
