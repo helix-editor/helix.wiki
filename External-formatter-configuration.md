@@ -171,7 +171,7 @@ As of `v2.8.4` these languages are supported:
 
 `flow|babel|babel-flow|babel-ts|typescript|acorn|espree|meriyah|css|less|scss|json|json5|json-stringify|graphql|markdown|mdx|vue|yaml|glimmer|html|angular|lwc`
 
-The following have been tested: *Note: the args `--parser` is unlikely needed.*
+The following have been tested:
 
 ```toml
 [[language]]
