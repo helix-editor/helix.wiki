@@ -177,6 +177,14 @@ In cases where you always want to extend the selection to the line bounds and ne
 
 This is not currently supported. You should build and run code in a separate terminal pane or split.
 
+==== Are LSP extensions supported?
+
+Helix aims to support only the official parts of the LSP specification in its codebase.
+
+Some language servers extend the LSP specification to add custom methods and notifications. For example `rust-analyzer` adds a custom `rust-analyzer/expandMacro` request to provide its macro expansion feature: https://rust-analyzer.github.io/manual.html#expand-macro-recursively.
+
+Extensions to the LSP spec should be implemented in language-specific plugins once the plugin system is available.
+
 == Installation
 
 === Error when building tree-sitter language grammars in Fedora
