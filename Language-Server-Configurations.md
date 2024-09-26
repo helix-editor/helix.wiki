@@ -1390,7 +1390,7 @@ Biome is a fast and efficient toolchain for web development that formats and lin
 npm install --save-dev --save-exact @biomejs/biome
 ```
 
-Follow the official instructions on [how to configure Biome for Helix](https://biomejs.dev/guides/editors/third-party-plugins/#helix).
+Follow the official instructions on [how to configure Biome for Helix](https://biomejs.dev/guides/editors/third-party-extensions/#helix).
 
 ### ESLint
 
