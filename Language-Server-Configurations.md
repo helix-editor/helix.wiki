@@ -471,6 +471,8 @@ https://github.com/mrjosh/helm-ls#getting-started
 
 ## HTML
 
+### vscode-html-language-server
+
 https://github.com/hrsh7th/vscode-langservers-extracted
 
 `vscode-html-language-server` can be installed via `npm`:
@@ -478,6 +480,11 @@ https://github.com/hrsh7th/vscode-langservers-extracted
 ```sh
 npm i -g vscode-langservers-extracted
 ```
+
+### superhtml
+
+https://github.com/kristoff-it/superhtml
+
 
 ## Java
 
