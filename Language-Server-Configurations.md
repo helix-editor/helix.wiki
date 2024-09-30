@@ -1635,12 +1635,22 @@ Vale supports [linting source code comments in a number of languages](https://va
 
 You must install both `vale` and `vale-ls` into your `$PATH` and add it to each language you wish to lint, for example:
 
+Since https://github.com/helix-editor/helix/pull/11636/ you only need to add:
+
+```toml
+[[language]]
+name = "html"
+language-servers = [ "vscode-html-language-server", "vale-ls" ]
+``` 
+
+Before that PR:
+
 `languages.toml`
-```sh
-[language-server.vale]
+```toml
+[language-server.vale-ls]
 command = "vale-ls"
 
 [[language]]
 name = "html"
-language-servers = [ "vscode-html-language-server", "vale" ]
+language-servers = [ "vscode-html-language-server", "vale-ls" ]
 ``` 
