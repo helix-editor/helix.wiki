@@ -29,7 +29,7 @@ Helix natively supports debugging Rust, Zig, C, and C++ with `lldb-vscode`, whic
    ```
 3. Create a symbolic link for `lldb-vscode` (or since [#10091](https://github.com/helix-editor/helix/commit/b24c465a086b60096d7e95852d4d2db84f5ccbd3) `lldb-dap`):
    ```sh
-   sudo ln -s lldb-vscode-15 lldb-vscode
+   sudo ln -s lldb-vscode-15 lldb-dap
    ```
 
 ### For Arch Linux users
