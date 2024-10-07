@@ -1407,7 +1407,7 @@ Follow the official instructions on [how to configure Biome for Helix](https://b
 npm i -g vscode-langservers-extracted
 ```
 2. Add [this](https://github.com/helix-editor/helix/discussions/8452) to your `languages.toml`
-3. [Install TS-ESL](https://typescript-eslint.io/getting-started) or just [Install ESL for your project/repo](https://eslint.org/docs/latest/use/getting-started)
+3. [Install ESL for your project/repo](https://eslint.org/docs/latest/use/getting-started)
 
 ## TypeSpec
 
