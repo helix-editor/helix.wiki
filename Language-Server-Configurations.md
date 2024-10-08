@@ -1402,12 +1402,19 @@ Follow the official instructions on [how to configure Biome for Helix](https://b
 
 ### ESLint
 
+> [!important]
+> `@4.10` is broken. You can:
+> - [downgrade to v`4.8`](https://github.com/hrsh7th/vscode-langservers-extracted/commit/859ca87fd778a862ee2c9f4c03017775208d033a#commitcomment-142613101)
+> - Await [this PR](https://github.com/hrsh7th/vscode-langservers-extracted/pull/11)
+> - Await [this feature](https://github.com/helix-editor/helix/pull/11315)
+
 1. Install the LSP:
 ```sh
 npm i -g vscode-langservers-extracted
 ```
 2. Add [this](https://github.com/helix-editor/helix/discussions/8452) to your `languages.toml`
 3. [Install ESL for your project/repo](https://eslint.org/docs/latest/use/getting-started)
+
 
 ## TypeSpec
 
