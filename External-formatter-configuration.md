@@ -171,7 +171,7 @@ As of `v2.8.4` these languages are supported:
 
 `flow|babel|babel-flow|babel-ts|typescript|acorn|espree|meriyah|css|less|scss|json|json5|json-stringify|graphql|markdown|mdx|vue|yaml|glimmer|html|angular|lwc`
 
-The following have been tested:
+The following have been tested (assuming `prettier` is in your `PATH` env-var):
 
 ```toml
 [[language]]
@@ -207,11 +207,13 @@ formatter = { command = 'prettier', args = ["--parser", "yaml"] }
 auto-format = true
 ```
 
-Note: For **Windows** you may need to add `.cmd` to the command, example:
+If you've installed it locally only, it won't be in `PATH`, so replace all `command = 'prettier'` by `command = 'npx'` and add `"prettier"` as the 1st element of `args`.
 
-```
-command = 'prettier.cmd'
-```
+> [!note]
+> For **Windows** you may need to add `.cmd` to the command, example:
+> ```
+> command = 'prettier.cmd'
+> ```
 
 # RuboCop
 
