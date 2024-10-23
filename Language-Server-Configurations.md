@@ -243,7 +243,7 @@ https://github.com/dart-lang/sdk/tree/master/pkg/analysis_server/tool/lsp_spec
 
 ## Deno
 
-Install Deno from https://deno.land/#installation
+Install Deno from https://docs.deno.com/runtime/getting_started/installation/
 
 Deno requires custom configuration in `languages.toml` see https://github.com/denoland/deno/issues/14455
 
