@@ -175,6 +175,10 @@ The following have been tested (assuming `prettier` is in your `PATH` env-var):
 
 ```toml
 [[language]]
+name = "markdown"
+formatter = { command = 'prettier', args = ["--parser", "markdown"] }
+
+[[language]]
 name = "html"
 formatter = { command = 'prettier', args = ["--parser", "html"] }
 
