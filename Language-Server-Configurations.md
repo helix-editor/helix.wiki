@@ -1277,7 +1277,7 @@ https://github.com/tailwindlabs/tailwindcss-intellisense
 npm i -g @tailwindcss/language-server
 ```
 
-Add this to your local languages.toml file to enable it
+Add this to your local `languages.toml` file to enable it
 
 `languages.toml`:
 ```toml
@@ -1403,17 +1403,39 @@ Follow the official instructions on [how to configure Biome for Helix](https://b
 ### ESLint
 
 > [!important]
-> `@4.10` is broken. You can:
+> `@4.10` is broken for `hx`. You can:
 > - [downgrade to v`4.8`](https://github.com/hrsh7th/vscode-langservers-extracted/commit/859ca87fd778a862ee2c9f4c03017775208d033a#commitcomment-142613101)
 > - Await [this PR](https://github.com/hrsh7th/vscode-langservers-extracted/pull/11)
 > - Await [this feature](https://github.com/helix-editor/helix/pull/11315)
 
 1. Install the LSP:
 ```sh
-npm i -g vscode-langservers-extracted
+# `npm update -g` will install `@latest`,
+# only do that after the issue has been fixed!
+npm i -g vscode-langservers-extracted@4.8
+# unfortunately, there's no known way to pin/lock
+# global packs
 ```
-2. Add [this](https://github.com/helix-editor/helix/discussions/8452) to your `languages.toml`
-3. [Install ESL for your project/repo](https://eslint.org/docs/latest/use/getting-started)
+2. Add this to your `languages.toml`:
+```toml
+# You might want to read this:
+# https://github.com/helix-editor/helix/discussions/8452
+
+[[language]]
+name = "javascript"
+language-servers = [
+  "typescript-language-server", # optional
+  "vscode-eslint-language-server",
+]
+
+[[language]]
+name = "typescript"
+language-servers = [ # order-sensitive!
+  "typescript-language-server",
+  "vscode-eslint-language-server",
+]
+```
+3. [Install ESL](https://eslint.org/docs/latest/use/getting-started)
 
 
 ## TypeSpec
