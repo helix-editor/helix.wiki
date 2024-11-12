@@ -49,8 +49,13 @@ delete to line end:
 * helix: `vgld` or `t<ret>d`
 
 Note: `v` is used along with `gl` (go to line end), because [`gl` does not select text](https://github.com/helix-editor/helix/issues/1630).
-
 `t<ret>` selects "'til" the newline represented by `<ret>`.
+
+delete entire line:
+* vim: `dd`
+* helix: `xd`
+
+Note: `x` selects the entire line under the cursor
 
 jump to matching bracket:
 * vim: `%`
