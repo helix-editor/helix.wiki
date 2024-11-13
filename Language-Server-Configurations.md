@@ -1410,10 +1410,10 @@ Follow the official instructions on [how to configure Biome for Helix](https://b
 
 1. Install the LSP:
 ```sh
-# `npm update -g` will install `@latest`,
-# only do that after the issue has been fixed!
 npm i -g vscode-langservers-extracted@4.8
-# unfortunately, there's no known way to pin/lock
+# `npm update -g` will install the latest non-major version,
+# only do that after the issue has been fixed!
+# Unfortunately, there's no known way to pin/lock
 # global packs
 ```
 2. Add this to your `languages.toml`:
@@ -1430,7 +1430,7 @@ language-servers = [
 
 [[language]]
 name = "typescript"
-language-servers = [ # order-sensitive!
+language-servers = [
   "typescript-language-server",
   "vscode-eslint-language-server",
 ]
