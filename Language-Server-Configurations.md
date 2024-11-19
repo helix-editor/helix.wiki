@@ -1467,6 +1467,10 @@ Add this to your local `languages.toml` file to enable it
 `languages.toml`:
 
 ```toml
+[language-server.tailwindcss-ls]
+command = "tailwindcss-language-server"
+args = ["--stdio"]
+
 [[language]]
 name = "html"
 language-servers = [ "vscode-html-language-server", "tailwindcss-ls" ]
