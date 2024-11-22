@@ -1602,29 +1602,27 @@ Follow the official instructions on
 
 ### ESLint
 
-> [!important] `@4.10` is broken for `hx`. You can:
+> [!important]
+> Version `@4.10` is broken for `hx`. You can:
 >
-> - [downgrade to v`4.8`](https://github.com/hrsh7th/vscode-langservers-extracted/commit/859ca87fd778a862ee2c9f4c03017775208d033a#commitcomment-142613101)
-> - Await
->   [this PR](https://github.com/hrsh7th/vscode-langservers-extracted/pull/11)
+> - [downgrade to `@4.8`](https://github.com/hrsh7th/vscode-langservers-extracted/commit/859ca87fd778a862ee2c9f4c03017775208d033a#commitcomment-142613101)
+> - Await [this fix](https://github.com/hrsh7th/vscode-langservers-extracted/pull/11)
 > - Await [this feature](https://github.com/helix-editor/helix/pull/11315)
 
 1. Install the LSP:
 
 ```sh
+# Omitting version will default to major `@latest`!
 npm i -g vscode-langservers-extracted@4.8
 # `npm update -g` will install the latest non-major version,
 # only do that after the issue has been fixed!
-# Unfortunately, there's no known way to pin/lock
+# Unfortunately, there's no proper way to pin/lock
 # global packs
 ```
 
 2. Add this to your `languages.toml`:
 
 ```toml
-# You might want to read this:
-# https://github.com/helix-editor/helix/discussions/8452
-
 [[language]]
 name = "javascript"
 language-servers = [
@@ -1641,6 +1639,11 @@ language-servers = [
 ```
 
 3. [Install ESL](https://eslint.org/docs/latest/use/getting-started)
+
+See also:
+- ["basic working eslint config?"](https://github.com/helix-editor/helix/discussions/8452)
+- ["eslint for typescript"](https://github.com/helix-editor/helix/discussions/10412)
+
 
 ## TypeSpec
 
