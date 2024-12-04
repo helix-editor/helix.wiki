@@ -761,6 +761,9 @@ Currently,
 [the ability to add to your user dictionary while running Helix is not supported](https://github.com/valentjn/ltex-ls/issues/231),
 so adding words to the config is the best workaround.
 
+> [!important]
+> `ltex-ls` has not been updated in a while, but there is a new fork with bug fixes and new features to try here: https://github.com/ltex-plus/ltex-ls-plus
+
 ### `markdown-oxide`
 
 An alternative to `marksman` that provides support for advanced markdown PKM
