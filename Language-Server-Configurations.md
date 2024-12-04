@@ -1533,17 +1533,29 @@ args = ["serve"]
 
 https://taplo.tamasfe.dev/
 
-The NPM versions of taplo does not contain the language server at this time The
-`full` version (with the language server) can be downloaded from:
+The NPM versions and default builds of taplo does not contain the language server at this time. The
+`full` version (with the language server) can be installed with:
 
-`binaries`: [taplo releases](https://github.com/tamasfe/taplo/releases)
+##### Binary Releases
 
-or installed with:
+[taplo releases](https://github.com/tamasfe/taplo/releases)
 
-`cargo`:
+##### Cargo
 
 ```sh
 cargo install taplo-cli --locked --features lsp
+```
+
+##### MacOS
+
+```sh
+brew install taplo
+```
+
+##### Docker
+
+```sh
+docker run tamasfe/taplo --help
 ```
 
 `languages.toml`:
