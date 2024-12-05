@@ -763,6 +763,10 @@ so adding words to the config is the best workaround.
 
 > [!important]
 > `ltex-ls` has not been updated in a while, but there is a new fork with bug fixes and new features to try here: https://github.com/ltex-plus/ltex-ls-plus
+> 
+> ```toml
+> [language-server]
+> ltex-ls-plus = { command = "ltex-ls-plus" }
 
 ### `markdown-oxide`
 
