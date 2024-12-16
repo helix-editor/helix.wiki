@@ -279,6 +279,18 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 ```
 
+# Astro
+
+You will also need to install https://www.npmjs.com/package/prettier-plugin-astro in your project
+
+## Prettier
+
+```
+name = "astro"
+formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-astro", "--parser", "astro"] }
+auto-format = true
+```
+
 # Markdown
 
 ## Deno
