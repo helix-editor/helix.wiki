@@ -184,7 +184,7 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 ```
 
-# JavaScript, TS, JSX and TSX
+# JavaScript (JS), TypeScript (TS), JSX and TSX
 
 ## Prettier
 
@@ -290,7 +290,7 @@ formatter = { command = 'deno', args = ["fmt", "-", "--ext", "md" ] }
 auto-format = true
 ```
 
-## Prettierd
+## Prettier
 
 ```toml
 [[language]]
