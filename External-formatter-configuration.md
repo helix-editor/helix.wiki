@@ -78,6 +78,24 @@ formatter = { command = "nixfmt" }
 auto-format = true
 ```
 
+# C and C++
+
+## clang-format
+
+```toml
+[[language]]
+name = "c"
+file-types = ["c", "h"]
+formatter = { command = 'clang-format' }
+auto-format = true
+
+[[language]]
+name = "cpp"
+file-types = ["cpp", "cc", "cxx", "hpp", "hcc", "hxx"]
+formatter = { command = 'clang-format' }
+auto-format = true
+```
+
 # Haskell
 
 ## stylish-haskell
