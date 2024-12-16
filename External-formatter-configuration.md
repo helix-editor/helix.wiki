@@ -349,6 +349,35 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path buffer.md"
 auto-format = true
 ```
 
+# GraphQL
+
+## Prettier
+
+```toml
+[[language]]
+name = "graphql"
+formatter = { command = 'prettier', args = ["--parser", "graphql"] }
+auto-format = true
+```
+
+## Prettierd
+
+```toml
+[[language]]
+name = "graphql"
+formatter = { command = 'prettierd', args = [".graphql"] }
+auto-format = true
+```
+
+## Biome
+
+```toml
+[[language]]
+name = "graphql"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path buffer.graphql"] }
+auto-format = true
+```
+
 # Fish
 
 ## fish_indent
