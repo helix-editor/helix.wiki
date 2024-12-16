@@ -235,22 +235,22 @@ auto-format = true
 ```toml
 [[language]]
 name = "javascript"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.js"] }
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.js"] }
 auto-format = true
 
 [[language]]
 name = "typescript"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.ts"] }
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.ts"] }
 auto-format = true
 
 [[language]]
 name = "jsx"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.jsx"] }
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.jsx"] }
 auto-format = true
 
 [[language]]
 name = "tsx"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.tsx"] }
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.tsx"] }
 auto-format = true
 ```
 
