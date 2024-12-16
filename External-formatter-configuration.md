@@ -175,6 +175,15 @@ formatter = { command = 'prettierd', args = [".json"] }
 auto-format = true
 ```
 
+## Biome
+
+```toml
+[[language]]
+name = "json"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.json"] }
+auto-format = true
+```
+
 # JavaScript, TS, JSX and TSX
 
 ## Prettier
@@ -404,6 +413,18 @@ auto-format = true
 [[language]]
 name = "scss"
 formatter = { command = 'prettierd', args = [".scss"] }
+auto-format = true
+```
+
+## Biome
+
+> [!NOTE]
+> Biome currently [does not support `.scss` or `.html` formatting](https://biomejs.dev/internals/language-support/)
+
+```toml
+[[language]]
+name = "css"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.css"] }
 auto-format = true
 ```
 
