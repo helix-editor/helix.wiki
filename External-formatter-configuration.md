@@ -146,7 +146,7 @@ formatter = { command = "black", args = ["--quiet", "-"] }
 auto-format = true
 ```
 
-# JSON
+# JSON and JSONC
 
 ## Deno
 
@@ -154,6 +154,11 @@ auto-format = true
 [[language]]
 name = "json"
 formatter = { command = 'deno', args = ["fmt", "-", "--ext", "json" ] }
+auto-format = true
+
+[[language]]
+name = "jsonc"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "jsonc" ] }
 auto-format = true
 ```
 
@@ -164,6 +169,11 @@ auto-format = true
 name = "json"
 formatter = { command = 'prettier', args = ["--parser", "json"] }
 auto-format = true
+
+[[language]]
+name = "jsonc"
+formatter = { command = 'prettier', args = ["--parser", "jsonc"] }
+auto-format = true
 ```
 
 ## Prettierd
@@ -173,6 +183,11 @@ auto-format = true
 name = "json"
 formatter = { command = 'prettierd', args = [".json"] }
 auto-format = true
+
+[[language]]
+name = "jsonc"
+formatter = { command = 'prettierd', args = [".jsonc"] }
+auto-format = true
 ```
 
 ## Biome
@@ -181,6 +196,11 @@ auto-format = true
 [[language]]
 name = "json"
 formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.json"] }
+auto-format = true
+
+[[language]]
+name = "json"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.jsonc"] }
 auto-format = true
 ```
 
