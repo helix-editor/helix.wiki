@@ -340,15 +340,6 @@ formatter = { command = 'prettierd', args = [".md"] }
 auto-format = true
 ```
 
-## Biome
-
-```toml
-[[language]]
-name = "markdown"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path buffer.md"] }
-auto-format = true
-```
-
 # GraphQL
 
 ## Prettier
