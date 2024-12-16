@@ -713,6 +713,15 @@ auto-format = true
 ```toml
 [[language]]
 name = "yaml"
-formatter = { command = 'prettier', args = ["--parser", "yaml"] }
+formatter = { command = "prettier", args = ["--parser", "yaml"] }
+auto-format = true
+```
+
+## Prettierd
+
+```toml
+[[language]]
+name = "yaml"
+formatter = { command = "prettier", args = [".yaml"] }
 auto-format = true
 ```
