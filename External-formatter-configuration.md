@@ -166,6 +166,15 @@ formatter = { command = 'prettier', args = ["--parser", "json"] }
 auto-format = true
 ```
 
+## Prettierd
+
+```toml
+[[language]]
+name = "json"
+formatter = { command = 'prettierd', args = [".json"] }
+auto-format = true
+```
+
 # JavaScript, TS, JSX and TSX
 
 ## Prettier
@@ -184,30 +193,6 @@ auto-format = true
 [[language]]
 name = "tsx"
 formatter = { command = 'prettier', args = ["--parser", "typescript"] }
-auto-format = true
-```
-
-## Deno
-
-```toml
-[[language]]
-name = "javascript"
-formatter = { command = 'deno', args = ["fmt", "-", "--ext", "js" ] }
-auto-format = true
-
-[[language]]
-name = "typescript"
-formatter = { command = 'deno', args = ["fmt", "-", "--ext", "ts" ] }
-auto-format = true
-
-[[language]]
-name = "jsx"
-formatter = { command = 'deno', args = ["fmt", "-", "--ext", "jsx" ] }
-auto-format = true
-
-[[language]]
-name = "tsx"
-formatter = { command = 'deno', args = ["fmt", "-", "--ext", "tsx" ] }
 auto-format = true
 ```
 
@@ -234,6 +219,30 @@ auto-format = true
 [[language]]
 name = "tsx"
 formatter = { command = 'prettierd', args = [".tsx"] }
+auto-format = true
+```
+
+## Deno
+
+```toml
+[[language]]
+name = "javascript"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "js" ] }
+auto-format = true
+
+[[language]]
+name = "typescript"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "ts" ] }
+auto-format = true
+
+[[language]]
+name = "jsx"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "jsx" ] }
+auto-format = true
+
+[[language]]
+name = "tsx"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "tsx" ] }
 auto-format = true
 ```
 
@@ -372,6 +381,29 @@ auto-format = true
 [[language]]
 name = "css"
 formatter = { command = 'prettier', args = ["--parser", "css"] }
+auto-format = true
+
+[[language]]
+name = "scss"
+formatter = { command = 'prettier', args = ["--parser", "scss"] }
+auto-format = true
+```
+
+## Prettierd
+
+```toml
+name = "html"
+formatter = { command = 'prettierd', args = [".html"] }
+auto-format = true
+
+[[language]]
+name = "css"
+formatter = { command = 'prettierd', args = [".css"] }
+auto-format = true
+
+[[language]]
+name = "scss"
+formatter = { command = 'prettierd', args = [".scss"] }
 auto-format = true
 ```
 
