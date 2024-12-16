@@ -3,20 +3,17 @@ Helix can use external formatting programs available in the system `$PATH`.
 - Add these settings to `languages.toml` inside your config directory
 - `auto-format = true` and other language settings are inherited from [languages.toml](https://github.com/helix-editor/helix/blob/master/languages.toml), there is no need to repeat them
 - Specifying an external formatter will replace any formatting supplied by the language server
-- Windows users [*may* need to specify the full path to the executable](https://github.com/helix-editor/helix/discussions/3198#discussioncomment-3325065)
+- Windows users [_may_ need to specify the full path to the executable](https://github.com/helix-editor/helix/discussions/3198#discussioncomment-3325065)
 
-# Go
+# Astro
 
-## Gofumpt
+You will also need to install https://www.npmjs.com/package/prettier-plugin-astro in your project
 
-Gofumpt support is built-in into gopls, which is Go's language server.
+## Prettier
 
 ```toml
-[language-server.gopls.config]
-gofumpt = true
-
-[[language]]
-name = "go"
+name = "astro"
+formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-astro", "--parser", "astro"] }
 auto-format = true
 ```
 
@@ -67,17 +64,6 @@ formatter = { command = "shfmt" }
 auto-format = true
 ```
 
-# Nix
-
-## Nixfmt
-
-```toml
-[[language]]
-name = "nix"
-formatter = { command = "nixfmt" }
-auto-format = true
-```
-
 # C and C++
 
 ## clang-format
@@ -93,6 +79,95 @@ auto-format = true
 name = "cpp"
 file-types = ["cpp", "cc", "cxx", "hpp", "hcc", "hxx"]
 formatter = { command = 'clang-format' }
+auto-format = true
+```
+
+# Fish
+
+## fish_indent
+
+`fish_indent` is built into fish!
+
+The following has been tested:
+
+```toml
+[[language]]
+name = "fish"
+formatter = { command = "fish_indent" }
+auto-format = true
+```
+
+# Fortran
+
+## fprettify
+
+https://github.com/pseewald/fprettify
+
+A formatter for modern Fortran code.
+
+```toml
+[[language]]
+name = "fortran"
+formatter = { command = "fprettify" , args = ["--stdout"] }
+auto-format = true
+```
+
+# GDScript
+
+## gdformat
+
+https://github.com/Scony/godot-gdscript-toolkit
+
+A formatter for GDScript.
+
+```toml
+[[language]]
+name = "gdscript"
+formatter = { command = "gdformat", args = ["-"] }
+auto-format = true
+```
+
+# Go
+
+## Gofumpt
+
+Gofumpt support is built-in into gopls, which is Go's language server.
+
+```toml
+[language-server.gopls.config]
+gofumpt = true
+
+[[language]]
+name = "go"
+auto-format = true
+```
+
+# GraphQL
+
+## Prettier
+
+```toml
+[[language]]
+name = "graphql"
+formatter = { command = 'prettier', args = ["--parser", "graphql"] }
+auto-format = true
+```
+
+## Prettierd
+
+```toml
+[[language]]
+name = "graphql"
+formatter = { command = 'prettierd', args = [".graphql"] }
+auto-format = true
+```
+
+## Biome
+
+```toml
+[[language]]
+name = "graphql"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path buffer.graphql"] }
 auto-format = true
 ```
 
@@ -124,73 +199,56 @@ formatter = { command = "zsh", args = ["-c", "fourmolu --stdin-input-file $(pwd)
 auto-format = true
 ```
 
-# Laravel
-
-## Blade
-
-[Blade Formatter](https://github.com/shufo/blade-formatter)
-
-- An opinionated blade template formatter for Laravel that respects readability.
-
-```toml
-[[language]]
-name = "blade"
-roots = ["composer.json", "index.php"]
-formatter = { command = "blade-formatter", args = ["--write", "--stdin", "--wrap-line-length", "9999", "--wrap-attributes", "preserve-aligned"] }
-auto-format = true
-```
-
-# Python
-
-## Ruff
-
-- The [Ruff](https://docs.astral.sh/ruff/formatter) formatter is an extremely fast Python code formatter designed as a drop-in replacement for [Black](https://pypi.org/project/black/).
-
-```toml
-[[language]]
-name = "python"
-formatter = { command = "ruff", args = ["format", "--line-length", "88", "-"] }
-auto-format = true
-```
-
-## Black
-
-- `black` is an opinionated formatter for Python
-
-```toml
-[[language]]
-name = "python"
-formatter = { command = "black", args = ["--quiet", "-"] }
-auto-format = true
-```
-
-# JSON and JSONC
-
-## Deno
-
-```toml
-[[language]]
-name = "json"
-formatter = { command = 'deno', args = ["fmt", "-", "--ext", "json" ] }
-auto-format = true
-
-[[language]]
-name = "jsonc"
-formatter = { command = 'deno', args = ["fmt", "-", "--ext", "jsonc" ] }
-auto-format = true
-```
+# HTML and CSS
 
 ## Prettier
 
 ```toml
 [[language]]
-name = "json"
-formatter = { command = 'prettier', args = ["--parser", "json"] }
+name = "html"
+formatter = { command = 'prettier', args = ["--parser", "html"] }
 auto-format = true
 
 [[language]]
-name = "jsonc"
-formatter = { command = 'prettier', args = ["--parser", "jsonc"] }
+name = "css"
+formatter = { command = 'prettier', args = ["--parser", "css"] }
+auto-format = true
+
+[[language]]
+name = "scss"
+formatter = { command = 'prettier', args = ["--parser", "scss"] }
+auto-format = true
+```
+
+## Prettierd
+
+```toml
+name = "html"
+formatter = { command = 'prettierd', args = [".html"] }
+auto-format = true
+
+[[language]]
+name = "css"
+formatter = { command = 'prettierd', args = [".css"] }
+auto-format = true
+
+[[language]]
+name = "scss"
+formatter = { command = 'prettierd', args = [".scss"] }
+auto-format = true
+```
+
+## Deno
+
+```toml
+[[language]]
+name = "html"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "html" ] }
+auto-format = true
+
+[[language]]
+name = "css"
+formatter = { command = "deno", args = ["fmt", "-", "--ext", "css" ] }
 auto-format = true
 ```
 
@@ -198,27 +256,51 @@ auto-format = true
 
 ```toml
 [[language]]
-name = "json"
-formatter = { command = 'prettierd', args = [".json"] }
+name = "html"
+formatter = { command = 'prettierd', args = [".html"] }
 auto-format = true
 
 [[language]]
-name = "jsonc"
-formatter = { command = 'prettierd', args = [".jsonc"] }
+name = "css"
+formatter = { command = 'prettierd', args = [".css"] }
 auto-format = true
 ```
 
 ## Biome
 
+> [!NOTE]
+> Biome currently [does not support `.scss` or `.html` formatting](https://biomejs.dev/internals/language-support/)
+
 ```toml
 [[language]]
-name = "json"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.json"] }
+name = "css"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.css"] }
 auto-format = true
+```
 
+# Java
+
+## google-java-format
+
+https://github.com/google/google-java-format
+
+Java code formatter. Reformats Java source code to comply with [Google Java Style](https://google.github.io/styleguide/javaguide.html).
+
+Create a shell script with the content below with execution permission, include it in the PATH to use four spaces instead of tabs.
+
+```bash
+#!/usr/bin/env bash
+
+$JAVA_HOME/bin/java -jar <path-to-jar-file>/google-java-format-1.21.0-all-deps.jar -a $1
+```
+
+In languages.toml file:
+
+```toml
 [[language]]
-name = "json"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.jsonc"] }
+name = "java"
+indent = { tab-width = 4, unit = "    " }
+formatter = { command = "google-java-format", args = ["-"] }
 auto-format = true
 ```
 
@@ -317,27 +399,90 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 ```
 
-# Astro
+# JSON and JSONC
 
-You will also need to install https://www.npmjs.com/package/prettier-plugin-astro in your project
+## Deno
 
-## Prettier
+```toml
+[[language]]
+name = "json"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "json" ] }
+auto-format = true
 
-```
-name = "astro"
-formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-astro", "--parser", "astro"] }
+[[language]]
+name = "jsonc"
+formatter = { command = 'deno', args = ["fmt", "-", "--ext", "jsonc" ] }
 auto-format = true
 ```
 
-# Svelte
-
-You will also need to install https://www.npmjs.com/package/prettier-plugin-svelte in your project
-
 ## Prettier
 
+```toml
+[[language]]
+name = "json"
+formatter = { command = 'prettier', args = ["--parser", "json"] }
+auto-format = true
+
+[[language]]
+name = "jsonc"
+formatter = { command = 'prettier', args = ["--parser", "jsonc"] }
+auto-format = true
 ```
-name = "astro"
-formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-svelte", "--parser", "svelte"] }
+
+## Prettierd
+
+```toml
+[[language]]
+name = "json"
+formatter = { command = 'prettierd', args = [".json"] }
+auto-format = true
+
+[[language]]
+name = "jsonc"
+formatter = { command = 'prettierd', args = [".jsonc"] }
+auto-format = true
+```
+
+## Biome
+
+```toml
+[[language]]
+name = "json"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.json"] }
+auto-format = true
+
+[[language]]
+name = "json"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.jsonc"] }
+auto-format = true
+```
+
+# Laravel
+
+## Blade
+
+[Blade Formatter](https://github.com/shufo/blade-formatter)
+
+- An opinionated blade template formatter for Laravel that respects readability.
+
+```toml
+[[language]]
+name = "blade"
+roots = ["composer.json", "index.php"]
+formatter = { command = "blade-formatter", args = ["--write", "--stdin", "--wrap-line-length", "9999", "--wrap-attributes", "preserve-aligned"] }
+auto-format = true
+```
+
+# Lua
+
+## StyLua
+
+Format lua files using [StyLua](https://github.com/JohnnyMorganz/StyLua)
+
+```toml
+[[language]]
+name = "lua"
+formatter = { command = "stylua", args = [ "-" ] }
 auto-format = true
 ```
 
@@ -370,77 +515,14 @@ formatter = { command = 'prettierd', args = [".md"] }
 auto-format = true
 ```
 
-# GraphQL
+# Nix
 
-## Prettier
-
-```toml
-[[language]]
-name = "graphql"
-formatter = { command = 'prettier', args = ["--parser", "graphql"] }
-auto-format = true
-```
-
-## Prettierd
+## Nixfmt
 
 ```toml
 [[language]]
-name = "graphql"
-formatter = { command = 'prettierd', args = [".graphql"] }
-auto-format = true
-```
-
-## Biome
-
-```toml
-[[language]]
-name = "graphql"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path buffer.graphql"] }
-auto-format = true
-```
-
-# Fish
-
-## fish_indent
-
-`fish_indent` is built into fish!
-
-The following has been tested:
-
-```toml
-[[language]]
-name = "fish"
-formatter = { command = "fish_indent" }
-auto-format = true
-```
-
-# Fortran
-
-## fprettify
-
-https://github.com/pseewald/fprettify
-
-A formatter for modern Fortran code.
-
-```toml
-[[language]]
-name = "fortran"
-formatter = { command = "fprettify" , args = ["--stdout"] }
-auto-format = true
-```
-
-# GDScript
-
-## gdformat
-
-https://github.com/Scony/godot-gdscript-toolkit
-
-A formatter for GDScript.
-
-```toml
-[[language]]
-name = "gdscript"
-formatter = { command = "gdformat", args = ["-"] }
+name = "nix"
+formatter = { command = "nixfmt" }
 auto-format = true
 ```
 
@@ -459,127 +541,25 @@ auto-format = true
 
 The `--name` argument is required by ocamlformat when reading from stdin. `foo.ml` is a dummy value, the file does not have to exist for the formatter to work.
 
-# HTML and CSS
+# Python
 
-## Prettier
-
-```toml
-[[language]]
-name = "html"
-formatter = { command = 'prettier', args = ["--parser", "html"] }
-auto-format = true
-
-[[language]]
-name = "css"
-formatter = { command = 'prettier', args = ["--parser", "css"] }
-auto-format = true
-
-[[language]]
-name = "scss"
-formatter = { command = 'prettier', args = ["--parser", "scss"] }
-auto-format = true
-```
-
-## Prettierd
-
-```toml
-name = "html"
-formatter = { command = 'prettierd', args = [".html"] }
-auto-format = true
-
-[[language]]
-name = "css"
-formatter = { command = 'prettierd', args = [".css"] }
-auto-format = true
-
-[[language]]
-name = "scss"
-formatter = { command = 'prettierd', args = [".scss"] }
-auto-format = true
-```
-
-## Deno
+## Ruff
 
 ```toml
 [[language]]
-name = "html"
-formatter = { command = 'deno', args = ["fmt", "-", "--ext", "html" ] }
-auto-format = true
-
-[[language]]
-name = "css"
-formatter = { command = "deno", args = ["fmt", "-", "--ext", "css" ] }
+name = "python"
+formatter = { command = "ruff", args = ["format", "--line-length", "88", "-"] }
 auto-format = true
 ```
 
-## Prettierd
+## Black
 
 ```toml
 [[language]]
-name = "html"
-formatter = { command = 'prettierd', args = [".html"] }
-auto-format = true
-
-[[language]]
-name = "css"
-formatter = { command = 'prettierd', args = [".css"] }
+name = "python"
+formatter = { command = "black", args = ["--quiet", "-"] }
 auto-format = true
 ```
-
-## Biome
-
-> [!NOTE]
-> Biome currently [does not support `.scss` or `.html` formatting](https://biomejs.dev/internals/language-support/)
-
-```toml
-[[language]]
-name = "css"
-formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.css"] }
-auto-format = true
-```
-
-# Yaml
-
-## Prettier
-
-```toml
-[[language]]
-name = "yaml"
-formatter = { command = 'prettier', args = ["--parser", "yaml"] }
-auto-format = true
-```
-
-# SQL
-
-## sqlformat
-
-https://github.com/andialbrecht/sqlparse
-
-You can install sqlparse with pip to make the sqlformat command available.
-
-```toml
-[[language]]
-name = "sql"
-formatter = { command = "sqlformat", args = ["--reindent", "--indent_width", "2", "--keywords", "upper", "--identifiers", "lower", "-"] }
-auto-format = true
-```
-
-# Swift
-
-## swift-format
-
-https://github.com/apple/swift-format
-
-`swift-format` provides the formatting technology for [SourceKit-LSP](https://github.com/apple/sourcekit-lsp) and the building blocks for doing code formatting transformations.
-
-```toml
-[[language]]
-name = "swift"
-formatter = { command = "swift-format", args = ["format"] }
-auto-format = true
-```
-
-_note:_ older version of swift-format does not seem to work with helix (e.g. v0.50500.0). v509.0.0 verified as working.
 
 # Ruby
 
@@ -631,6 +611,51 @@ If not using RuboCop via Bundler, you can modify the `formatter` command accordi
 formatter = { command = "rubocop", args = ["--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
 ```
 
+# SQL
+
+## sqlformat
+
+https://github.com/andialbrecht/sqlparse
+
+You can install sqlparse with pip to make the sqlformat command available.
+
+```toml
+[[language]]
+name = "sql"
+formatter = { command = "sqlformat", args = ["--reindent", "--indent_width", "2", "--keywords", "upper", "--identifiers", "lower", "-"] }
+auto-format = true
+```
+
+# Svelte
+
+You will also need to install https://www.npmjs.com/package/prettier-plugin-svelte in your project
+
+## Prettier
+
+```toml
+name = "astro"
+formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-svelte", "--parser", "svelte"] }
+auto-format = true
+```
+
+# Swift
+
+## swift-format
+
+https://github.com/apple/swift-format
+
+`swift-format` provides the formatting technology for [SourceKit-LSP](https://github.com/apple/sourcekit-lsp) and the building blocks for doing code formatting transformations.
+
+```toml
+[[language]]
+name = "swift"
+formatter = { command = "swift-format", args = ["format"] }
+auto-format = true
+```
+
+> [!NOTE]
+> Older version of swift-format does not seem to work with helix (e.g. v0.50500.0). v509.0.0 verified as working.
+
 # TOML
 
 ## Taplo
@@ -661,37 +686,9 @@ formatter = { command = "typstfmt", args = ["--output", "-"] }
 auto-format = true
 ```
 
-# Java
-
-## google-java-format
-
-https://github.com/google/google-java-format
-
-Java code formatter. Reformats Java source code to comply with [Google Java Style](https://google.github.io/styleguide/javaguide.html).
-
-Create a shell script with the content below with execution permission, include it in the PATH to use four spaces instead of tabs.
-
-```bash
-#!/usr/bin/env bash
-
-$JAVA_HOME/bin/java -jar <path-to-jar-file>/google-java-format-1.21.0-all-deps.jar -a $1
-```
-
-In languages.toml file:
-
-```toml
-[[language]]
-name = "java"
-indent = { tab-width = 4, unit = "    " }
-formatter = { command = "google-java-format", args = ["-"] }
-auto-format = true
-```
-
 # XML
 
 ## Gnome XML Library
-
-Format XML files using [GNOME XML library](http://xmlsoft.org/) (libxml2)
 
 ```toml
 [[language]]
@@ -702,8 +699,6 @@ auto-format = true
 
 ## Tidy
 
-Or using [tidy](https://www.html-tidy.org/)
-
 ```toml
 [[language]]
 name = "xml"
@@ -711,15 +706,13 @@ formatter = { command = "tidy", args = ["-q", "-xml", "--show-errors", "0", "--s
 auto-format = true
 ```
 
-# Lua
+# Yaml
 
-## StyLua
-
-Format lua files using [StyLua](https://github.com/JohnnyMorganz/StyLua)
+## Prettier
 
 ```toml
 [[language]]
-name = "lua"
-formatter = { command = "stylua", args = [ "-" ] }
+name = "yaml"
+formatter = { command = 'prettier', args = ["--parser", "yaml"] }
 auto-format = true
 ```
