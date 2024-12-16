@@ -230,6 +230,30 @@ formatter = { command = 'prettierd', args = [".tsx"] }
 auto-format = true
 ```
 
+## Biome
+
+```toml
+[[language]]
+name = "javascript"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.js"] }
+auto-format = true
+
+[[language]]
+name = "typescript"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.ts"] }
+auto-format = true
+
+[[language]]
+name = "jsx"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.jsx"] }
+auto-format = true
+
+[[language]]
+name = "tsx"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path" "buffer.tsx"] }
+auto-format = true
+```
+
 # Markdown
 
 ## Deno
@@ -241,12 +265,20 @@ formatter = { command = 'deno', args = ["fmt", "-", "--ext", "md" ] }
 auto-format = true
 ```
 
-## Prettier
+## Prettierd
 
 ```toml
 [[language]]
 name = "markdown"
-formatter = { command = 'prettier', args = ["--parser", "markdown"] }
+formatter = { command = 'prettierd', args = ["--parser", "markdown"] }
+```
+
+## Biome
+
+```toml
+[[language]]
+name = "markdown"
+formatter = { command = 'biome', args = ["format", "--stdin-file-path buffer.md"] }
 ```
 
 # Fish
