@@ -14,6 +14,10 @@ Gofumpt support is built-in into gopls, which is Go's language server.
 ```toml
 [language-server.gopls.config]
 gofumpt = true
+
+[[language]]
+name = "go"
+auto-format = true
 ```
 
 # Bash
@@ -26,6 +30,7 @@ GNU AWK can pretty-print scripts, which can be used as a formatter.
 [[language]]
 name = "awk"
 formatter = { command = "awk", timeout = 5, args = [ "--file=/dev/stdin", "--pretty-print=/dev/stdout" ] }
+auto-format = true
 ```
 
 On macOS, GNU AWK installed via Homebrew is named `gawk` to not conflict with the system `awk`. Adjust the configuration accordingly.
@@ -68,9 +73,9 @@ auto-format = true
 
 ```toml
 [[language]]
-auto-format = true
 name = "nix"
 formatter = { command = "nixfmt" }
+auto-format = true
 ```
 
 # Haskell
@@ -84,8 +89,8 @@ A simple Haskell code prettifier. This tool tries to help where necessary withou
 ```toml
 [[language]]
 name = "haskell"
-auto-format = true
 formatter = { command = "stylish-haskell", args = [] }
+auto-format = true
 ```
 
 ## fourmolu
@@ -97,8 +102,8 @@ Fourmolu is a formatter for Haskell source code. It is a fork of Ormolu, with th
 ```toml
 [[language]]
 name = "haskell"
-auto-format = true
 formatter = { command = "zsh", args = ["-c", "fourmolu --stdin-input-file $(pwd)" ] }
+auto-format = true
 ```
 
 # Laravel
@@ -149,6 +154,7 @@ auto-format = true
 [[language]]
 name = "json"
 formatter = { command = 'deno', args = ["fmt", "-", "--ext", "json" ] }
+auto-format = true
 ```
 
 ## Prettier
@@ -157,6 +163,7 @@ formatter = { command = 'deno', args = ["fmt", "-", "--ext", "json" ] }
 [[language]]
 name = "json"
 formatter = { command = 'prettier', args = ["--parser", "json"] }
+auto-format = true
 ```
 
 # JavaScript, TS, JSX and TSX
@@ -270,7 +277,17 @@ auto-format = true
 ```toml
 [[language]]
 name = "markdown"
-formatter = { command = 'prettierd', args = ["--parser", "markdown"] }
+formatter = { command = 'prettier', args = ["--parser", "markdown"] }
+auto-format = true
+```
+
+## Prettierd
+
+```toml
+[[language]]
+name = "markdown"
+formatter = { command = 'prettierd', args = [".md"] }
+auto-format = true
 ```
 
 ## Biome
@@ -279,6 +296,7 @@ formatter = { command = 'prettierd', args = ["--parser", "markdown"] }
 [[language]]
 name = "markdown"
 formatter = { command = 'biome', args = ["format", "--stdin-file-path buffer.md"] }
+auto-format = true
 ```
 
 # Fish
@@ -349,10 +367,12 @@ The `--name` argument is required by ocamlformat when reading from stdin. `foo.m
 [[language]]
 name = "html"
 formatter = { command = 'prettier', args = ["--parser", "html"] }
+auto-format = true
 
 [[language]]
 name = "css"
 formatter = { command = 'prettier', args = ["--parser", "css"] }
+auto-format = true
 ```
 
 # Yaml
@@ -378,6 +398,7 @@ You can install sqlparse with pip to make the sqlformat command available.
 [[language]]
 name = "sql"
 formatter = { command = "sqlformat", args = ["--reindent", "--indent_width", "2", "--keywords", "upper", "--identifiers", "lower", "-"] }
+auto-format = true
 ```
 
 # Swift
@@ -512,8 +533,8 @@ Format XML files using [GNOME XML library](http://xmlsoft.org/) (libxml2)
 ```toml
 [[language]]
 name = "xml"
-auto-format = true
 formatter = { command = "xmllint", args = ["--format", "-"] }
+auto-format = true
 ```
 
 ## Tidy
@@ -524,6 +545,7 @@ Or using [tidy](https://www.html-tidy.org/)
 [[language]]
 name = "xml"
 formatter = { command = "tidy", args = ["-q", "-xml", "--show-errors", "0", "--show-warnings", "0", "--force-output", "--indent", "auto",  "--vertical-space", "yes", "--tidy-mark", "no", "-wrap", "120"] }
+auto-format = true
 ```
 
 # Lua
@@ -536,4 +558,5 @@ Format lua files using [StyLua](https://github.com/JohnnyMorganz/StyLua)
 [[language]]
 name = "lua"
 formatter = { command = "stylua", args = [ "-" ] }
+auto-format = true
 ```
