@@ -311,6 +311,18 @@ formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-astro",
 auto-format = true
 ```
 
+# Svelte
+
+You will also need to install https://www.npmjs.com/package/prettier-plugin-svelte in your project
+
+## Prettier
+
+```
+name = "astro"
+formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-svelte", "--parser", "svelte"] }
+auto-format = true
+```
+
 # Markdown
 
 ## Deno
