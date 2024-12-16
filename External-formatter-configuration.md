@@ -159,9 +159,7 @@ name = "json"
 formatter = { command = 'prettier', args = ["--parser", "json"] }
 ```
 
-# JavaScript
-
-JavaScript, TypeScript, JSX and TSX
+# JavaScript, TS, JSX and TSX
 
 ## Prettier
 
@@ -203,6 +201,32 @@ auto-format = true
 [[language]]
 name = "tsx"
 formatter = { command = 'deno', args = ["fmt", "-", "--ext", "tsx" ] }
+auto-format = true
+```
+
+## Prettierd
+
+Prettierd runs prettier as a daemon, with significant performance improvements
+
+```toml
+[[language]]
+name = "javascript"
+formatter = { command = 'prettierd', args = [".js"] }
+auto-format = true
+
+[[language]]
+name = "typescript"
+formatter = { command = 'prettierd', args = [".ts"] }
+auto-format = true
+
+[[language]]
+name = "jsx"
+formatter = { command = 'prettierd', args = [".jsx"] }
+auto-format = true
+
+[[language]]
+name = "tsx"
+formatter = { command = 'prettierd', args = [".tsx"] }
 auto-format = true
 ```
 
