@@ -129,7 +129,7 @@ Some terminals have this protocol disabled by default. To enable it in WezTerm, 
 [GNOME Terminal](https://help.gnome.org/users/gnome-terminal/stable/) was tested using version 23.10 on 2024-03-17.
 
 ## Ghostty
-[Ghostty](https://github.com/ghostty-org) was tested unsing version 0.1.0-8a5826b-nix on 2024-07-16.
+[Ghostty](https://github.com/ghostty-org/ghostty) was tested unsing version 1.0.0 on 2024-12-26.
 
 # Unsupported Terminals
 
