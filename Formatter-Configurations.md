@@ -633,7 +633,7 @@ You will also need to install https://www.npmjs.com/package/prettier-plugin-svel
 ## Prettier
 
 ```toml
-name = "astro"
+name = "svelte"
 formatter = { command = "prettier", args = ["--plugin", "prettier-plugin-svelte", "--parser", "svelte"] }
 auto-format = true
 ```
