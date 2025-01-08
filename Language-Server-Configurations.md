@@ -1882,7 +1882,7 @@ args = ["--stdio"]
 ```
 
 Disabling specific
-[linters](https://github.com/elijah-potter/harper/blob/master/harper-ls/README.md#configuration).
+[rules](https://writewithharper.com/docs/rules).
 
 ```TOML
 [language-server.harper-ls.config.harper-ls.linters]
