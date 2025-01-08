@@ -1889,6 +1889,13 @@ Disabling specific
 spaces = false
 ```
 
+Change the default `diagnosticSeverity` from hint to warning:
+
+```TOML
+[language-server.harper-ls.config.harper-ls]
+diagnosticSeverity = "warning"
+```
+
 ## Vale-ls
 
 Vale is a markup-aware linter for prose built with speed and extensibility in
