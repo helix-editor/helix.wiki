@@ -1371,7 +1371,9 @@ server can be launched. To install coursier please see their
 [installation instructions](https://get-coursier.io/docs/cli-installation#native-launcher).
 Since coursier will take care of everything else, no other steps are necessary!
 
-## Solargraph
+## Ruby
+
+### Solargraph
 
 https://solargraph.org/
 
@@ -1381,6 +1383,17 @@ You can install Solargraph via gem install.
 
 ```sh
 gem install --user-install solargraph
+```
+or 
+
+### Ruby-lsp
+
+https://github.com/Shopify/ruby-lsp
+
+You can install ruby-lsp via gem install too.
+
+```sh
+gem install --user-install ruby-lsp
 ```
 
 ## solc
