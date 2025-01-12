@@ -1386,7 +1386,7 @@ gem install --user-install solargraph
 ```
 or 
 
-### Ruby-lsp
+### Ruby-lsp
 
 https://github.com/Shopify/ruby-lsp
 
