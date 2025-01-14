@@ -590,6 +590,14 @@ language-servers = [ "jdtls" ]
 
 Note: the `-data` parameter must be up one directory from the project directory.
 
+### Inlay Hints
+The following will enable inlay hints for the jdtls language server when added to ``.helix/languages.toml``
+
+```toml
+[language-server.jdtls.config.java.inlayHints]
+parameterNames.enabled = "all"
+```
+
 ## JavaScript
 
 See
