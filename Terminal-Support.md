@@ -129,7 +129,19 @@ Some terminals have this protocol disabled by default. To enable it in WezTerm, 
 [GNOME Terminal](https://help.gnome.org/users/gnome-terminal/stable/) was tested using version 23.10 on 2024-03-17.
 
 ## Ghostty
-[Ghostty](https://github.com/ghostty-org/ghostty) was tested using version 1.0.0 on 2024-12-26.
+[Ghostty](https://github.com/ghostty-org/ghostty) was tested using version 1.0.1 on 2025-01-15.
+
+### Known Issues
+
+#### Key Mappings
+
+* The default key mapping for `Alt-Left` and `Alt-Right`, conflicts with Helix (TS selection). You might want to disable it in Ghosty's preferences:
+
+```
+keybind = alt+left=unbind
+keybind = alt+right=unbind
+```
+
 
 # Unsupported Terminals
 
