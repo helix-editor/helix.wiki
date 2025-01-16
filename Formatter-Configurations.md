@@ -673,7 +673,20 @@ auto-format = true
 
 # Typst
 
-## typstfmt
+## typststyle
+
+https://github.com/Enter-tainer/typstyle
+
+Beautiful and reliable typst formatter
+
+```toml
+[[language]]
+name = "typst"
+formatter.command = "typststyle"
+auto-format = true
+```
+
+## typstfmt (unmaintained)
 
 https://github.com/astrale-sharp/typstfmt
 
