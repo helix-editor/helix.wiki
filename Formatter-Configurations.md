@@ -82,6 +82,17 @@ formatter = { command = 'clang-format' }
 auto-format = true
 ```
 
+# C#
+
+## csharpier
+
+https://csharpier.com/
+
+[[language]]
+auto-format = true
+name = "c-sharp"
+formatter = { command = "csharpier" }
+
 # Fish
 
 ## fish_indent
