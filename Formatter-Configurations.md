@@ -88,10 +88,12 @@ auto-format = true
 
 https://csharpier.com/
 
+```toml
 [[language]]
 auto-format = true
 name = "c-sharp"
 formatter = { command = "csharpier" }
+```
 
 # Fish
 
