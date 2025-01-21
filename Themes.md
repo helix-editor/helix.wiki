@@ -8,406 +8,232 @@ To preview instantly, you can always `:theme <tab><tab>...`.
 
 # Available themes
 
-## acme
+## Dark
 
-![image](https://github.com/user-attachments/assets/de7ce786-fdc4-4dd7-83dc-ce8d7b65dbd5)
+### [Autumn](https://github.com/helix-editor/helix/blob/master/runtime/themes/autumn.toml)
+![Autumn](https://user-images.githubusercontent.com/579082/164730009-0c38d934-12c9-49dc-b6e2-37bb286e4b7c.png)
 
-## adwaita-dark
+### [Ayu Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/ayu_dark.toml)
+![Ayu Dark](https://user-images.githubusercontent.com/12304998/181048699-cec5960e-3fe1-45cb-9e74-4b6871935a37.png)
 
-![image](https://github.com/user-attachments/assets/a8f47b7b-dacf-482f-b024-b95bd2c755ba)
+### [Ayu Mirage](https://github.com/helix-editor/helix/blob/master/runtime/themes/ayu_mirage.toml)
+![Ayu Mirage](https://user-images.githubusercontent.com/12304998/181048632-a6d08937-bdcd-488a-a475-42c1a564de82.png)
 
-## adwaita-light
+### [Base16 (Terminal)](https://github.com/helix-editor/helix/blob/master/runtime/themes/base16_terminal.toml)
+![base16_terminal.toml](https://user-images.githubusercontent.com/67773714/147512554-835e4570-b2e2-4293-bf00-dd9af1137044.PNG)
 
-![image](https://github.com/user-attachments/assets/63cb3096-d048-45fc-b590-262a72e30169)
+### [Base16 Transparent](https://github.com/helix-editor/helix/blob/master/runtime/themes/base16_transparent.toml)
+![base16_transparent](https://user-images.githubusercontent.com/106496265/181654291-9003c27f-144b-474b-8177-fcfc578ab863.png)
 
-## amberwood
+### [Base16](https://github.com/helix-editor/helix/blob/master/runtime/themes/base16_default_dark.toml)
+![base16_default_dark.toml](https://user-images.githubusercontent.com/14265337/138372260-c5c107c1-ed16-4b4a-8d86-8c41c0b6794a.png)
 
-![image](https://github.com/user-attachments/assets/f2ab3b25-f9be-4e1b-918d-90ca7dc4f95c)
+### [Bogster](https://github.com/helix-editor/helix/blob/master/runtime/themes/bogster.toml)
+![bogster.toml preview](https://user-images.githubusercontent.com/46892771/196022898-e1f30825-5ae8-4124-977b-5669e3192e4d.png)
 
-## ao
+### [Boo berry](https://github.com/helix-editor/helix/blob/master/runtime/themes/boo_berry.toml)
+![Boo_berry](https://user-images.githubusercontent.com/91094662/161813420-b41ce728-d233-420b-b198-c9302432cbcb.png)
 
-![image](https://github.com/user-attachments/assets/ffef3004-460c-49bb-a688-676aa721d24f)
+### [Catppuccin Frappe](https://github.com/helix-editor/helix/blob/master/runtime/themes/catppuccin_frappe.toml)
+![Catppuccin Frappe](https://user-images.githubusercontent.com/17070041/182328493-c8f66d1c-11ff-4032-8fd2-596c203056eb.png)
 
-## autumn
+### [Catppuccin Macchiato](https://github.com/helix-editor/helix/blob/master/runtime/themes/catppuccin_macchiato.toml)
+![Catppuccin Macchiato](https://user-images.githubusercontent.com/17070041/182328827-8e037196-e956-453c-9aef-181891982a60.png)
 
-![image](https://github.com/user-attachments/assets/2ceff1e8-0b0b-4f49-bc65-ff8fe052e19a)
+### [Catppuccin Mocha](https://github.com/helix-editor/helix/blob/master/runtime/themes/catppuccin_mocha.toml)
+![Catppuccin Mocha](https://user-images.githubusercontent.com/17070041/182327344-ad338b02-172f-4221-b08a-c928f43bcd7a.png)
 
-## autumn_night
+### [Dark high contrast](https://github.com/helix-editor/helix/blob/master/runtime/themes/dark_high_contrast.toml)
+![dark_high_contrast](https://user-images.githubusercontent.com/106496265/206957640-55a02aa8-0c9c-43bd-86d2-8f03ee6a108d.png)
 
-![image](https://github.com/user-attachments/assets/92e3fcf3-3afc-4034-b8f7-299b576e9654)
+### [Doom Acario Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/doom_acario_dark.toml)
+![Doom Acario Dark](https://user-images.githubusercontent.com/47090855/186710862-816d9f80-e888-499c-bdc1-3b6641ce6bcc.png)
 
-## ayu_dark
+### [Dracula](https://github.com/helix-editor/helix/blob/master/runtime/themes/dracula.toml)
+![dracula.toml](https://user-images.githubusercontent.com/67773714/147512438-266f367e-5e60-4042-af5f-9541510b14c8.PNG)
 
-![image](https://github.com/user-attachments/assets/271f3554-7061-452d-849b-7a5bb885f5e5)
+### [Everforest](https://github.com/helix-editor/helix/blob/master/runtime/themes/everforest_dark.toml)
+![everforest_dark.toml preview](https://user-images.githubusercontent.com/3957610/133824474-f9d0bd8a-6473-450c-81a3-da8a8d1c4bbe.png)
 
-## ayu_evolve
+### [Ferra](https://github.com/helix-editor/helix/blob/master/runtime/themes/ferra.toml)
+![ferra.toml preview](https://user-images.githubusercontent.com/2248455/230448154-ac42c602-de75-4459-ae8d-c0b6b0345d9b.png)
 
-![image](https://github.com/user-attachments/assets/121cbbc9-5b03-4f8a-8267-dda223b9bcea)
+### [Fleet Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/fleet_dark.toml)
+![Fleet Dark](https://user-images.githubusercontent.com/2630397/206378943-35355546-ca55-431d-88e1-4064e2dc0f29.png)
 
-## ayu_light
+### [Gruber Darker](https://github.com/helix-editor/helix/blob/master/runtime/themes/gruber-darker.toml)
+![gruber-darker.toml preview](https://github.com/helix-editor/helix/assets/78611383/296b0936-e4fc-40a8-b361-bff0e7e3a5e7)
 
-![image](https://github.com/user-attachments/assets/462ae303-8118-421c-8e6a-49fe0fec98d0)
+### [Gruvbox Dark Hard](https://github.com/helix-editor/helix/blob/master/runtime/themes/gruvbox_dark_hard.toml)
+![gruvbox_dark_hard.toml preview](https://user-images.githubusercontent.com/1664/192896980-a075820c-4cb3-46b2-90a9-c4b641ad6484.png)
 
-## ayu_mirage
+### [Gruvbox](https://github.com/helix-editor/helix/blob/master/runtime/themes/gruvbox.toml)
+![gruvbox.toml preview](https://github.com/jbaa/helix-gruvbox/blob/main/screenshot.png)
 
-![image](https://github.com/user-attachments/assets/6548f085-f2fd-4ed0-8cc0-a02afad46277)
+### [Heisenberg](https://github.com/helix-editor/helix/blob/master/runtime/themes/heisenberg.toml)
+![heisenberg](https://user-images.githubusercontent.com/70972101/195756102-c66333ba-a25a-49d1-a1bd-328927b2ccba.png)
 
-## base16_default, base16_default_dark, base16_default_light, base16_terminal, base16_transparent
+### [Hex_steel](https://github.com/helix-editor/helix/blob/master/runtime/themes/hex_steel.toml)
+![image](https://user-images.githubusercontent.com/41680373/197332979-a3d45015-5802-4524-b97d-36624e33ffd9.png)
 
-Depends on your terminal color scheme.
+### [Hex_toxic](https://github.com/helix-editor/helix/blob/master/runtime/themes/hex_toxic.toml)
+![image](https://user-images.githubusercontent.com/41680373/197332993-fb2cc159-a0b2-4494-a033-815c30d03d59.png)
 
-## bogster
+### [Jellybeans](https://github.com/helix-editor/helix/blob/master/runtime/themes/jellybeans.toml)
+![jellybeans.toml preview](https://user-images.githubusercontent.com/60609268/236675740-6bda502d-ca32-4ee6-8be3-2a363a10b805.png)
 
-![image](https://github.com/user-attachments/assets/42f4fa08-1f8c-4f9e-be2b-722814921264)
+### [Kanagawa](https://github.com/helix-editor/helix/blob/master/runtime/themes/kanagawa.toml)
+![Kanagawa](https://user-images.githubusercontent.com/1857826/196779182-96f6e179-54ee-4721-a0a6-a44e5401faec.png)
 
-## bogster_light
+### [Meliora](https://github.com/helix-editor/helix/blob/master/runtime/themes/meliora.toml)
+![preview](https://user-images.githubusercontent.com/41536253/175828245-7a4a4ca4-0d84-4c6d-95d9-11c6e3dd5087.png)
 
-![image](https://github.com/user-attachments/assets/a03c5c8a-9fb7-48b2-a4e6-7c961d280c8b)
+### [Mellow](https://github.com/helix-editor/helix/blob/master/runtime/themes/mellow.toml)
+![Mellow](https://user-images.githubusercontent.com/1040966/202980903-f2133c2f-d5c9-4c27-88ea-3d11779da36f.png)
 
-## boo_berry
+### [Molokai](https://github.com/helix-editor/helix/blob/master/runtime/themes/molokai.toml)
+![molokai.toml preview](https://user-images.githubusercontent.com/19353212/224791089-eacb7fb4-8484-4f1e-a7bd-1896b58ccf7d.png)
 
-![image](https://github.com/user-attachments/assets/a47004cf-96cf-4322-b517-b653c1b6c486)
+### Monokai Pro
 
-## carbon_fox
+#### [Machine](https://github.com/helix-editor/helix/blob/master/runtime/themes/monokai_pro_machine.toml)
+![monokai_pro_machine.toml](https://user-images.githubusercontent.com/22256154/144379585-be16751d-e7fd-41ac-902d-f98e3e61a6fa.png)
 
-![image](https://github.com/user-attachments/assets/3c52fbfd-6544-4cd4-aa36-8cf0fd641be2)
+#### [Octagon](https://github.com/helix-editor/helix/blob/master/runtime/themes/monokai_pro_octagon.toml)
+![monokai_pro_octagon.toml](https://user-images.githubusercontent.com/22256154/144379593-f4fa8e99-939b-4354-ad51-410f97adb041.png)
 
-## catppuccin_frappe
+#### [Ristretto](https://github.com/helix-editor/helix/blob/master/runtime/themes/monokai_pro_ristretto.toml)
+![monokai_pro_ristretto.toml](https://user-images.githubusercontent.com/22256154/144379606-b0c60bc4-cc64-4649-be6d-0c2b5f98b9d2.png)
 
-![image](https://github.com/user-attachments/assets/cf3f7769-06ac-4358-8351-237a1b9008ae)
+#### [Spectrum](https://github.com/helix-editor/helix/blob/master/runtime/themes/monokai_pro_spectrum.toml)
+![monokai_pro_spectrum.toml](https://user-images.githubusercontent.com/22256154/144379621-85a9750a-313a-4a0f-939a-34a6cce95980.png)
 
-## catppuccin_latte
+#### [Standard](https://github.com/helix-editor/helix/blob/master/runtime/themes/monokai_pro.toml)
+![monokai_pro.toml](https://user-images.githubusercontent.com/22256154/143980163-3fa084c6-12ec-4e6f-8fea-925266d564b1.png)
 
-![image](https://github.com/user-attachments/assets/e106a565-fc89-4c45-ac49-c50df20b2ea9)
+### [Monokai](https://github.com/helix-editor/helix/blob/master/runtime/themes/monokai.toml)
+![monokai.toml preview](https://user-images.githubusercontent.com/67773714/130168602-7fe53f80-8538-4a18-83d7-ec0f260e38f9.PNG)
 
-## catppuccin_macchiato
+### [New Moon](https://github.com/helix-editor/helix/blob/master/runtime/themes/new_moon.toml)
+![New Moon](https://github.com/helix-editor/helix/assets/38333092/019f9b6e-9244-45f1-a7e1-7adb78fca662)
 
-![image](https://github.com/user-attachments/assets/80302946-58e4-4dba-876d-0c5dc2d06cd3)
+### [Night Owl](https://github.com/helix-editor/helix/blob/master/runtime/themes/night_owl.toml)
+![Night Owl](https://user-images.githubusercontent.com/96927121/166098928-a92d11e4-9ab8-4ac1-8875-db533a271ba5.png)
 
-## catppuccin_mocha
+### [Nightfox](https://github.com/helix-editor/helix/blob/master/runtime/themes/nightfox.toml)
+![Nightfox](https://user-images.githubusercontent.com/3693220/204081448-0005c7f3-cbe5-4167-ba29-d0db7665c44f.png)
 
-![image](https://github.com/user-attachments/assets/555f0da4-86ac-4e19-9e6d-e62aa9ca27ca)
+### [Noctis Bordo](https://github.com/helix-editor/helix/blob/master/runtime/themes/noctis_bordo.toml)
+![Noctis Bordo preview](https://user-images.githubusercontent.com/19535809/174642673-26e7482e-6153-484a-a38e-02c9523e313b.png)
 
-## curzon
+### [Noctis](https://github.com/helix-editor/helix/blob/master/runtime/themes/noctis.toml)
+![Noctis preview](https://user-images.githubusercontent.com/79347623/178413592-045b06ba-0a41-420f-a53f-06be036d2924.png)
 
-![image](https://github.com/user-attachments/assets/e52dad0d-a9ae-4ba3-8a5b-ec2df3abd27d)
+### [Nord Night](https://github.com/helix-editor/helix/blob/master/runtime/themes/nord-night.toml)
+![nord-night theme preview](https://github.com/helix-editor/helix/assets/70542456/d155c8a2-e5bd-4ce1-bc37-cb6ad4c36e55)
 
-## cyan_light
+### [Nord](https://github.com/helix-editor/helix/blob/master/runtime/themes/nord.toml)
+![nord theme preview](https://user-images.githubusercontent.com/14265337/135727143-a3b7e3e4-d4ab-47fc-a2a1-4ac2a40b3e76.png)
 
-![image](https://github.com/user-attachments/assets/c7745ab2-3a45-43e2-88bd-5b39424604ee)
+### [Onedark](https://github.com/helix-editor/helix/blob/master/runtime/themes/onedark.toml)
+![onedark.toml preview](https://user-images.githubusercontent.com/23398472/121844415-9695e780-cd01-11eb-9e68-9a67b0a0b580.png)
+<sup>Font: mononoki</sup>
 
-## darcula
+### [Onedarker](https://github.com/helix-editor/helix/blob/master/runtime/themes/onedarker.toml)
+![onedarker.toml preview](https://user-images.githubusercontent.com/91177333/193414677-18132c40-889c-4077-a418-3d5682550346.png)
 
-![image](https://github.com/user-attachments/assets/19b14815-77bd-4ee6-92cb-1d7b736d8b1f)
+### [PaperColor Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/papercolor-dark.toml)
+![PaperColor Dark](https://user-images.githubusercontent.com/66054069/189475946-d6e53025-282d-4b26-a848-ebffa4a8686e.png)
 
-## darcula-solid
+### [Pop Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/pop-dark.toml)
+![pop-dark.toml](https://github.com/workingJ/helix-pop-theme/blob/main/helix-pop-dark-theme-preview.png)
 
-![image](https://github.com/user-attachments/assets/190cebe0-14b7-4e1a-bbaf-4a65f99fa631)
+### [Rasmus](https://github.com/helix-editor/helix/blob/master/runtime/themes/rasmus.toml)
+![Rasmus](https://user-images.githubusercontent.com/1040966/188791282-838da14c-e23b-4938-88de-bce8da056033.png)
 
-## dark_high_contrast
+### [Rosé Pine Moon](https://github.com/helix-editor/helix/blob/master/runtime/themes/rose_pine_moon.toml)
+![rose_pine_moon.toml](https://user-images.githubusercontent.com/54471918/183774890-5cf230df-48b8-4baf-9676-92853c82b2ab.png)
 
-![image](https://github.com/user-attachments/assets/18263881-5e82-40f3-ac39-7f4f6d36db12)
+### [Rosé Pine](https://github.com/helix-editor/helix/blob/master/runtime/themes/rose_pine.toml)
+![rose_pine.toml](https://user-images.githubusercontent.com/14265337/138571680-a8758098-6ca1-472b-afeb-bc51f8d0c574.png)
 
+### [Serika Dark](https://github.com/VuiMuich/helix/blob/510703330cbd04a2126e1e6cd5e3685c4a26eea8/runtime/themes/serika-dark.toml)
+![serika-dark.toml preview](https://user-images.githubusercontent.com/4779365/150943344-e706b286-9913-4a00-8d41-95acf3dfcc90.png)
 
-## dark_plus
+### [Solarized Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/solarized_dark.toml)
+![solarized_dark.toml](https://user-images.githubusercontent.com/846275/141829230-1fc719c3-6ea3-4c0c-94a5-a9f5eeb50e9f.png)
 
-![image](https://github.com/user-attachments/assets/8587692d-fa80-4d58-a822-580d8b6a0437)
+### [Sonokai](https://github.com/helix-editor/helix/blob/master/runtime/themes/sonokai.toml)
+![Sonokai](https://github.com/p4ymak/previews/blob/main/helix_sonokai.png)
 
-## default
+### Tokyo Night 
 
-![image](https://github.com/user-attachments/assets/ad700c5a-d8e5-4ee8-8364-8e399a91dbe8)
+#### [Night](https://github.com/helix-editor/helix/blob/master/runtime/themes/tokyonight.toml)
+![Tokyo Night](https://user-images.githubusercontent.com/43348144/163849080-8359cc26-935b-41d6-9572-98f05f4a2564.png)
 
-## doom_acario_dark
+#### [Storm](https://github.com/helix-editor/helix/blob/master/runtime/themes/tokyonight_storm.toml)
+![Tokyo Night Storm](https://user-images.githubusercontent.com/43348144/164909445-a2589119-0cd9-45ea-a1a5-a0bd8ed2a2ad.png)
 
-![image](https://github.com/user-attachments/assets/6dbb742e-3c64-411e-b29c-1928797bead8)
+### [VSCode Dark+](https://github.com/helix-editor/helix/blob/master/runtime/themes/dark_plus.toml)
+![dark_plus.toml preview](https://user-images.githubusercontent.com/67773714/124850220-3dbb1700-df6e-11eb-8ef2-b724ba015890.PNG)
 
-## dracula
+### [Varua](https://github.com/helix-editor/helix/blob/master/runtime/themes/varua.toml)
+![Varua](https://user-images.githubusercontent.com/3883992/188232787-47266a28-7595-4730-a578-731d65e46f5f.png)
 
-![image](https://github.com/user-attachments/assets/2952f15f-8b9d-4468-8f4e-3574e7468f7f)
+### [Zenburn](https://github.com/helix-editor/helix/blob/master/runtime/themes/zenburn.toml)
+![Zenburn](https://user-images.githubusercontent.com/1242604/200637342-2a1f5905-5adc-4c29-82cf-b3413cf26e5f.png)
 
-## dracula_at_night
 
-![image](https://github.com/user-attachments/assets/423bdfa1-a7df-47b8-a0a7-6bed2a32945a)
+## Light
 
-## eiffel
+### [Acme](https://github.com/helix-editor/helix/blob/master/runtime/themes/acme.toml)
+![Acme](https://user-images.githubusercontent.com/92624829/175784106-734e4c04-ec4b-4c47-84a3-af25879caa76.png)
 
-![image](https://github.com/user-attachments/assets/dab2cd70-ced7-438b-b2c6-968086adae61)
+### [Ayu Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/ayu_light.toml)
+![Ayu Light](https://user-images.githubusercontent.com/12304998/181048583-7bc1a7ce-bdce-44f0-9932-8a0aac9965a1.png)
 
-## emacs
+### [Base16](https://github.com/helix-editor/helix/blob/master/runtime/themes/base16_default_light.toml)
+![base16_default_light.toml](https://user-images.githubusercontent.com/67773714/147512619-50965153-bc14-4b9c-b59d-ba493a95f2f1.PNG)
 
-![image](https://github.com/user-attachments/assets/5538cc65-f4b2-48de-bf48-1921d6cadc60)
+### [Bogster Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/bogster_light.toml)
+![bogster_light.toml preview](https://user-images.githubusercontent.com/46892771/196022807-31d014f4-a52c-4545-a71b-f0f8591877ba.png)
 
-## everblush
+### [Catppuccin Latte](https://github.com/helix-editor/helix/blob/master/runtime/themes/catppuccin_latte.toml)
+![Catppuccin Latte](https://user-images.githubusercontent.com/17070041/182329421-e330decc-7ecf-4258-a3c6-78fb1dd58bc8.png)
 
-![image](https://github.com/user-attachments/assets/daea59a5-f16f-4a5d-9d5a-16f4d3f9e399)
+### [Cyan Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/cyan_light.toml)
+![cyan_light](https://github.com/helix-editor/helix/assets/302837/7a26eb83-dd44-426f-b693-b5275a4f357e)
 
-## everforest_dark
 
-![image](https://github.com/user-attachments/assets/6e3b7fd9-705a-4e7a-a29f-1e8841b2c622)
+### [Emacs](https://github.com/helix-editor/helix/blob/master/runtime/themes/emacs.toml)
+![Emacs](https://user-images.githubusercontent.com/16749790/184476248-b248d3fd-b548-4c74-a362-7bd1eceb78fe.png)
 
-## everforest_light
+### [FlatWhite](https://github.com/helix-editor/helix/blob/master/runtime/themes/flatwhite.toml)
+![FlatWhite](https://user-images.githubusercontent.com/721090/182021814-27cc1791-492d-4cf3-aad5-3fbed892b376.png)
 
-![image](https://github.com/user-attachments/assets/1feb1017-1a0c-4216-9b70-9a334bd6ea21)
+### [Gruvbox Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/gruvbox_light.toml)
+![gruvbox_light.toml](https://user-images.githubusercontent.com/343499/149549502-f770706c-0db6-40f6-aa11-69fdf447c0e4.png)
 
-## ferra
+### [Ingrid](https://github.com/helix-editor/helix/blob/master/runtime/themes/ingrid.toml)
+![ingrid.toml preview](https://raw.githubusercontent.com/inTarga/dotfiles/master/previews/ingrid.png)
 
-![image](https://github.com/user-attachments/assets/64b0a678-fdef-487b-88b9-97e4fbc986d2)
+### [Nord Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/nord_light.toml)
+![Nord Light](https://user-images.githubusercontent.com/92624829/176864742-a237a539-83cc-4fc6-b17a-76619e693a8d.png)
 
-## flatwhite
+### [OneLight](https://github.com/helix-editor/helix/blob/master/runtime/themes/onelight.toml)
+![20230305-225817@2x](https://user-images.githubusercontent.com/716514/222968245-982ff7c4-c348-44c7-b36e-dda9d3620194.png)
 
-![image](https://github.com/user-attachments/assets/fff07fe9-fd80-4de0-b824-47f30149e3c1)
+### [PaperColor Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/papercolor-light.toml)
+![PaperColor Light](https://user-images.githubusercontent.com/66054069/187100712-23703b18-c1c8-45bf-8b5f-4809ad906ac8.png)
 
-## fleet_dark
+### [Rosé Pine Dawn](https://github.com/helix-editor/helix/blob/master/runtime/themes/rose_pine_dawn.toml)
+![rose_pine_dawn](https://user-images.githubusercontent.com/24458075/144779340-83a7198d-145b-42d9-af31-a0797a405c72.png)
 
-![image](https://github.com/user-attachments/assets/f253a94b-4a5d-4256-bcee-ca13c65aa85d)
+### [Serika light](https://github.com/VuiMuich/helix/blob/510703330cbd04a2126e1e6cd5e3685c4a26eea8/runtime/themes/serika-light.toml)
+![serika-light.toml preview](https://user-images.githubusercontent.com/4779365/150943338-367026d6-3615-4f04-a5fb-4c83abdfcdeb.png)
 
-## flexoki_dark
+### [Solarized Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/solarized_light.toml)
+![solarized_light.toml](https://user-images.githubusercontent.com/846275/141829721-c2c534ca-eca0-490f-9ec8-38193f6853f2.png)
 
-![image](https://github.com/user-attachments/assets/5cef13c9-df49-4f5e-8c0b-e53383e7a297)
-
-## flexoki_light
-
-![image](https://github.com/user-attachments/assets/c750b37c-4378-42c0-b666-f77ddacea132)
-
-## github_dark
-
-![image](https://github.com/user-attachments/assets/3c99a5cd-1eae-4b78-9808-02cf9e3e59cc)
-
-## github_dark_colorblind
-
-![image](https://github.com/user-attachments/assets/81be7f94-b46c-407e-8bbb-790bd6a7ce06)
-
-## github_dark_dimmed
-
-![image](https://github.com/user-attachments/assets/2a9fbb20-8b74-4e01-8e61-f72f63c6b6e9)
-
-## github_dark_high_contrast
-
-![image](https://github.com/user-attachments/assets/65dd4355-6f46-41c9-8c98-a2998240b90b)
-
-
-## github_dark_tritanopia
-
-![image](https://github.com/user-attachments/assets/fb7fb52b-bca1-4ff3-bf9a-cce4e0433eb9)
-
-## github_light
-
-![image](https://github.com/user-attachments/assets/88c6456b-6bba-445c-a120-f863613c536d)
-
-## github_light_colorblind
-
-![image](https://github.com/user-attachments/assets/cf0e70d5-1e02-4e8b-a764-081965cf4bdb)
-
-## github_light_high_contrast
-
-![image](https://github.com/user-attachments/assets/16040951-5ac9-412d-84df-8f916e92464c)
-
-## github_light_tritanopia
-
-![image](https://github.com/user-attachments/assets/10f0fc6c-c2a8-4986-9655-319cb74416a6)
-
-## gruber-darker
-
-![image](https://github.com/user-attachments/assets/7df0a7c3-2f3e-488e-9513-badafd39343a)
-
-## gruvbox
-
-![image](https://github.com/user-attachments/assets/9e41ef16-b9e5-4fb5-b140-10854290889b)
-
-## gruvbox_dark_hard
-
-![image](https://github.com/user-attachments/assets/fab24fea-2eb3-40c2-b377-4fb758ece362)
-
-## gruvbox_dark_soft
-
-![image](https://github.com/user-attachments/assets/2bd84939-3cf5-41b4-a39b-62f891c3361f)
-
-## gruvbox_light
-
-![image](https://github.com/user-attachments/assets/dd5b409b-5d15-4534-9673-ecf2bbc7ec1b)
-
-## gruvbox_light_hard
-
-![image](https://github.com/user-attachments/assets/f18019da-a4e6-4828-ba1c-bbd71b504431)
-
-## gruvbox_light_soft
-
-![image](https://github.com/user-attachments/assets/76b7b8fc-807b-4356-8bd4-882bf5546a54)
-
-## heisenberg
-
-![image](https://github.com/user-attachments/assets/52db759b-b284-4b2d-8aae-a91b60fa01d6)
-
-## hex_lavender
-
-![image](https://github.com/user-attachments/assets/896600af-979f-4611-91fb-46b33258703b)
-
-## hex_poison
-
-![image](https://github.com/user-attachments/assets/666b5cca-3a69-408b-a53d-40d299f661ed)
-
-## hex_steel
-
-![image](https://github.com/user-attachments/assets/04985540-b199-4df5-911f-521664f96836)
-
-## hex_toxic
-
-![image](https://github.com/user-attachments/assets/beaf7fb9-faa0-4d58-8425-a56ef82bb124)
-
-## horizon-dark
-
-![image](https://github.com/user-attachments/assets/52e58220-c535-49a7-90c1-53856175702d)
-
-## iceberg-dark
-
-![image](https://github.com/user-attachments/assets/f5214cd6-654d-4857-88cd-52da24bd5586)
-
-## iceberg-light
-
-![image](https://github.com/user-attachments/assets/d798ed16-e5c7-4103-b8aa-40e9b96c4a8e)
-
-## ingrid
-
-![image](https://github.com/user-attachments/assets/44ac40b3-727f-4112-a5a1-02a1fdff3519)
-
-## iroaseta 
-
-![image](https://github.com/user-attachments/assets/083d73ea-0f7f-4d9b-b9fd-d409db2be689)
-
-## jellybeans
-
-![image](https://github.com/user-attachments/assets/e7830f25-45b4-4636-8c3d-ec13e96a3a76)
-
-## jetbrains_dark
-
-![image](https://github.com/user-attachments/assets/02774207-2dab-4ad2-aa78-2dd089046c0b)
-
-## kanagawa
-
-![image](https://github.com/user-attachments/assets/35b5c0a4-d00d-4098-b079-f8ea661de3f9)
-
-## kanagawa-dragon
-
-![image](https://github.com/user-attachments/assets/edca01e1-0097-44de-90a9-35f9b99ae849)
-
-## kaolin-dark
-
-![image](https://github.com/user-attachments/assets/c1d4b72d-935b-4fdf-8017-32d885b79593)
-
-## kaolin-light
-
-![image](https://github.com/user-attachments/assets/c9200452-0750-42e5-9911-d51c14caf113)
-
-## kaolin-valley-dark
-
-![image](https://github.com/user-attachments/assets/5d8d024e-a029-4976-9a4e-5b3ebe83d194)
-
-## material_darker
-
-![image](https://github.com/user-attachments/assets/7bcd75bc-1d62-45b7-a18f-2e28ef47e2e6)
-
-## material_deep_ocean
-
-![image](https://github.com/user-attachments/assets/743fad31-b351-41b5-adba-3df5d94e21ea)
-
-## material_oceanic
-
-![image](https://github.com/user-attachments/assets/f582e68d-72d5-4bd9-b426-1ccab6eccb9d)
-
-## material_palenight
-
-![image](https://github.com/user-attachments/assets/6006d73e-b662-4d2c-b65b-a98b063b3e57)
-
-## mcdonalds
-
-![image](https://github.com/user-attachments/assets/f3c4773c-9953-4e79-8ca9-a65df1c66d7f)
-
-## meliora
-
-![image](https://github.com/user-attachments/assets/21205c2f-cb1b-4b2d-aea0-22d7c6843fd7)
-
-## mellow
-
-![image](https://github.com/user-attachments/assets/be431ead-ffc0-4eb7-8a3f-07378b37dbb3)
-
-## merionette
-
-![image](https://github.com/user-attachments/assets/a90ff16f-b43a-4fed-b278-5dc56f8c731f)
-
-## modus_operandi
-
-![image](https://github.com/user-attachments/assets/e1baea2a-22ce-40d5-ad04-6fc595f933c7)
-
-## modus_operandi_deuteranopia
-
-![image](https://github.com/user-attachments/assets/d08d7eeb-4a6d-4695-a0fa-2f1c66847758)
-
-## modus_operandi_tinted
-
-![image](https://github.com/user-attachments/assets/ab2a4d50-c73b-4f6a-a1a8-3277d5d2be3b)
-
-## modus_operandi_tritanopia
-
-![image](https://github.com/user-attachments/assets/9dffd071-92ee-48b4-8a77-6897d9dd29ac)
-
-## modus_vivendi
-
-![image](https://github.com/user-attachments/assets/a79cc8fc-b88d-430e-a608-cfaed5c55106)
-
-## modus_vivendi_deuteranopia
-
-![image](https://github.com/user-attachments/assets/9ebaefe8-9aeb-4eb7-b2ca-c1ce8d4a7dfd)
-
-## modus_vivendi_tinted
-
-![image](https://github.com/user-attachments/assets/f02b21a1-e12e-445e-a3f6-dcf6462c81b1)
-
-## modus_vivendi_tritanopia
-
-![image](https://github.com/user-attachments/assets/68c21d03-c950-470c-9688-653251f1cc0f)
-
-## molokai
-
-![image](https://github.com/user-attachments/assets/c771a398-bfed-4586-9bf9-af7b5351c2fd)
-
-## monokai
-
-![image](https://github.com/user-attachments/assets/192c4c12-76ac-4655-b2ce-d4a5f6dfd45f)
-
-## monokai_aqua
-
-![image](https://github.com/user-attachments/assets/10b5ad5b-74b9-4fdd-bfbe-ac5f1ee5eaa9)
-
-## monokai_pro
-
-![image](https://github.com/user-attachments/assets/e9cc1ada-73a8-405b-867f-03971e1a170e)
-
-## monokai_pro_machine
-
-![image](https://github.com/user-attachments/assets/10fa9708-0cab-4833-9eca-1f7564fd6848)
-
-## monokai_pro_octagon
-
-![image](https://github.com/user-attachments/assets/e16d8ad8-0651-4bec-baca-a835228d9bdd)
-
-## monokai_pro_ristretto
-
-![image](https://github.com/user-attachments/assets/8cf0864e-5402-46dc-b637-e14eba7f4f55)
-
-## monokai_pro_spectrum
-
-![image](https://github.com/user-attachments/assets/455c9253-f248-4c40-8e9f-5052347f4790)
-
-## monokai_soda
-
-![image](https://github.com/user-attachments/assets/76e306b4-8b8e-43d2-8e6d-e263aa870248)
-
-## naysayer
-
-![image](https://github.com/user-attachments/assets/bc2f093c-0915-4b30-a004-d4b6577f8e79)
-
-## new_moon
-
-![image](https://github.com/user-attachments/assets/af01563f-4d67-4ff5-b42b-ca0478d22cc2)
-
-## night_owl
+### [Spacebones](https://github.com/helix-editor/helix/blob/master/runtime/themes/spacebones_light.toml)
+![spacebones_light.toml](https://user-images.githubusercontent.com/5460/142634548-dd827412-5c84-4d70-aa13-1c03c7965bf7.png)
