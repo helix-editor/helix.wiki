@@ -14,14 +14,16 @@ The first part of the healthcheck output consists of the locations of all the im
 - the language file 
 - the log file 
 - the runtime directory
+- the system clipboard provider
 
 ## Language configuration section 
 
 The second part of the healthcheck output consists of a table which shows the current status of each language supported by Helix. There are several features which can be configured for each language. The list of the features are:
 
-- LSP (Language Server Protocol)
-- DAP (Debug Adapter Protocol)
-- Highlight (Syntax highlighting)
+- Language server
+- Debug adapter
+- Formatter
+- Syntax highlighting
 - TextObject (jump to functions, classes, etc. [details here](https://docs.helix-editor.com/guides/textobject.html))
 - Indent ([details here](https://docs.helix-editor.com/master/guides/indent.html))
 
