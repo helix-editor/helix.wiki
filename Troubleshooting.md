@@ -1,4 +1,6 @@
-### Missing syntax highlighting
+Common issues and how to fix them.
+
+## Missing syntax highlighting
 
 If you haven't already you should check out the [helix healthcheck](https://github.com/helix-editor/helix/wiki/Healthcheck). Running `hx --health <lang>` for a language must print a checkmark for the "Highlight queries" section in order for highlights to work.
 
@@ -8,7 +10,7 @@ Additionally, check if the `runtime/grammars` folder contains the associated com
 
 Finally, you can open a file for the language missing syntax highlighting, and check your logs with `:log-open`.
 
-### LSP isn't working
+## LSP isn't working
 
 Features like auto-complete, diagnostics, and goto-definition are driven by LSP. You must have a language's language server installed for these features to work.
 
@@ -16,15 +18,15 @@ If you haven't already you should check out the [helix healthcheck](https://gith
 
 If the language server is installed, try starting helix with the `-v` flag and [checking the log file](https://github.com/helix-editor/helix/wiki/FAQ#access-the-log-file) for LSP related messages.
 
-### Failed to execute C compiler (building from source)
+## Failed to execute C compiler (building from source)
 
 Both a C and a C++ compiler need to be installed.
 
-### Rendering issues on MacOS terminal
+## Rendering issues on MacOS terminal
 
 The MacOS terminal lacks [true color support](https://gist.github.com/XVilka/8346728#terminal-emulators), so you'll need to install a terminal that has it.
 
-### When using tmux or screen, there is a delay after hitting Escape before it's registered
+## When using tmux or screen, there is a delay after hitting Escape before it's registered
 
 This is because your terminal multiplexer is listening for escape keypresses itself, as part of its own escape sequences, and only passing them to Helix after a delay when it's stopped listening for more keypresses in the sequence.
 So when you press escape to return to normal mode in Helix, the terminal multiplexer catches it, and only passes it to Helix after the delay. 
@@ -41,27 +43,27 @@ You can also set the timeout to a low value instead:
 
 For why this doesn't appear to happen in Neovim and Vim, [see `ESC IN TMUX OR GNU SCREEN IS DELAYED` in Neovim's FAQ](https://neovim.io/doc/user/faq.html#:~:text=ESC%20IN%20TMUX%20OR%20GNU%20SCREEN%20IS%20DELAYED).
 
-### Copy/paste from/to system clipboard not working
+## Copy/paste from/to system clipboard not working
 
 Neither `Space-p` nor `Space-y` is working.
 
-#### On Linux
+### On Linux
 
 In an X session, check that either the [`xclip`](https://repology.org/project/xclip/versions) or [`xsel`](https://repology.org/project/xsel/versions) package is installed on your system and either of these commands is in your `PATH`.
 
 In a Wayland session, check that the [`wl-clipboard`](https://repology.org/project/wl-clipboard/versions) package is installed on your system and the provided `wl-copy` and `wl-paste` commands are in your `PATH`.
 
-#### On WSL
+### On WSL
 
 Check that `win32yank.exe` is in your Windows path.
 
 Either download the [binaries](https://github.com/equalsraf/win32yank/releases/tag/v0.0.4) manually or use scoop (`scoop install win32yank`).
 
-#### Mouse Mode
+### Mouse Mode
 
 Trying to yank with the mouse will yank it to the middle mouse clipboard rather than the system clipboard. Clipboards that don't have this secondary clipboard will not have anything yanked.
 
-### Panic from "Could not parse queries" (building from source)
+## Panic from "Could not parse queries" (building from source)
 
 You may encounter a panic when opening a file that looks like so:
 
@@ -71,7 +73,7 @@ thread 'main' panicked at 'Could not parse queries for language "<language>". Ar
 
 This happens when the tree-sitter queries (`.scm` files) in your `~/.config/helix/runtime/queries` directory are out of date with the tree-sitter parsers. To fix this, remove the `~/.config/helix/runtime` directory and [link the runtime directory](https://github.com/helix-editor/helix/blob/7711db3a3af8f7ca156c8c71ae4b7ea2dd02d96f/README.md?plain=1#L48-L55) from this repository. Then run `hx -g fetch` and `hx -g build`.
 
-### ERROR failed to create instance and plugin env for plugin
+## ERROR failed to create instance and plugin env for plugin
 
 When starting Helix, you could get the message:  
 `ERROR failed to create instance and plugin env for plugin`  
@@ -81,7 +83,7 @@ The following is known to help:
 - `rm -rf $HOME/.cache/zellij`
 - `zellij kill-all-sessions`
 
-### The theme doesn't look as it should
+## The theme doesn't look as it should
 
 There is an issue with tmux where the itacic modifier is not shown italic and has a background color instead. Add [this](https://github.com/helix-editor/helix/issues/3099#issuecomment-1552264091) to your tmux conf and restart tmux:
 ```
@@ -89,11 +91,11 @@ set-option -sa terminal-overrides ",xterm*:Tc"
 #set -g default-terminal "xterm-256color" # Try this if the line above doesn't work
 ```
 
-### `(` and `)` does not cycle the selections
+## `(` and `)` does not cycle the selections
 
 Some themes do not highlight the primary and secondary selections differently and so you will not see a visible difference. Collapsing the selections with `,` or using a theme that highlights them differently will reveal that the selections are being cycled.
 
-### `Alt-*` key combinations do not work on MacOS iTerm2
+## `Alt-*` key combinations do not work on MacOS iTerm2
 
 Ensure that you have mapped the Option key to `ESC+` in the iTerm2 preferences via Preferences > Profiles > Keys 
 
