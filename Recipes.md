@@ -1,3 +1,5 @@
+Includes common solutions to some problems.
+
 ## Git Integration
 
 Helix comes with basic git integration such as the ability to see which files have been modified on the gutters, and acting on git hunks as text objects. But a more comprehensive git integration can be desired, which is understandable.
