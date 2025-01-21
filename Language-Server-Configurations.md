@@ -1300,6 +1300,13 @@ Add the following to your `languages.toml` to enable
 command = "clippy"
 ```
 
+You may also wish to enable all features, as it will allow you to use rust-analyzer in `integration-test` for example.
+
+```toml
+[language-server.rust-analyzer.config.cargo]
+features = "all"
+``` 
+
 See [docs](https://rust-analyzer.github.io/manual.html) for extra settings.
 Everything under the rust-analyzer key goes under
 `language-server.rust-analyzer.config` key in helix (for example,
