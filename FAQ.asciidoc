@@ -194,14 +194,3 @@ Ensure that you have a C compiler installed:
 ```shell
 sudo dnf group install "C Development Tools and Libraries"
 ```
-
-== Common Issues
-
-=== `Alt-*` key combinations do not work on MacOS iTerm2
-
-Ensure that you have mapped the Option key to `ESC+` in the iTerm2 preferences via Preferences > Profiles > Keys 
-
-
-image:https://user-images.githubusercontent.com/863286/171976942-f14bf078-e830-47b4-a38e-caa20201c139.png[Image of iTerm2 Key Mapping preferences showing 'ESC+' selected for Left Option Key]
-
-Previous issues: https://github.com/helix-editor/helix/issues/773, https://github.com/helix-editor/helix/issues/1223, https://github.com/helix-editor/helix/issues/1915.
