@@ -92,3 +92,11 @@ set-option -sa terminal-overrides ",xterm*:Tc"
 ### `(` and `)` does not cycle the selections
 
 Some themes do not highlight the primary and secondary selections differently and so you will not see a visible difference. Collapsing the selections with `,` or using a theme that highlights them differently will reveal that the selections are being cycled.
+
+### `Alt-*` key combinations do not work on MacOS iTerm2
+
+Ensure that you have mapped the Option key to `ESC+` in the iTerm2 preferences via Preferences > Profiles > Keys 
+
+image: [!Image of iTerm2 Key Mapping preferences showing 'ESC+' selected for Left Option Key](https://user-images.githubusercontent.com/863286/171976942-f14bf078-e830-47b4-a38e-caa20201c139.png)
+
+Previous issues: https://github.com/helix-editor/helix/issues/773, https://github.com/helix-editor/helix/issues/1223, https://github.com/helix-editor/helix/issues/1915.
