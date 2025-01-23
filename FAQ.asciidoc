@@ -59,7 +59,7 @@ j = { k = "normal_mode" }
 [source,toml]
 ----
 # to see more "adaptive" themes,
-# type `:theme base16_` in Normal mode.
+# type `:theme 16_` in Normal mode.
 theme = "base16_default"
 ----
 refer to https://github.com/helix-editor/helix/wiki/Themes[Theme docs]
@@ -67,6 +67,8 @@ refer to https://github.com/helix-editor/helix/wiki/Themes[Theme docs]
 the terminal's colors in a theme file; refer the
 https://docs.helix-editor.com/themes.html#color-palettes[theme color palette]
 documentation.
+
+See also: ["Ability to define second theme to sync with OS"](https://github.com/helix-editor/helix/discussions/10281)
 
 
 ==== Perform find-and-replace
