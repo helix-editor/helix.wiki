@@ -68,7 +68,7 @@ the terminal's colors in a theme file; refer the
 https://docs.helix-editor.com/themes.html#color-palettes[theme color palette]
 documentation.
 
-See also: ["Ability to define second theme to sync with OS"](https://github.com/helix-editor/helix/discussions/10281)
+See also: https://github.com/helix-editor/helix/discussions/10281["Ability to define second theme to sync with OS"]
 
 
 ==== Perform find-and-replace
