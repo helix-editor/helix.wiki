@@ -168,7 +168,7 @@ precmd () {
 bind '"\C-z":"fg %-\n"'
 ```
 
-## Continue Lists / Quotes
+## Continue Markdown Lists / Quotes
 
 If you want list items to continue when you press <kbd>Enter</kbd> or <kbd>o</kbd> and such, you can add this to your config:
 
