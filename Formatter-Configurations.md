@@ -626,6 +626,18 @@ If not using RuboCop via Bundler, you can modify the `formatter` command accordi
 formatter = { command = "rubocop", args = ["--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
 ```
 
+# Rust
+
+## dioxus fmt
+
+`dioxus fmt` can format the `rsx!` macro:
+
+```
+[[language]]
+name = "rust"
+formatter = { command = "bash", args = ["-c", "rustfmt | dx fmt -f -"] }
+```
+
 # SQL
 
 ## sqlformat
