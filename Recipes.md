@@ -167,3 +167,15 @@ precmd () {
 # - If you have more  jobs, "Ctrl-Z Ctrl-Z" will toggle between the last two.
 bind '"\C-z":"fg %-\n"'
 ```
+
+## Continue Lists / Quotes
+
+If you want list items to continue when you press <kbd>Enter</kbd> or <kbd>o</kbd> and such, you can add this to your config:
+
+```toml
+[[language]]
+name = "markdown"
+comment-tokens = ["-", "+", "*", "- [ ]", ">"]
+```
+
+This will also work in other markup language if they use a similar syntax to Markdown's.
