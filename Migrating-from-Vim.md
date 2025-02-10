@@ -66,7 +66,7 @@ auto complete:
 * helix: `C-x`
 
 comment lines:
-* vim: no keybinding by default. Using something like [vim-commentary](https://github.com/tpope/vim-commentary) adds this functionality
+* vim: `gc`
 * helix: `C-c`
 
 search for the word under the cursor:
