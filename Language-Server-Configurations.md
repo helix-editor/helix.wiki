@@ -1025,7 +1025,8 @@ Syntax highlighting is not currently possible as there is no PowerShell
 treesitter. But auto-completion can be achieved by the following configuration.
 Download the latest
 [PowerShellEditorServices](https://github.com/PowerShell/PowerShellEditorServices/releases)
-zip and extract it. In this example, I extracted it to C:\projects\powershell.
+zip and extract it. In this example, I extracted it to C:\tools.
+You must then run `Get-ChildItem C:\tools\PowerShellEditorServices\ -Recurse | Unblock-File` to allow the PowerShell within the directory to be executed.
 
 ```toml
 [[language]]
@@ -1039,9 +1040,8 @@ language-servers = [ "powershell-editor-services" ]
 
 [language-server.powershell-editor-services]
 command = "pwsh"
-args = ["-NoLogo", "-NoProfile", "-Command", "C:\\projects\\powershell\\PowerShellEditorServices\\PowerShellEditorServices\\Start-EditorServices.ps1 -BundledModulesPath C:\\projects\\
-powershell\\PowerShellEditorServices -SessionDetailsPath C:\\projects\\powershell\\PowerShellEditorServices\\PowerShellEditorServices.sessions.json -LogPath C:\\projects\\powershell\\
-PowerShellEditorServices\\PowerShellEditorServices.log -FeatureFlags @() -AdditionalModules @() -HostName helix -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal"]
+args = ["-NoLogo", "-NoProfile", "-Command", "C:\\tools\\PowerShellEditorServices\\PowerShellEditorServices\\Start-EditorServices.ps1 -BundledModulesPath C:\\tools\\PowerShellEditorServices -SessionDetailsPath C:\\tools\\PowerShellEditorServices\\PowerShellEditorServices.sessions.json -LogPath C:\\tools\\PowerShellEditorServices\\PowerShellEditorServices.log -FeatureFlags @() -AdditionalModules @() -HostName helix -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal"]
+
 ```
 
 ## Prisma
