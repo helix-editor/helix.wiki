@@ -238,6 +238,7 @@ auto-format = true
 ## Prettierd
 
 ```toml
+[[language]]
 name = "html"
 formatter = { command = 'prettierd', args = [".html"] }
 auto-format = true
@@ -264,20 +265,6 @@ auto-format = true
 [[language]]
 name = "css"
 formatter = { command = "deno", args = ["fmt", "-", "--ext", "css" ] }
-auto-format = true
-```
-
-## Prettierd
-
-```toml
-[[language]]
-name = "html"
-formatter = { command = 'prettierd', args = [".html"] }
-auto-format = true
-
-[[language]]
-name = "css"
-formatter = { command = 'prettierd', args = [".css"] }
 auto-format = true
 ```
 
