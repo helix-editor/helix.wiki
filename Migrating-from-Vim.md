@@ -67,7 +67,7 @@ auto complete:
 
 comment lines:
 * vim: `gc`
-* helix: `C-c`
+* helix: `Space-c`
 
 search for the word under the cursor:
 * vim: `*`
