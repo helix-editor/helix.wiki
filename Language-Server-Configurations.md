@@ -32,7 +32,7 @@ language-servers = [ "example-language-server" ]
 ```
 
 Much of this information was originally sourced from
-[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md),
+[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md),
 thanks to those authors!
 
 # Languages
