@@ -100,6 +100,13 @@ https://github.com/mads-hartmann/bash-language-server
 npm i -g bash-language-server
 ```
 
+Note that `bash-language-server` has external dependencies for certain features!
+
+| Feature | Binary |
+| ------- | ------ |
+| Diagnostics | `shellcheck` |
+| Formatting | `shfmt` |
+
 ## Bass
 
 https://github.com/vito/bass/releases/latest
