@@ -179,6 +179,10 @@ In cases where you always want to extend the selection to the line bounds and ne
 
 This is not currently supported. You should build and run code in a separate terminal pane or split.
 
+==== Save file without formatting
+
+You can temporarily toggle off formatting with `:toggle auto-format`, then toggle it back on again
+
 ==== Are LSP extensions supported?
 
 Helix aims to support only the official parts of the LSP specification in its codebase.
