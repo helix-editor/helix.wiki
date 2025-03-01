@@ -499,6 +499,15 @@ formatter = { command = 'deno', args = ["fmt", "-", "--ext", "md" ] }
 auto-format = true
 ```
 
+## dprint
+
+```toml
+[[language]]
+name = "markdown"
+formatter = { command = "dprint", args = ["fmt", "--stdin", "md"] }
+auto-format = true
+```
+
 ## Prettier
 
 ```toml
@@ -734,6 +743,15 @@ auto-format = true
 ```
 
 # Yaml
+
+## dprint
+
+```toml
+[[language]]
+name = "yaml"
+formatter = { command = "dprint", args = ["fmt", "--stdin", "yaml"] }
+auto-format = true
+```
 
 ## Prettier
 
