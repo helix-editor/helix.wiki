@@ -556,6 +556,11 @@ npm i -g vscode-langservers-extracted
 
 https://github.com/kristoff-it/superhtml
 
+- Download from https://github.com/kristoff-it/superhtml/releases 
+- Extract the superhtml executable
+- chmod +x superhtml
+- add it to your $PATH
+
 ## Java
 
 https://github.com/eclipse/eclipse.jdt.ls
