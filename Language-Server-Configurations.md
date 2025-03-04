@@ -1659,6 +1659,9 @@ npm install --save-dev --save-exact @biomejs/biome
 Follow the official instructions on
 [how to configure Biome for Helix](https://biomejs.dev/guides/editors/third-party-extensions/#helix).
 
+> [!important]
+The Biome CLI package doesn't ship with prebuilt binaries for Android yet. https://github.com/biomejs/biome/issues/1340
+
 ### ESLint
 
 > [!important]
