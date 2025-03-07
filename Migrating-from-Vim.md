@@ -73,7 +73,7 @@ search for the word under the cursor:
 * vim: `*`
 * helix: `A-o*n` (if there's a tree-sitter grammar or LSP) or `be*n`
 
-Explanation: if there's a grammar or LSP, `A-o` expands selection to the parent syntax node (with would be the word in our case). Then `*` uses the current selection as the search pattern, and `n` goes to the next occurrence. `b` selects to the beginning of the word, and `e` selects to the end of the word, effectively selecting the whole word.
+Explanation: if there's a grammar or LSP, `A-o` expands selection to the parent syntax node (which would be the word in our case). Then `*` uses the current selection as the search pattern, and `n` goes to the next occurrence. `b` selects to the beginning of the word, and `e` selects to the end of the word, effectively selecting the whole word.
 
 block selection:
 * vim: `C-v`, then expand your selection vertically and horizontally
