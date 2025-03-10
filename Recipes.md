@@ -28,6 +28,32 @@ Explanation
 5. `redraw` is necessary to re-render the UI to show the buffers
 6. `reload-all` because if e.g. you commit everything, helix will still show the symbols indicating that lines were changed / deleted on the left of the line numbers. This will prevent that
 
+## Advanced File Explorer (Yazi)
+
+Helix includes a basic built-in file explorer `space + e` (workspace directory) and `space + E` (directory of current file).
+
+However, you can also use [`yazi`](https://github.com/sxyazi/yazi) which is a blazingly fast and extremely powerful explorer written in Rust with tons of features, including media preview (images, documents, videos), advanced search and file manipulation, and more.
+
+You can replace Helix's file explorer keybindings with Yazi that will open file in the same directory using the following keymap.
+
+```toml
+[keys.normal.space]
+e = [
+  ":sh rm -f /tmp/unique-file-h21a434",
+  ":insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file-h21a434",
+  ":insert-output echo \"x1b[?1049h\" > /dev/tty",
+  ":open %sh{cat /tmp/unique-file-h21a434}",
+  ":redraw",
+]
+E = [
+  ":sh rm -f /tmp/unique-file-u41ae14",
+  ":insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file-u41ae14",
+  ":insert-output echo \"x1b[?1049h\" > /dev/tty",
+  ":open %sh{cat /tmp/unique-file-u41ae14}",
+  ":redraw",
+]
+```
+
 ## Remap Caps Lock to Escape
 
 The <kbd>Esc</kbd> key is quite far away from the home row on most keyboards. Due to this fact, many people remap <kbd>Caps Lock</kbd> to <kbd>Esc</kbd>.
