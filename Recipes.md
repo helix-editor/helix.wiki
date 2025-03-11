@@ -1,7 +1,7 @@
 Includes common solutions to some problems.
 
 ## Git Integration
-
+ 
 Helix comes with basic git integration such as the ability to see which files have been modified on the gutters, and acting on git hunks as text objects. But a more comprehensive git integration can be desired, which is understandable.
 
 Lazygit is the most popular git TUI and you can smoothly integrate it with Helix with the following keymap:
@@ -51,6 +51,15 @@ E = [
   ":insert-output echo \"x1b[?1049h\" > /dev/tty",
   ":open %sh{cat /tmp/unique-file-u41ae14}",
   ":redraw",
+]
+```
+
+If both Helix and Yazi have mouse support enabled, they will conflict, you can use this trick to reset the mouse state when exiting Yazi and returning to Helix:
+
+```diff
+  ':redraw',
++  ':set mouse false',
++  ':set mouse true',
 ]
 ```
 
