@@ -561,6 +561,13 @@ https://github.com/kristoff-it/superhtml
 - chmod +x superhtml
 - add it to your $PATH
 
+```toml
+[[language]]
+name = "html"
+language-servers = [{ name = "superhtml", except-features = ["format"] }, "vscode-html-language-server"]
+auto-format = true
+```
+
 ## Java
 
 https://github.com/eclipse/eclipse.jdt.ls
