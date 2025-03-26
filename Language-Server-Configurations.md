@@ -979,8 +979,7 @@ yay -S termux-language-server
 
 ## PowerShell
 
-Syntax highlighting is not currently possible as there is no PowerShell
-treesitter. But auto-completion can be achieved by the following configuration.
+Auto-completion is not available by default config, but can be achieved with the following configuration.
 Download the latest
 [PowerShellEditorServices](https://github.com/PowerShell/PowerShellEditorServices/releases)
 zip and extract it. In this example, I extracted it to C:\tools.
