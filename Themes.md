@@ -145,6 +145,10 @@ To preview instantly, you can always `:theme <tab><tab>...`.
 ### [PaperColor Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/papercolor-dark.toml)
 ![PaperColor Dark](https://user-images.githubusercontent.com/66054069/189475946-d6e53025-282d-4b26-a848-ebffa4a8686e.png)
 
+### [Peachpuff](https://github.com/helix-editor/helix/blob/master/runtime/themes/peachpuff.toml)
+![Peachpuff](https://github.com/user-attachments/assets/0fd850de-fe2f-47e4-8105-4aa63307ac5f)
+
+
 ### [Pop Dark](https://github.com/helix-editor/helix/blob/master/runtime/themes/pop-dark.toml)
 ![pop-dark.toml](https://github.com/workingJ/helix-pop-theme/blob/main/helix-pop-dark-theme-preview.png)
 
