@@ -1005,6 +1005,8 @@ command = 'pwsh'
 args = ['-NoLogo', '-NoProfile', '-Command', 'C:\\PowerShellEditorServices\\PowerShellEditorServices\\Start-EditorServices.ps1 -SessionDetailsPath C:\\PowerShellEditorServices\\PowerShellEditorServices.sessions.lsp.json -LanguageServiceOnly -Stdio']
 ```
 
+In combination with this LSP Config, you might want to use the DAP Config I wrote here: [Debugger Configurations](https://github.com/helix-editor/helix/wiki/Debugger-Configurations#powershell-powershelleditorservices)
+
 
 ## Prisma
 
