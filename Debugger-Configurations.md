@@ -197,3 +197,50 @@ Possible solutions include:
 
 1. Setting the value of `/proc/sys/kernel/yama/ptrace_scope` to `0` rather than `1`.
 2. If the file is not present or Yama is not used, use `libcap2-bin` to grant `ptrace` permissions to the debug adapter (typically configured in `languages.toml`).
+
+# PowerShell (PowerShellEditorServices)
+A Debug Adapter Server for Powershell is not present by default, but can be added with the following configuration.
+
+## Installation
+Download the latest
+[PowerShellEditorServices](https://github.com/PowerShell/PowerShellEditorServices/releases)
+zip and extract it. In this example, I extracted it to C:\\.
+You must then run `Get-ChildItem <PowerShellEditorServices-Path> -Recurse | Unblock-File` (in my case `Get-ChildItem C:\PowerShellEditorServices\ -Recurse | Unblock-File`) to remove the 'Mark of the Web' and allow PowerShellEditorServices to be executed.
+
+After PowerShellEditorServices is present, you can add this config to your languages.toml (the correct `[[language]]` block is already present, if you followed my instructions to add the Language Server on the [Language-Server-Configurations](https://github.com/helix-editor/helix/wiki/Language-Server-Configurations#powershell) site on this Wiki):
+
+```toml
+[[language]]
+name = 'powershell'
+scope = 'source.ps1'
+file-types = ['ps1', 'psm1']
+roots = ['.git']
+comment-token = '#'
+indent = { tab-width = 4, unit = '\t' }
+language-servers = [ 'powershell-editor-services' ]
+
+[language.debugger]
+name = 'powershell-editor-services'
+transport = 'stdio'
+command = 'pwsh'
+args = ['-NoLogo', '-NoProfile', '-Command', 'C:\\PowerShellEditorServices\\PowerShellEditorServices\\Start-EditorServices.ps1 -SessionDetailsPath C:\\PowerShellEditorServices\\PowerShellEditorServices.sessions.dap.json -DebugServiceOnly -Stdio']
+
+[[language.debugger.templates]]
+name = 'Attach to existing Powershell Process'
+request = 'attach'
+completion = [ 'PID' ]
+args = { processId = '{0}', runspaceId = '1' }
+
+[[language.debugger.templates]]
+name = 'Launch Script (Script runs in Background)'
+request = 'launch'
+completion = [ 'Full Script Path' ]
+args = { script = '{0}', runspaceId = '1' }
+```
+## Things to know
+First things first, I only tested this DAP Config on Windows with PowerShell 7. I don't know if it works under UNIX-Like Operating Systems (Linux and MAC) or if it works with PowerShell 6 and below.
+### Attaching
+The template for attaching to an existing Powershell Process requires the PID of the Process. This PID is generally stored in the `$pid` System Variable. So you can just run `$pid` in a PowerShell Process, to get the PID for this Process.
+After you gave Helix the PID, and it successfully attached to the PowerShell Process, you can use it to launch a Script you want to debug (don't forget to set your Breakpoints before you launch the Script).
+### Launching from within Helix
+The template for launching a Script requires the FULL Path to the Script file (which is also why I didn't use Helix' 'File Picker' for this template). Additionally I haven't managed to launch a Script in the foreground, so if this Script is in any way interactive and/or if you need to actually see the console output, you need to use the 'attach' template instead of the 'launch' template.  
