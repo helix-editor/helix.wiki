@@ -979,14 +979,14 @@ yay -S termux-language-server
 
 ## PowerShell
 
-A Language Server for Powershell Auto-completion is not present by default, but can be added with the following configuration.
+A Language Server for Powershell is not present by default, but can be added with the following configuration.
 
 Download the latest
 [PowerShellEditorServices](https://github.com/PowerShell/PowerShellEditorServices/releases)
 zip and extract it. In this example, I extracted it to C:\\.
 You must then run `Get-ChildItem <PowerShellEditorServices-Path> -Recurse | Unblock-File` (in my case `Get-ChildItem C:\PowerShellEditorServices\ -Recurse | Unblock-File`) to remove the 'Mark of the Web' and allow PowerShellEditorServices to be executed.
 
-After PowerShellEditorServices is 'installed', you can add this config to your languages.toml:
+After PowerShellEditorServices is present, you can add this config to your languages.toml:
 
 ```toml
 [[language]]
