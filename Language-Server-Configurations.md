@@ -983,24 +983,28 @@ A Language Server for Powershell Auto-completion is not present by default, but 
 
 Download the latest
 [PowerShellEditorServices](https://github.com/PowerShell/PowerShellEditorServices/releases)
-zip and extract it. In this example, I extracted it to C:\tools.
-You must then run `Get-ChildItem C:\tools\PowerShellEditorServices\ -Recurse | Unblock-File` to allow the PowerShell within the directory to be executed.
+zip and extract it. In this example, I extracted it to C:\\.
+You must then run `Get-ChildItem <PowerShellEditorServices-Path> -Recurse | Unblock-File` (in my case `Get-ChildItem C:\PowerShellEditorServices\ -Recurse | Unblock-File`) to remove the 'Mark of the Web' and allow PowerShellEditorServices to be executed.
+
+After PowerShellEditorServices is 'installed', you can add this config to your languages.toml:
 
 ```toml
 [[language]]
-name = "powershell"
-scope = "source.ps1"
-file-types = ["ps1", "psm1"]
-roots = [".git"]
-comment-token = "#"
-indent = { tab-width = 4, unit = "    " }
-language-servers = [ "powershell-editor-services" ]
+name = 'powershell'
+scope = 'source.ps1'
+file-types = ['ps1', 'psm1']
+roots = ['.git']
+comment-token = '#'
+indent = { tab-width = 4, unit = '    ' }
+language-servers = [ 'powershell-editor-services' ]
 
 [language-server.powershell-editor-services]
-command = "pwsh"
-args = ["-NoLogo", "-NoProfile", "-Command", "C:\\tools\\PowerShellEditorServices\\PowerShellEditorServices\\Start-EditorServices.ps1 -BundledModulesPath C:\\tools\\PowerShellEditorServices -SessionDetailsPath C:\\tools\\PowerShellEditorServices\\PowerShellEditorServices.sessions.json -LogPath C:\\tools\\PowerShellEditorServices\\PowerShellEditorServices.log -FeatureFlags @() -AdditionalModules @() -HostName helix -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal"]
-
+name = 'powershell-editor-services'
+transport = 'stdio'
+command = 'pwsh'
+args = ['-NoLogo', '-NoProfile', '-Command', 'C:\\PowerShellEditorServices\\PowerShellEditorServices\\Start-EditorServices.ps1 -SessionDetailsPath C:\\PowerShellEditorServices\\PowerShellEditorServices.sessions.lsp.json -LanguageServiceOnly -Stdio']
 ```
+
 
 ## Prisma
 
