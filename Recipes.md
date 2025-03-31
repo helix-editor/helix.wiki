@@ -1,6 +1,6 @@
 Includes common solutions to some problems.
 
-## Git Integration
+## Git Integration (with `lazygit`)
  
 Helix comes with basic git integration such as the ability to see which files have been modified on the gutters, and acting on git hunks as text objects. But a more comprehensive git integration can be desired, which is understandable.
 
@@ -28,7 +28,7 @@ Explanation
 5. `redraw` is necessary to re-render the UI to show the buffers
 6. `reload-all` because if e.g. you commit everything, helix will still show the symbols indicating that lines were changed / deleted on the left of the line numbers. This will prevent that
 
-## Advanced File Explorer (Yazi)
+## Advanced File Explorer (with `yazi`)
 
 Helix includes a basic built-in file explorer `space + e` (workspace directory) and `space + E` (directory of current file).
 
@@ -62,6 +62,24 @@ If both Helix and Yazi have mouse support enabled, they will conflict, you can u
 +  ':set mouse true',
 ]
 ```
+
+## Project-wide Search and Replace (with `scooter`)
+
+In helix, you can perform search-and-replace in a file by using <kbd>%</kbd> to select the whole file and then <kbd>s</kbd> to match a regex against the file, placing cursors on each match.
+
+But what if you want to perform a project-wide search and replace? Helix currently doesn't provide that functionality, but there is an external tool called [`scooter`](https://github.com/thomasschafer/scooter) which was created exactly for this purpose. Check it out!
+
+You can create a keybinding to open `scooter` inside of Helix without having to leave the terminal:
+
+```toml
+C-r = [
+  ":write-all",
+  ":insert-output scooter >/dev/tty",
+  ":redraw",
+  ":reload-all",
+]
+```
+
 
 ## Remap Caps Lock to Escape
 
@@ -128,22 +146,6 @@ AutoHotkey is a free and open source scripting language for Windows, primarily u
 
 The script will run automatically every time you start your computer.
 
-## Project-wide Search and Replace
-
-In helix, you can perform search-and-replace in a file by using <kbd>%</kbd> to select the whole file and then <kbd>s</kbd> to match a regex against the file, placing cursors on each match.
-
-But what if you want to perform a project-wide search and replace? Helix currently doesn't provide that functionality, but there is an external tool called [`scooter`](https://github.com/thomasschafer/scooter) which was created exactly for this purpose. Check it out!
-
-You can create a keybinding to open `scooter` inside of Helix without having to leave the terminal:
-
-```toml
-C-r = [
-  ":write-all",
-  ":insert-output scooter >/dev/tty",
-  ":redraw",
-  ":reload-all",
-]
-```
 
 ## Integrated Terminal
 
