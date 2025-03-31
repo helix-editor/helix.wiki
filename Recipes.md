@@ -72,6 +72,7 @@ But what if you want to perform a project-wide search and replace? Helix current
 You can create a keybinding to open `scooter` inside of Helix without having to leave the terminal:
 
 ```toml
+[keys.normal]
 C-r = [
   ":write-all",
   ":insert-output scooter >/dev/tty",
