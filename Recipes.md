@@ -134,6 +134,17 @@ In helix, you can perform search-and-replace in a file by using <kbd>%</kbd> to 
 
 But what if you want to perform a project-wide search and replace? Helix currently doesn't provide that functionality, but there is an external tool called [`scooter`](https://github.com/thomasschafer/scooter) which was created exactly for this purpose. Check it out!
 
+You can create a keybinding to open `scooter` inside of Helix without having to leave the terminal:
+
+```toml
+C-r = [
+  ":write-all",
+  ":insert-output scooter >/dev/tty",
+  ":redraw",
+  ":reload-all",
+]
+```
+
 ## Integrated Terminal
 
 At the moment, there's no way to open a terminal from within Helix. Despite that, many users prefer using <kbd>Ctrl</kbd> + <kbd>z</kbd> which puts the current process to sleep.
