@@ -1076,12 +1076,6 @@ plugins.pylsp_mypy.enabled = true
 plugins.pylsp_mypy.live_mode = true
 ```
 
-### ruff & ruff lsp
-
-[installation instructions](https://docs.astral.sh/ruff/installation/).
-
-[Helix configuration](https://docs.astral.sh/ruff/editors/setup/#helix)
-
 ### pyright
 
 Pyright is a fast type checker and language server from Microsoft, meant for
@@ -1122,26 +1116,12 @@ language-servers = [ "basedpyright" ]
 
 [charliermarsh/ruff](https://github.com/charliermarsh/ruff) is an extremely fast
 Python linter, written in Rust (see
-[installation instructions](https://github.com/charliermarsh/ruff#installation-and-usage)).
+[installation instructions](https://docs.astral.sh/ruff/installation/)).
 
-An LSP for it is available through
-[ruff-lsp](https://github.com/astral-sh/ruff-lsp) (see
-[installation instructions](https://github.com/astral-sh/ruff-lsp?tab=readme-ov-file#installation))
-or [ruff](https://github.com/astral-sh/ruff) with arg `server`. Also check out
-the
+Ruff ships with a builtin LSP, see
 [ruff docs for integration with helix](https://docs.astral.sh/ruff/editors/setup/#helix).
 
 A suggested Helix configuration using ruff as lsp is given below:
-
-```toml
-[language-server.ruff-lsp]
-command = "ruff-lsp"
-[[language]]
-name = "python"
-language-servers = [ "ruff-lsp" ]
-```
-
-or
 
 ```toml
 [[language]]
