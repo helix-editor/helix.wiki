@@ -1076,16 +1076,11 @@ plugins.pylsp_mypy.enabled = true
 plugins.pylsp_mypy.live_mode = true
 ```
 
-### python-lsp-ruff
+### ruff & ruff lsp
 
-[python-lsp/python-lsp-ruff](https://github.com/python-lsp/python-lsp-ruff) is a
-plugin for pylsp that provides support for [ruff (see below)](#python---ruff).
-See
-[installation instructions](https://github.com/python-lsp/python-lsp-ruff#install).
+[installation instructions](https://docs.astral.sh/ruff/installation/).
 
-The plugin supports
-[some configuration](https://github.com/python-lsp/python-lsp-ruff#configuration),
-but it should work out of the box after installing.
+[Helix configuration](https://docs.astral.sh/ruff/editors/setup/#helix)
 
 ### pyright
 
