@@ -190,6 +190,27 @@ This is possible since [fish v3.2.0](https://fishshell.com/docs/3.2/relnotes.htm
 
 Source: [Binding CTRL-Z](https://github.com/fish-shell/fish-shell/issues/7152#issuecomment-663575001).
 
+### nushell
+
+As of version `0.103`, nushell has support for background jobs.
+
+Add the following in your config:
+
+```nu
+$env.config.keybindings ++= [
+  {
+    name: "unfreeze",
+    modifier: control,
+    keycode: "char_z",
+    event: {
+      send: executehostcommand,
+      cmd: "job unfreeze"
+    },
+    mode: emacs
+  }
+]
+```
+
 ### bash
 
 Use [bash-preexec.sh](https://github.com/rcaloras/bash-preexec) to:
