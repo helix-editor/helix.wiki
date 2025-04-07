@@ -767,6 +767,6 @@ auto-format = true
 ```toml
 [[language]]
 name = "yaml"
-formatter = { command = "prettier", args = [".yaml"] }
+formatter = { command = "prettierd", args = [".yaml"] }
 auto-format = true
 ```
