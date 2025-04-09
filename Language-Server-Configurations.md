@@ -1501,6 +1501,7 @@ language-id = "terraform-vars"
 [language-server.terraform-ls]
 command = "terraform-ls"
 args = ["serve"]
+# config.indexing.ignorePaths = ["ignore.hcl"]
 ```
 
 ## TOML
