@@ -10,6 +10,9 @@ To preview instantly, you can always `:theme <tab><tab>...`.
 
 ## Dark
 
+### [Ashen](https://git.sr.ht/~ficd/ashen/tree/main/item/helix/ashen.toml)
+![Ashen](https://github.com/user-attachments/assets/a3df19bd-f906-46a0-bc31-331899d7c674)
+
 ### [Autumn](https://github.com/helix-editor/helix/blob/master/runtime/themes/autumn.toml)
 ![Autumn](https://user-images.githubusercontent.com/579082/164730009-0c38d934-12c9-49dc-b6e2-37bb286e4b7c.png)
 
