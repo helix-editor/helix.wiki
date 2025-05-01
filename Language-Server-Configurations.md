@@ -1642,11 +1642,6 @@ language-servers = [
 
 3. [Install ESL](https://eslint.org/docs/latest/use/getting-started)
 
-See also:
-- ["basic working eslint config?"](https://github.com/helix-editor/helix/discussions/8452)
-- ["eslint for typescript"](https://github.com/helix-editor/helix/discussions/10412)
-
-
 ## TypeSpec
 
 <https://github.com/microsoft/typespec>
