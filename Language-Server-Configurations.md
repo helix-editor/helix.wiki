@@ -1619,9 +1619,21 @@ language-servers = [
   "typescript-language-server", # optional
   "vscode-eslint-language-server",
 ]
+[[language]]
+name = "jsx"
+language-servers = [
+  "typescript-language-server",
+  "vscode-eslint-language-server",
+]
 
 [[language]]
 name = "typescript"
+language-servers = [
+  "typescript-language-server",
+  "vscode-eslint-language-server",
+]
+[[language]]
+name = "tsx"
 language-servers = [
   "typescript-language-server",
   "vscode-eslint-language-server",
