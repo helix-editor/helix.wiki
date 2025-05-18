@@ -429,6 +429,10 @@ Starting with version `0.21.0`, the Gleam language server is built-in to the
 gleam lsp
 ```
 
+## GLSL
+
+The default is [`glsl_analyzer`](https://github.com/nolanderc/glsl_analyzer)
+
 ## Go
 
 The folder for go packages (typically $HOME/go/bin) will need to be added to
