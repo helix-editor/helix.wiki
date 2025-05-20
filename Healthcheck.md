@@ -1,43 +1,52 @@
-# Healthcheck
+# Health Check
 
-To make sure your Helix installation is set up the way you intented it to be, make sure to run 
+To ensure your Helix installation is configured correctly, run:
+
 ```
 hx --health
-``` 
-The output is split into two sections:
+```
 
-## Helix configuration section 
+The output is divided into two sections:
 
-The first part of the healthcheck output consists of the locations of all the important files currently used by Helix. These include:
+## 1. Helix Configuration Section
 
-- the config file 
-- the language file 
-- the log file 
-- the runtime directory
-- the system clipboard provider
+![health_config](https://github.com/user-attachments/assets/df2660fb-0ab7-4457-8b02-32fbba962ef1)
 
-## Language configuration section 
 
-The second part of the healthcheck output consists of a table which shows the current status of each language supported by Helix. There are several features which can be configured for each language. The list of the features are:
+The first section displays the locations of key files currently used by Helix, including:
 
-- Language server
+- The configuration file
+- The language file
+- The log file
+- The runtime directories
+- The system clipboard provider (if available)
+
+## 2. Language Configuration Section
+
+![image](https://github.com/user-attachments/assets/7ef07088-8a3f-409f-bba3-fb68ac952b4b)
+
+
+The second section presents a table showing the status of each supported language. Each language has several configurable features:
+
+- Language servers
 - Debug adapter
 - Formatter
 - Syntax highlighting
-- TextObject (jump to functions, classes, etc. [details here](https://docs.helix-editor.com/guides/textobject.html))
-- Indent ([details here](https://docs.helix-editor.com/master/guides/indent.html))
+- Text object (e.g., jump to functions, classes; [details here](https://docs.helix-editor.com/guides/textobject.html))
+- Indentation ([details here](https://docs.helix-editor.com/master/guides/indent.html))
 
-The color of the entry in the table indicates the current state of the feature:
+Table entry colors indicate feature status:
+- <b style="color:red">Red</b>: Feature not found on the system
+- <b style="color:yellow">Yellow</b>: Feature not configured
+- <b style="color:green">Green</b>: Feature found and configured
 
-- <b style="color:red">red</b>: The feature cannot be found on the system
-- <b style="color:yellow">yellow</b>: The feature isn't configured currently
-- <b style="color:green">green</b>: The feature was found on the system
+For detailed language-specific information, run:
 
-Additionally you can run:
 ```
 hx --health [LANG]
 ```
-to get a more detailed overview for the configuration status of a specific language. Additionally to the features listed above, the output contains:
 
-- the location of the LSP binary (if available)
-- the location of the DAP binary (if available)
+This provides additional details beyond the features listed above, including:
+- Location of the LSP binary (if available)
+- Location of the DAP binary (if available)
+
