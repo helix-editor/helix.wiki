@@ -459,6 +459,15 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 ```
 
+# Just
+
+```toml
+[[language]]
+name = "just"
+auto-format = true
+formatter = { command = "just", args = ['--justfile', '/dev/stdin', '--dump'] }
+```
+
 # Laravel
 
 ## Blade
