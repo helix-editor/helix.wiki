@@ -8,4 +8,3 @@ Some other helpful resources:
 - Official matrix space: https://matrix.to/#/#helix-community:matrix.org
 
 - Helix Golf: https://nik-rev.github.io/helix-golf/
-- Unofficial 中文文档 (extremely outdated)：https://zjp-cn.github.io/helix-book
