@@ -1,10 +1,12 @@
 Welcome to the Helix wiki!
 
-Some other helpful resources:
+Official resources:
 
-- Official site: https://helix-editor.com/
-- Official documentation (latest release): https://docs.helix-editor.com/
-- Official documentation (master branch): https://docs.helix-editor.com/master
-- Official matrix space: https://matrix.to/#/#helix-community:matrix.org
+- Site: https://helix-editor.com/
+- Docs (latest release): https://docs.helix-editor.com/
+- Docs (latest commit): https://docs.helix-editor.com/master
+- Matrix chat: https://matrix.to/#/#helix-community:matrix.org
+
+Community resources:
 
 - Helix Golf: https://nik-rev.github.io/helix-golf/
