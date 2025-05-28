@@ -60,7 +60,7 @@ j = { k = "normal_mode" }
 ----
 # to see more "adaptive" themes,
 # type `:theme 16_` in Normal mode.
-theme = "base16_default"
+theme = "base16_terminal"
 ----
 refer to https://github.com/helix-editor/helix/wiki/Themes[Theme docs]
 - You can also use color names like `red`, `light-blue`, etc to refer to
