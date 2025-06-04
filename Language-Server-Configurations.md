@@ -1118,6 +1118,27 @@ plugins.pylsp_mypy.enabled = true
 plugins.pylsp_mypy.live_mode = true
 ```
 
+### pyrefly
+
+Pyrefly is a fast type checker for Python. It's designed to replace the existing Pyre type checker at Meta. Built in Rust and built for speed, Pyrefly aims to increase development velocity with IDE features and by checking your Python code.
+
+https://github.com/facebook/pyrefly
+
+The language server can be installed by running
+`pip install pyrefly`
+
+`languages.toml`
+
+```toml
+[language-server.pyrefly]
+command = "pyrefly"
+args = [ "lsp" ]
+
+[[language]]
+name = "python"
+language-servers = [ "pyrefly" ]
+```
+
 ### pyright
 
 Pyright is a fast type checker and language server from Microsoft, meant for
