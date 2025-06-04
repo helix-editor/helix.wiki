@@ -37,6 +37,44 @@ thanks to those authors!
 
 # Languages
 
+## Angular
+https://github.com/angular/vscode-ng-language-service
+
+```sh
+npm i -g @angular/language-server
+```
+
+```languages.toml```
+
+```toml
+[language-server.angular-ls]
+command = "ngserver"
+args = [
+  "--stdio",
+  "--tsProbeLocations",
+  "--ngProbeLocations",
+  # Absolute, literal path to your angular language server (no variables or shell expansions)
+  "/home/username/.nvm/versions/node/v22.15.1/lib/node_modules/@angular/language-server/bin"
+]
+file-types = ["ts", "typescript", "html"]
+
+[[language]]
+name = "typescript"
+language-servers = ["angular-ls", "typescript-language-server"]
+
+[[language]]
+name = "html"
+language-servers = ["angular-ls", "vscode-html-language-server"]
+```
+
+To enable the latest Language Service features, set the ```strictTemplates``` option in ```tsconfig.json``` by setting strictTemplates to true, as shown in the following example:
+```json
+"angularCompilerOptions": {
+  "strictTemplates": true
+}
+```
+For more information, see https://angular.dev/tools/language-service.
+
 ## Ansible
 
 If your OS package manager hasn't packaged
