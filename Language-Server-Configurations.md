@@ -289,8 +289,10 @@ workspaces
 
 `omnisharp-roslyn` can be installed by downloading and extracting a release for
 your platform from
-[here](https://github.com/OmniSharp/omnisharp-roslyn/releases). Omnisharp can
-also be built from source by following the instructions
+[here](https://github.com/OmniSharp/omnisharp-roslyn/releases).
+Be sure to use the "net6.0" version of Omnisharp - https://github.com/OmniSharp/omnisharp-roslyn/issues/2676.
+
+Omnisharp can also be built from source by following the instructions
 [here](https://github.com/omnisharp/omnisharp-roslyn#downloading-omnisharp).
 
 Omnisharp requires the [dotnet-sdk](https://dotnet.microsoft.com/download) to be
