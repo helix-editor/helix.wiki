@@ -705,7 +705,7 @@ auto-format = true
 
 # Typst
 
-## typststyle
+## typstyle
 
 https://github.com/Enter-tainer/typstyle
 
@@ -714,7 +714,7 @@ Beautiful and reliable typst formatter
 ```toml
 [[language]]
 name = "typst"
-formatter.command = "typststyle"
+formatter.command = "typstyle"
 auto-format = true
 ```
 
