@@ -82,8 +82,6 @@ To enable the latest Language Service features, set the ```strictTemplates``` op
 }
 ```
 For more information, see https://angular.dev/tools/language-service.
-[`Emacs LSP - Install ng-language-server`](https://github.com/emacs-lsp/lsp-mode/wiki/Install-Angular-Language-server)
-
 
 ## Ansible
 
