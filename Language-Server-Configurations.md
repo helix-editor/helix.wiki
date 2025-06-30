@@ -56,9 +56,9 @@ command = "ngserver"
 
 args = [
   "--ngProbeLocations",
-  "${NODE_MODULES_GLOBAL}",
+  "${$NODE_MODULES_GLOBAL}",
   "--tsProbeLocations",
-  "${NODE_MODULES_GLOBAL}",
+  "${$NODE_MODULES_GLOBAL}",
   "--stdio",
   # If this for some reason doesn't work, try replacing ${NODE_MODULES_GLOBAL} with the absolute paths, e.g. output of `npm root -g`
 ]
