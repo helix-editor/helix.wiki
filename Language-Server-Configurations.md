@@ -33,6 +33,7 @@ language-servers = [ "example-language-server" ]
 
 Much of this information was originally sourced from
 [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md),
+[emacs-lspconfig(https://github.com/emacs-lsp/lsp-mode/wiki/Install-Angular-Language-server)
 thanks to those authors!
 
 # Languages
@@ -43,7 +44,7 @@ https://github.com/angular/vscode-ng-language-service
 > In this example we use `npm`, the exact same results can be achieved with `pnpm`, by replacing `npm` with `pnpm`.
 ```sh
 # Install language-service(backend), typescript and language-server(vscode-ng-ls..) in one go. This provides all necessary dependencies:
-npm install -g @angular/language-service@next typescript  @angular/language-server
+npm install -g @angular/language-service@next typescript @angular/language-server
 
 # Append this to your shell config (~/.bashrc, ~/.zshrc, etc.) to make it persistent
 echo 'export NODE_MODULES_GLOBAL="$(npm root -g)"' >> ~/.bashrc
@@ -52,7 +53,7 @@ echo 'export NODE_MODULES_GLOBAL="$(npm root -g)"' >> ~/.bashrc
 ```toml
 [language-server.angular-ls]
 command = "ngserver"
-# With string interpolation, easier with ls updates etc.
+
 args = [
   "--ngProbeLocations",
   "${NODE_MODULES_GLOBAL}",
