@@ -477,6 +477,23 @@ Starting with version `0.21.0`, the Gleam language server is built-in to the
 gleam lsp
 ```
 
+## Glimmer
+https://github.com/ember-tooling/ember-language-server
+
+Does not currently work with embroider-vite and .gjs/.gts files, only .hbs
+
+```sh
+install -g @ember-tooling/ember-language-server
+```
+
+```toml
+[[language]]
+name = "glimmer"
+language-servers = ["ember-language-server"]
+formatter = { command = "prettier", args = ["--parser", "glimmer"] }
+```
+
+
 ## GLSL
 
 The default is [`glsl_analyzer`](https://github.com/nolanderc/glsl_analyzer)
