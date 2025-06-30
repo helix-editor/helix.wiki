@@ -40,22 +40,29 @@ thanks to those authors!
 ## Angular
 https://github.com/angular/vscode-ng-language-service
 
+> In this example we use `npm`, the exact same results can be achieved with `pnpm`, by replacing `npm` with `pnpm`.
 ```sh
-npm i -g @angular/language-server
+# Install language-service(backend), typescript and language-server(vscode-ng-ls..) in one go. This provides all necessary dependencies:
+npm install -g @angular/language-service@next typescript  @angular/language-server
+
+# Append this to your shell config (~/.bashrc, ~/.zshrc, etc.) to make it persistent
+echo 'export NODE_MODULES_GLOBAL="$(npm root -g)"' >> ~/.bashrc
 ```
-
-```languages.toml```
-
+`languages.toml`
 ```toml
 [language-server.angular-ls]
 command = "ngserver"
+# With string interpolation, easier with ls updates etc.
 args = [
-  "--stdio",
-  "--tsProbeLocations",
   "--ngProbeLocations",
-  # Absolute, literal path to your angular language server (no variables or shell expansions)
-  "/home/username/.nvm/versions/node/v22.15.1/lib/node_modules/@angular/language-server/bin"
+  "${NODE_MODULES_GLOBAL}",
+  "--tsProbeLocations",
+  "${NODE_MODULES_GLOBAL}",
+  "--stdio",
+  # If this for some reason doesn't work, try replacing ${NODE_MODULES_GLOBAL} with the absolute paths, e.g. output of `npm root -g`
 ]
+
+
 file-types = ["ts", "typescript", "html"]
 
 [[language]]
@@ -74,6 +81,8 @@ To enable the latest Language Service features, set the ```strictTemplates``` op
 }
 ```
 For more information, see https://angular.dev/tools/language-service.
+[`Emacs LSP - Install ng-language-server`](https://github.com/emacs-lsp/lsp-mode/wiki/Install-Angular-Language-server)
+
 
 ## Ansible
 
