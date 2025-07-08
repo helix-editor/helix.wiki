@@ -33,7 +33,7 @@ language-servers = [ "example-language-server" ]
 
 Much of this information was originally sourced from
 [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md),
-[emacs-lspconfig(https://github.com/emacs-lsp/lsp-mode/wiki/Install-Angular-Language-server)
+[emacs-lspconfig](https://github.com/emacs-lsp/lsp-mode/wiki/Install-Angular-Language-server)
 thanks to those authors!
 
 # Languages
