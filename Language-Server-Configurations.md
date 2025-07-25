@@ -1598,6 +1598,8 @@ args = ["serve"]
 
 https://taplo.tamasfe.dev/
 
+To configure as your main formatter, [read this](https://github.com/helix-editor/helix/wiki/Formatter-Configurations#taplo).
+
 The NPM versions and default builds of taplo does not contain the language server at this time. The
 `full` version (with the language server) can be installed with:
 
@@ -1623,13 +1625,7 @@ brew install taplo
 docker run tamasfe/taplo --help
 ```
 
-`languages.toml`:
-
-```toml
-[[language]]
-name = "toml"
-formatter = { command = "taplo", args = ["fmt", "-"] }
-```
+### etc
 
 Run `taplo lsp --help` for more info.
 
