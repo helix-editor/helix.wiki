@@ -1627,6 +1627,19 @@ docker run tamasfe/taplo --help
 
 ### etc
 
+`languages.toml`:
+```toml
+[[language]]
+name = "toml"
+# https://github.com/tamasfe/taplo/issues/580#issuecomment-2004174721
+roots = ["."]
+language-servers = ["taplo"]
+```
+
+> [!NOTE]
+> To avoid potential issues with `roots`, that config doesn't include `tombi`.
+> Since [tombi is a default LSP](https://github.com/helix-editor/helix/blob/ab97585b69f11b159a447c85dfd528cc241cf1e3/languages.toml#L349), that will disable it.
+
 Run `taplo lsp --help` for more info.
 
 ## TypeScript
