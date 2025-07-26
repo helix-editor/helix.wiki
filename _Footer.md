@@ -1,0 +1,1 @@
+Indeed, `2f;` isn't same with `f;f;`, the former will select all the area, while the latter will only select the last choice. I don't know whether it's normal or not, and just think the design should be more consistent for `2f;`. 
