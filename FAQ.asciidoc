@@ -181,7 +181,7 @@ This is not currently supported. You should build and run code in a separate ter
 
 ==== Save file without formatting
 
-You can temporarily toggle off formatting with `:toggle auto-format`, then toggle it back on again
+`:w --no-format`. Alternatively, you can temporarily toggle off formatting with `:toggle auto-format`, then toggle it back on again
 
 ==== Are LSP extensions supported?
 
