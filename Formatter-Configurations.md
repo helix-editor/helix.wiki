@@ -703,10 +703,9 @@ formatter = { command = "taplo", args = ["format", "-"] }
 auto-format = true
 ```
 
-> [!tip]
-> That config is only necessary if Taplo isn't configured as your TOML lang-server,
-> or there are multiple (installed and configured) lang-servers providing formatting.
-> `taplo` (with the `lsp` `feature`) can already format your buffers.
+> [!note]
+> `taplo` (with the `lsp` `feature`) can format files, but not buffers.
+> And even the files that it _should_ format, may trigger "this document has been excluded", which disables formatting. So that config is necessary if you always want formatting.
 
 # Typst
 
