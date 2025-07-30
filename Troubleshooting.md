@@ -85,7 +85,7 @@ The following is known to help:
 
 ## The theme doesn't look as it should
 
-There is an issue with tmux where the itacic modifier is not shown italic and has a background color instead. Add [this](https://github.com/helix-editor/helix/issues/3099#issuecomment-1552264091) to your tmux conf and restart tmux:
+There is an issue with tmux where the italic modifier is not shown italic and has a background color instead. Add [this](https://github.com/helix-editor/helix/issues/3099#issuecomment-1552264091) to your tmux conf and restart tmux:
 ```
 set-option -sa terminal-overrides ",xterm*:Tc"
 #set -g default-terminal "xterm-256color" # Try this if the line above doesn't work
