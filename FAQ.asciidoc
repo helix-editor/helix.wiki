@@ -177,7 +177,12 @@ In cases where you always want to extend the selection to the line bounds and ne
 
 ==== How do I build or run code from within Helix?
 
-This is not currently supported. You should build and run code in a separate terminal pane or split.
+You can `:run-shell-command`s like this `:sh echo "hello world!"` and it'll show the output in a pop-up. Examples:
+- `:! cargo check`
+- `:! npm run build`
+- `:! make tests`
+
+We recommend running code (`npm start`, `cargo run`, etc...) in a separate terminal pane/tab or split, especially for TUI or GUI apps.
 
 ==== Save file without formatting
 
