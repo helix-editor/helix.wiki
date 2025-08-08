@@ -177,7 +177,8 @@ In cases where you always want to extend the selection to the line bounds and ne
 
 ==== How do I build or run code from within Helix?
 
-You can `:run-shell-command`s like this `:sh echo "hello world!"` and it'll show the output in a pop-up. Examples:
+You can `:run-shell-command` like this `:sh echo "hello world!"` and it'll show the output in a pop-up. Examples:
+
 - `:! cargo check`
 - `:! npm run build`
 - `:! make tests`
