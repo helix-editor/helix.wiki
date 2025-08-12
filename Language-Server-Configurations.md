@@ -1841,6 +1841,12 @@ The Vue language server `vue-language-server` can be installed via `npm`:
 npm i -g @vue/language-server
 ```
 
+If you're using typescript, you'll also need the vue typescript plugin:
+
+```sh
+npm i -g @vue/typescript-plugin
+```
+
 To autoformat your `.vue` files upon save, you can first install `prettier` via
 `npm`:
 
@@ -1860,7 +1866,7 @@ language-servers = ["typescript-language-server"]
 
 [[language-server.typescript-language-server.config.plugins]]
 name = "@vue/typescript-plugin"
-location = <path to "node_modules/@vue/language-server/">
+location = <path to "node_modules/@vue/typescript-plugin/">
 languages = ["vue"]
 ```
 
