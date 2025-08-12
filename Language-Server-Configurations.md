@@ -755,22 +755,28 @@ npm install -g @markdoc/language-server
 
 ### Marksman
 
-The default language server is Marksman:
+The primary default language server is Marksman:
 https://github.com/artempyanykh/marksman
 
 Binaries are available from: https://github.com/artempyanykh/marksman/releases
 
-`macOS and Linux`
-
+macOS and Linux:
 ```sh
-brew install marksman or yay -S marksman-bin
+brew install marksman
+```
+or
+```sh
+yay -S marksman-bin
 ```
 
-`Windows`
-
+Windows:
 ```pwsh
 scoop install marksman
 ```
+
+### Markdown Oxide
+
+[Permalink to install instructions](https://github.com/Feel-ix-343/markdown-oxide/blob/0fa73cb2c905f6601d660a7d1eb1b426d1dcbafe/docs/Markdown%20Oxide%20Docs/README.md#Helix) (may be outdated)
 
 ### ltex-ls
 
