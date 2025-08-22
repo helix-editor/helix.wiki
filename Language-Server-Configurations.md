@@ -1237,6 +1237,18 @@ another LSP
 As an alternative, [pylsp](#pylsp) has support for ruff via a plugin.
 [See instructions for Helix here](#python-lsp-ruff)
 
+### python-lsp-ruff
+
+Refer to [Ruff's documentation](https://docs.astral.sh/ruff/configuration/) and the [python-lsp-ruff docs](https://github.com/python-lsp/python-lsp-ruff)
+
+```toml
+[language-server.pylsp.config.pylsp.plugins.ruff]
+lineLength = 88
+preview = true
+select = ["E4", "E7", "E9", "F"] # Rules to be enabled by ruff
+ignore = ["D210"] # Rules to be ignored by ruff
+```
+
 ### pyright + ruff
 
 [pyright](https://github.com/microsoft/pyright) - `npm install pyright -g`
