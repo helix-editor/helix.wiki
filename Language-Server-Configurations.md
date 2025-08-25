@@ -773,10 +773,6 @@ Windows:
 scoop install marksman
 ```
 
-### Markdown Oxide
-
-[Permalink to install instructions](https://github.com/Feel-ix-343/markdown-oxide/blob/0fa73cb2c905f6601d660a7d1eb1b426d1dcbafe/docs/Markdown%20Oxide%20Docs/README.md#Helix)
-
 ### ltex-ls
 
 As an alternative you can use `ltex-ls` which provides grammar and spelling
