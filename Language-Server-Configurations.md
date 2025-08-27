@@ -1958,7 +1958,7 @@ Non language-specific Language Server Protocols, non-coding LSPs, and others.
 
 ## Harper-ls
 
-[Harper](https://github.com/elijah-potter/harper/) is an English grammer and
+[Harper](https://github.com/elijah-potter/harper/) is an English grammar and
 spelling checker for comments and text.\
 Installing:
 
