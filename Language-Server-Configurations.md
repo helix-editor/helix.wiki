@@ -466,7 +466,22 @@ args = [ "127.0.0.1", "6008"]
 name = "gdscript"
 language-servers = [ "godot" ]
 ```
+## Github Actions
+`npm install --global gh-actions-language-server`
 
+```toml
+[language-server.gh-actions-language-server]
+command = 'gh-actions-language-server'
+args = ['--stdio']
+config = { sessionToken = ""}
+
+# GitHub Actions workflow language
+[[language]]
+name = "yaml"
+file-types = [{ glob = ".github/workflows/*.yml" }, { glob = ".github/workflows/*.yaml" }]
+language-servers = ["gh-actions-language-server"]
+roots = [".github", ".git"]
+```
 ## Gleam
 
 Starting with version `0.21.0`, the Gleam language server is built-in to the
