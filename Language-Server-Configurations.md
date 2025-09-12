@@ -1907,6 +1907,17 @@ https://github.com/wgsl-analyzer/wgsl-analyzer
 cargo install --git https://github.com/wgsl-analyzer/wgsl-analyzer wgsl-analyzer
 ```
 
+## Wikitext
+
+https://github.com/bhsd-harry/vscode-extension-wikiparser
+
+`wikitext-lsp` can be installed via `npm`:
+
+```sh
+npm i -g wikitext-lsp
+```
+
+
 ## XML
 
 https://github.com/redhat-developer/vscode-xml
