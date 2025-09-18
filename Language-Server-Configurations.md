@@ -377,6 +377,12 @@ https://github.com/nikeee/dot-language-server
 npm i -g dot-language-server
 ```
 
+## Eiffel
+
+https://github.com/alschena/eiffel-tools.git
+
+Clone the project, build it with `cargo build --release` and add the generated `eiffel-language-server` binary to your PATH.
+
 ## Elixir
 
 https://github.com/elixir-lsp/elixir-ls
