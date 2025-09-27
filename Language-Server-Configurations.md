@@ -1725,21 +1725,10 @@ The Biome CLI package doesn't ship with prebuilt binaries for Android yet. https
 
 ### ESLint
 
-> [!important]
-> Version `@4.10` is broken for `hx`. You can:
->
-> - [downgrade to `@4.8`](https://github.com/hrsh7th/vscode-langservers-extracted/commit/859ca87fd778a862ee2c9f4c03017775208d033a#commitcomment-142613101)
-> - Await [this feature](https://github.com/helix-editor/helix/pull/11315)
-
 1. Install the LSP:
 
 ```sh
-# Omitting version will default to major `@latest`!
-npm i -g vscode-langservers-extracted@4.8
-# `npm update -g` will install the latest non-major version,
-# only do that after the issue has been fixed!
-# Unfortunately, there's no proper way to pin/lock
-# global packs
+npm i -g vscode-langservers-extracted
 ```
 
 2. Add this to your `languages.toml`:
