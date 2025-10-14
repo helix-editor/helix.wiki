@@ -57,7 +57,7 @@ You can create a keybinding to open `scooter` inside of Helix without having to 
 [keys.normal]
 C-r = [
     ":write-all",
-    ":insert-output scooter >/dev/tty",
+    ":insert-output scooter --no-stdin >/dev/tty",
     ":redraw",
     ":reload-all"
 ]
