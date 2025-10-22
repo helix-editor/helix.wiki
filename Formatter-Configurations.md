@@ -454,7 +454,7 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 
 [[language]]
-name = "json"
+name = "jsonc"
 formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.jsonc"] }
 auto-format = true
 ```
