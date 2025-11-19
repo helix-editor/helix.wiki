@@ -1598,8 +1598,8 @@ like example below. The example is with rust.
 name = "rust"
 language-servers = ["rust-analyzer", "tailwindcss-ls"]
 
-[language-server.tailwindcss-ls]
-config = { userLanguages = { rust = "html", "*.rs" = "html" } }
+[language-server.tailwindcss-ls.config.tailwindCSS]
+includeLanguages = { gotmpl = "html" }
 ```
 
 ## Terraform
