@@ -1599,7 +1599,7 @@ name = "rust"
 language-servers = ["rust-analyzer", "tailwindcss-ls"]
 
 [language-server.tailwindcss-ls.config.tailwindCSS]
-includeLanguages = { gotmpl = "html" }
+includeLanguages = { rust = "html", "*.rs" = "html" }
 ```
 
 ## Terraform
