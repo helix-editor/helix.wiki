@@ -1317,6 +1317,26 @@ command = "pylyzer"
 args = ["--server"]
 ```
 
+### ty
+
+- [ty](https://github.com/astral-sh/ty)
+
+```toml
+# in languages.toml
+[[language]]
+name = "python"
+language-servers = ["ty"]
+
+[language-server.ty]
+command = "ty"
+args = ["server"]
+
+[language-server.ty.config]
+inlayHints.callArgumentNames = false
+experimental.rename = true
+experimental.autoImport = true
+```
+
 ## R
 
 An implementation of the Language Server Protocol for R.
