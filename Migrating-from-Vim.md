@@ -69,6 +69,10 @@ comment lines:
 * vim: `gc`
 * helix: `Space-c`
 
+hard-wrap lines (often comments):
+* vim: `gq`
+* helix: `:reflow`
+
 search for the word under the cursor:
 * vim: `*`
 * helix: `A-o*n` (if there's a tree-sitter grammar or LSP) or `be*n`
