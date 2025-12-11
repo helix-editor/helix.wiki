@@ -400,6 +400,14 @@ chmod +x /path/to/elixir-ls/language_server.sh
 Rename `language_server.sh` to `elixir-ls` and add it to your `$PATH` as this is
 how `helix` expects to find it.
 
+Alternatively, using [`asdf`](https://asdf-vm.com/):
+
+```bash
+asdf plugin add elixir-ls
+asdf install elixir-ls latest
+asdf set --home elixir-ls latest
+```
+
 ##### MacOS
 
 Install using [homebrew](https://brew.sh):
