@@ -21,18 +21,18 @@ C-g = [
 
 Helix includes a basic built-in file explorer `space + e` (workspace directory) and `space + E` (directory of current file).
 
-However, you can also use [`yazi`](https://github.com/sxyazi/yazi) which is a blazingly fast and extremely powerful explorer written in Rust with tons of features, including media preview (images, documents, videos), advanced search and file manipulation, and more.
+However, you can also use [`Yazi`](https://github.com/sxyazi/yazi) which is a blazingly fast and extremely powerful explorer written in Rust with tons of features, including media preview (images, documents, videos), advanced search and file manipulation, and more.
 
 You can replace Helix's file explorer keybindings with Yazi that will open file in the same directory using the following keymap.
 
 ```toml
 [keys.normal.space]
 e = [
-  ":sh rm -f /tmp/unique-file-h21a434",
-  ":insert-output yazi '%{buffer_name}' --chooser-file=/tmp/unique-file-h21a434",
-  ":insert-output echo \"x1b[?1049h\" > /dev/tty",
-  ":open %sh{cat /tmp/unique-file-h21a434}",
-  ":redraw",
+  ':sh rm -f /tmp/unique-file-h21a434',
+  ':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/unique-file-h21a434',
+  ':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/unique-file-h21a434}',
+  ':redraw',
 ]
 ```
 
