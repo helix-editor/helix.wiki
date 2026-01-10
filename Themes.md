@@ -13,6 +13,15 @@ To preview instantly, you can always `:theme <tab><tab>...`.
 ### [Ashen](https://git.sr.ht/~ficd/ashen/tree/main/item/helix/ashen.toml)
 ![Ashen](https://github.com/user-attachments/assets/a3df19bd-f906-46a0-bc31-331899d7c674)
 
+### [Alabaster Dark](https://github.com/wolf/alabaster-for-helix/blob/main/helix/dot-config/helix/themes/wolf-alabaster-dark.toml)
+![Alabaster Dark](https://raw.githubusercontent.com/wolf/alabaster-for-helix/main/screenshots/alabaster-dark.png)
+
+### [Alabaster Dark BG](https://github.com/wolf/alabaster-for-helix/blob/main/helix/dot-config/helix/themes/wolf-alabaster-dark-bg.toml)
+![Alabaster Dark BG](https://raw.githubusercontent.com/wolf/alabaster-for-helix/main/screenshots/variants/alabaster-dark-bg.png)
+
+### [Alabaster Dark Mono](https://github.com/wolf/alabaster-for-helix/blob/main/helix/dot-config/helix/themes/wolf-alabaster-dark-mono.toml)
+![Alabaster Dark Mono](https://raw.githubusercontent.com/wolf/alabaster-for-helix/main/screenshots/variants/alabaster-dark-mono.png)
+
 ### [Autumn](https://github.com/helix-editor/helix/blob/master/runtime/themes/autumn.toml)
 ![Autumn](https://user-images.githubusercontent.com/579082/164730009-0c38d934-12c9-49dc-b6e2-37bb286e4b7c.png)
 
@@ -195,6 +204,15 @@ To preview instantly, you can always `:theme <tab><tab>...`.
 
 ### [Acme](https://github.com/helix-editor/helix/blob/master/runtime/themes/acme.toml)
 ![Acme](https://user-images.githubusercontent.com/92624829/175784106-734e4c04-ec4b-4c47-84a3-af25879caa76.png)
+
+### [Alabaster Light](https://github.com/wolf/alabaster-for-helix/blob/main/helix/dot-config/helix/themes/wolf-alabaster-light.toml)
+![Alabaster Light](https://raw.githubusercontent.com/wolf/alabaster-for-helix/main/screenshots/alabaster-light.png)
+
+### [Alabaster Light BG](https://github.com/wolf/alabaster-for-helix/blob/main/helix/dot-config/helix/themes/wolf-alabaster-light-bg.toml)
+![Alabaster Light BG](https://raw.githubusercontent.com/wolf/alabaster-for-helix/main/screenshots/variants/alabaster-light-bg.png)
+
+## [Alabaster Light Mono](https://github.com/wolf/alabaster-for-helix/blob/main/helix/dot-config/helix/themes/wolf-alabaster-light-mono.toml)
+![Alabaster Light Mono](https://raw.githubusercontent.com/wolf/alabaster-for-helix/main/screenshots/variants/alabaster-light-mono.png)
 
 ### [Ayu Light](https://github.com/helix-editor/helix/blob/master/runtime/themes/ayu_light.toml)
 ![Ayu Light](https://user-images.githubusercontent.com/12304998/181048583-7bc1a7ce-bdce-44f0-9932-8a0aac9965a1.png)
