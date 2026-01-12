@@ -1734,6 +1734,12 @@ Here's an example that disables type checking in JavaScript files.
   "exclude": ["node_modules"]
 }
 ```
+### oxlint
+
+Oxlint is a high-performance linter for JavaScript and TypeScript built on the Oxc compiler stack.
+
+Since [ESLint](https://github.com/helix-editor/helix/pull/14981) it works out of the box by adding `oxlint-language-server` to your config.
+
 
 ### Biome
 
