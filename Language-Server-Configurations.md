@@ -102,7 +102,7 @@ keyword, use "\<space\>k".
 
 ## Astro
 
-https://github.com/withastro/language-tools/tree/main/packages/language-server
+https://github.com/withastro/astro/tree/main/packages/language-tools/language-server
 
 ```sh
 npm i -g @astrojs/language-server
