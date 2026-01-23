@@ -707,6 +707,19 @@ auto-format = true
 > `taplo` (with the `lsp` `feature`) can format files, but not buffers.
 > And even the files that it _should_ format, may trigger "this document has been excluded", which disables formatting. So that config is necessary if you always want formatting.
 
+## Tombi
+
+https://tombi-toml.github.io/tombi
+
+TOML Formatter / Linter / Language Serve
+
+```toml
+[[language]]
+name = "toml"
+auto-format = true
+language-servers = ["tombi"]
+```
+
 # Typst
 
 ## typstyle
