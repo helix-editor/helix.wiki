@@ -23,7 +23,7 @@ drop-in proxy, just add this to your `languages.toml`:
 
 ```toml
 [language-server.example-language-server]
-command = "nc" 
+command = "nc"
 args = ["127.0.0.1", "6008"]
 
 [[language]]
@@ -447,7 +447,7 @@ will find the right value in the editor configuration panel.
 
 ```toml
 [language-server.godot]
-command = "nc" 
+command = "nc"
 args = [ "127.0.0.1", "6005"]
 
 [[language]]
@@ -473,7 +473,7 @@ open the Godot editor and navigate here:
 
 ```toml
 [language-server.godot]
-command = "ncat" 
+command = "ncat"
 args = [ "127.0.0.1", "6008"]
 
 [[language]]
@@ -593,7 +593,7 @@ npm i -g vscode-langservers-extracted
 
 https://github.com/kristoff-it/superhtml
 
-- Download from https://github.com/kristoff-it/superhtml/releases 
+- Download from https://github.com/kristoff-it/superhtml/releases
 - Extract the superhtml executable
 - chmod +x superhtml
 - add it to your $PATH
@@ -759,13 +759,26 @@ npm install -g lean-language-server
 
 ## Lua
 
-Binaries are available from:
+### LuaLS
+Binaries:
 https://github.com/LuaLS/lua-language-server/releases
 
-`mac`
-
+`mac`:
 ```sh
 brew install lua-language-server
+```
+
+### EmmyLua Analyzer
+https://github.com/EmmyLuaLs/emmylua-analyzer-rust
+
+[Made by one of the maintainers of LuaLS](https://github.com/LuaLS/lua-language-server/issues/3017)
+
+```toml
+[language-server.emmylua]
+command = "emmylua_ls"
+[[language]]
+name = "lua"
+language-servers = ["emmylua"]
 ```
 
 ## Markdoc
@@ -828,7 +841,7 @@ so adding words to the config is the best workaround.
 
 > [!important]
 > `ltex-ls` has not been updated in a while, but there is a new fork with bug fixes and new features to try here: https://github.com/ltex-plus/ltex-ls-plus. If your build of Helix is before 16th Dec 24 you need to add:
-> 
+>
 > ```toml
 > [language-server]
 > ltex-ls-plus = { command = "ltex-ls-plus" }
@@ -1396,7 +1409,7 @@ You may also wish to enable all features, as it will allow you to use rust-analy
 ```toml
 [language-server.rust-analyzer.config.cargo]
 features = "all"
-``` 
+```
 
 See [docs](https://rust-analyzer.github.io/manual.html) for extra settings.
 Everything under the rust-analyzer key goes under
@@ -1490,7 +1503,7 @@ You can install Solargraph via gem install.
 ```sh
 gem install --user-install solargraph
 ```
-or 
+or
 
 ### Ruby-lsp
 
