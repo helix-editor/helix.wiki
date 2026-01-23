@@ -845,6 +845,7 @@ so adding words to the config is the best workaround.
 > ```toml
 > [language-server]
 > ltex-ls-plus = { command = "ltex-ls-plus" }
+> ```
 
 ### `markdown-oxide`
 
