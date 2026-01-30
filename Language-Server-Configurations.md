@@ -925,26 +925,24 @@ nimble install nimlangserver
 
 ## Nix
 
-The default language server is `nil` since the 2022-12 release.
-
-https://github.com/oxalica/nil
+Choose from two language servers: [`nil`](https://github.com/oxalica/nil) or [`nixd`](https://github.com/nix-community/nixd)
 
 This program is available in [NixOS/nixpkgs](https://github.com/NixOS/nixpkgs)
-under attribute `nil`, and is regularly updated.
+under attribute `nil` (or `nixd`), and is regularly updated.
 
 - If you use `nix-env`, run `nix-env -iA nixpkgs.nil`
 - If you use `nix profile`, run `nix profile install nixpkgs#nil`
 - Check out the GitHub repository for additional options
 
-The formatter `nixpkgs-fmt` is not included and can be installed with
-`nix-env -iA nixpkgs.nixpkgs-fmt`
+The formatter `nixfmt` is not included and can be installed with
+`nix-env -iA nixpkgs.nixfmt`
 
 To set up the formatter, set the following in your `languages.toml` :
 
 ```toml
 [[language]]
 name = "nix"
-formatter = { command = "nixpkgs-fmt" }
+formatter = { command = "nixfmt" }
 ```
 
 To use the previous default language server, check out
