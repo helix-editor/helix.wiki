@@ -377,6 +377,32 @@ https://github.com/nikeee/dot-language-server
 npm i -g dot-language-server
 ```
 
+## Drools
+
+Update your `languages.toml` file:
+```toml
+[language-server.drools-lsp]
+command = "drools-lsp"
+
+[[language]]
+name = "drools"
+scope = "source.drools"
+file-types = ["drl"]
+roots = ["pom.xml", ".git"]
+grammar = "drools"
+comment-tokens = "//"
+language-servers = [ "drools-lsp" ]
+formatter = { command = "drools-fmt" }
+
+[[grammar]]
+name = "drools"
+source = { git = "https://github.com/iByteABit256/tree-sitter-drools", rev = "f1404d2a3974dfcfd4193246e763edeeb4b399c1" }
+```
+
+To install the formatter, go to [drools-formatter](https://github.com/iByteABit256/drools-formatter) and either install the latest `drools-fmt` from release assets, or clone the repository and follow the instructions to build it from source, then add the binary to your PATH.
+
+To install the LSP, go to [drools-lsp-helix](https://github.com/iByteABit256/drools-lsp-helix) and follow the installation instructions.
+
 ## Eiffel
 
 https://github.com/alschena/eiffel-tools.git
