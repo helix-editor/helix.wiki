@@ -2,108 +2,35 @@
 
 NOTE: Unlike vim, `f`, `F`, `t` and `T` are not confined to the current line.
 
-delete a word:
-* vim: `dw`
-* helix: `wd`
+## Common actions
 
-change a word:
-* vim: `cw`
-* helix: `ec` or `wc` (includes the whitespace after the word)
+Action | Vim | Helix | Explanation
+---|---|---|---
+Delete a word | `dw` | `wd`
+Change a word | `cw` | `ec` or `wc` (includes the whitespace after the word)
+Delete a character |  `x` | `d` or `;d` (`;` reduces the selection to a single char)
+Copy a line | `yy` | `Xy` (`X` extends all selections to whole lines)
+Global replace |`:%s/word/replacement/g<ret>` | `%sword<ret>creplacement<esc>` | `%` selects the entire buffer, `s` opens a prompt for a regex, `<ret>` validates the regex and reduces the selection to each match (hence, all occurrences of word are selected). `c` deletes the selection contents and enter insert mode, replacement is typed and then `<esc>` goes back to normal mode.
+Go to first line | `gg` | `gg`
+Go to last line | `G` | `ge`
+Go to line start | `0` | `gh`
+Go to line first non-blank character | `^` | `gs`
+Go to line end | `$` | `gl`
+Delete to line end | `D` | `vgld` or `t<ret>d` | Note: `v` is used along with `gl` (go to line end), because [`gl` does not select text](https://github.com/helix-editor/helix/issues/1630).<br>`t<ret>` selects "'til" the newline represented by `<ret>`.
+Delete entire line | `dd` | `xd` | Note: `x` selects the entire line under the cursor
+Jump to matching bracket | `%` | `mm`
+Auto complete | `C-p` | `C-x`
+Comment lines | `gc` | `Space-c`
+Hard-wrap lines (e.g. for comments) | `gq` | `:reflow`
+Search for the word under the cursor | `*` | `A-o*n` (if there's a tree-sitter grammar or LSP) or `be*n` | If there's a grammar or LSP, `A-o` expands selection to the parent syntax node (which would be the word in our case). Then `*` uses the current selection as the search pattern, and `n` goes to the next occurrence. `b` selects to the beginning of the word, and `e` selects to the end of the word, effectively selecting the whole word.
+Block selection | `C-v`, then expand your selection vertically and horizontally | There's no "block selection" mode, so instead you'd use multiple cursors. Expand your block selection vertically by adding new cursors on the line below with `C`, and horizontally using standard movements
+Search "foo" and replace with "bar" in the current selection | `:s/foo/bar/g<ret>` | `sfoo<ret>cbar<esc>,` | `s` will open a prompt in the command line for a regex, and select all matches inside the selection (effectively adding a new cursor on each match). Pressing enter will then finalise this step, and allow the `c` to change the selections to "bar". When done, go back to normal mode with `<esc>`, and keep only the primary selection with `,` (remove all the additional cursors).
+Select the whole file | `ggVG` | `%`
+Reload a file from disk | `:e<ret>` | `:reload<ret>` (or `:reload-all<ret>` to reload all the buffers)
+Run shell command | `:!command` | `:sh command` (or `!command` to insert its output into the buffer)
+Setting a bookmark (bookmarking a location) | `ma` to set bookmark with name a. Use `` `a `` to go back to this bookmarked location. | There are no named bookmarks, but you can save a location in the jumplist with `C-s`, then jump back to that location by opening the jumplist picker with `<space>-j`, or back in the jumplist with `C-o` and forward with `C-i`
 
-delete a character:
-* vim: `x`
-* helix: `d` or `;d` (`;` reduces the selection to a single char)
-
-copy a line:
-* vim: `yy`
-* helix: `Xy` (`X` extends all selections to whole lines)
-
-global replace:
-* vim: `:%s/word/replacement/g<ret>`
-* helix: `%sword<ret>creplacement<esc>`
-
-Explanation: `%` selects the entire buffer, `s` opens a prompt for a regex, `<ret>` validates the regex and reduces the selection to each match (hence, all occurrences of word are selected). `c` deletes the selection contents and enter insert mode, replacement is typed and then `<esc>` goes back to normal mode.
-
-go to first line:
-* vim: `gg`
-* helix: `gg`
-
-go to last line:
-* vim: `G`
-* helix: `ge`
-
-go to line start:
-* vim: `0`
-* helix: `gh`
-
-go to line first non-blank character:
-* vim: `^`
-* helix: `gs`
-
-go to line end:
-* vim: `$`
-* helix: `gl`
-
-delete to line end:
-* vim: `D`
-* helix: `vgld` or `t<ret>d`
-
-Note: `v` is used along with `gl` (go to line end), because [`gl` does not select text](https://github.com/helix-editor/helix/issues/1630).
-`t<ret>` selects "'til" the newline represented by `<ret>`.
-
-delete entire line:
-* vim: `dd`
-* helix: `xd`
-
-Note: `x` selects the entire line under the cursor
-
-jump to matching bracket:
-* vim: `%`
-* helix: `mm`
-
-auto complete:
-* vim: `C-p`
-* helix: `C-x`
-
-comment lines:
-* vim: `gc`
-* helix: `Space-c`
-
-hard-wrap lines (often comments):
-* vim: `gq`
-* helix: `:reflow`
-
-search for the word under the cursor:
-* vim: `*`
-* helix: `A-o*n` (if there's a tree-sitter grammar or LSP) or `be*n`
-
-Explanation: if there's a grammar or LSP, `A-o` expands selection to the parent syntax node (which would be the word in our case). Then `*` uses the current selection as the search pattern, and `n` goes to the next occurrence. `b` selects to the beginning of the word, and `e` selects to the end of the word, effectively selecting the whole word.
-
-block selection:
-* vim: `C-v`, then expand your selection vertically and horizontally
-* helix: There's no "block selection" mode, so instead you'd use multiple cursors. Expand your block selection vertically by adding new cursors on the line below with `C`, and horizontally using standard movements
-
-search "foo" and replace with "bar" in the current selection:
-* vim: `:s/foo/bar/g<ret>`
-* helix: `sfoo<ret>cbar<esc>,`
-
-Explanation: `s` will open a prompt in the command line for a regex, and select all matches inside the selection (effectively adding a new cursor on each match). Pressing enter will then finalise this step, and allow the `c` to change the selections to "bar". When done, go back to normal mode with `<esc>`, and keep only the primary selection with `,` (remove all the additional cursors).
-
-select the whole file:
-* vim: `ggVG`
-* helix: `%`
-
-reload a file from disk:
-* vim: `:e<ret>`
-* helix: `:reload<ret>` (or `:reload-all<ret>` to reload all the buffers)
-
-run shell command:
-* vim: `:!command`
-* helix: `:sh command` (or `!command` to insert its output into the buffer)
-
-setting a bookmark (bookmarking a location):
-* vim: `ma` to set bookmark with name a. Use `` `a `` to go back to this bookmarked location.
-* helix: there are no named bookmarks, but you can save a location in the jumplist with `C-s`, then jump back to that location by opening the jumplist picker with `<space>-j`, or back in the jumplist with `C-o` and forward with `C-i`
+## Other
 
 Helix allows [some limited movement in `insert` mode](https://docs.helix-editor.com/keymap.html#insert-mode) without switching to `normal` mode.
 
