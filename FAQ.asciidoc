@@ -108,7 +108,7 @@ You can use `:log-open` to open the log in Helix.
 |===
 | Platform | Location
 | Mac OS/Linux
-| `~/.cache/helix/helix.log` 
+| `~/.cache/helix/helix.log`
 | Windows
 | `C:\Users\\____\AppData\Local\helix\helix.log`
 |===
@@ -149,13 +149,16 @@ Releases don't have exact timelines. The maintainers aim for a few releases per 
 
 ==== Is a Vi/Vim keymap planned?
 
-We are not interested in supporting alternative paradigms. The core of Helix's editing is based on `Selection -> Action`, and it would require extensive changes to create a true Vi/Vim keymap. However, there is a third-party keymap: https://github.com/LGUG2Z/helix-vim
+We are not interested in supporting alternative paradigms. The core of Helix's editing is based on `Selection -> Action`, and it would require extensive changes to create a true Vi/Vim keymap. However, there is a:
+
+* third-party keymap: https://github.com/LGUG2Z/helix-vim
+* soft fork: https://github.com/usagi-flow/evil-helix
 
 ==== Can the `j`/`k` bindings be changed to ignore soft wrapping when using a count like `3j`
 
 `j` and `k` are intentionally mapped to *visual* vertical movement. This is a more intuitive default that makes working with heavily soft-wrapped text (like this Markdown document) much easier. **Textual** vertical movement is bound to `gk` and `gj`. So you can use `3gj` and `3gk` instead of `3j` and `3k` to jump to a relative line number.
 
-These commands are intentionally separate (with no special casing for `count != 0`) as they represent the fundamental vertical movement primitives. All other vertical movement behavior can be created by combining these commands using conditions. For example: 
+These commands are intentionally separate (with no special casing for `count != 0`) as they represent the fundamental vertical movement primitives. All other vertical movement behavior can be created by combining these commands using conditions. For example:
 
 ``` scheme
 (if (!= count 0) (move_line_up count) (move_vertical_line_up 0))
@@ -172,7 +175,7 @@ In the case of an empty line, the entire line is already selected (since there i
 The intention is to use selections interactively so you would not press x in this case because the line is already selected.
 For example, if you wanted to delete an empty line you would just press `d`.
 
-In cases where you always want to extend the selection to the line bounds and never want to extend to the next line you can use `X`. For example, if you want a key combination to blindly mash to delete a line that would be `Xd`. 
+In cases where you always want to extend the selection to the line bounds and never want to extend to the next line you can use `X`. For example, if you want a key combination to blindly mash to delete a line that would be `Xd`.
 
 
 ==== How do I build or run code from within Helix?
