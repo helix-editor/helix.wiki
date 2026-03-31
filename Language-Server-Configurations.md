@@ -823,9 +823,7 @@ npm install -g @markdoc/language-server
 
 ### Marksman
 
-The primary default language server is [Marksman](https://github.com/artempyanykh/marksman)
-
-Binaries are available from [here](https://github.com/artempyanykh/marksman/releases)
+The default language server is [Marksman](https://github.com/artempyanykh/marksman), binaries are available from [here](https://github.com/artempyanykh/marksman/releases)
 
 macOS and Linux:
 ```sh
@@ -843,8 +841,7 @@ scoop install marksman
 
 ### ltex-ls-plus
 
-As an alternative you can use `ltex-ls-plus` which provides grammar and spelling
-errors in markup documents: https://github.com/ltex-plus/ltex-ls-plus
+`ltex-ls-plus` provides grammar and spell checking in markup documents including BibTEX, ConTEXt, Git commit messages, LATEX, Markdown, MDX, Typst, AsciiDoc, Org, Neorg, Quarto, reStructuredText, R Markdown, R Sweave, XHTML. https://github.com/ltex-plus/ltex-ls-plus
 
 ```toml
 [[language]]
@@ -855,7 +852,7 @@ language-servers = [ "marksman", "ltex-ls-plus" ]
 Additional configuration settings can be added, for example:
 
 - Lower the log level to prevent spamming Helix's log
-- Change the diagnostic level to warning so errors are not all anxiety inducing red
+- Change the diagnostic level to `warning` so errors are not all anxiety inducing red
 - Disable the profanity rules and add the word `builtin` to two dictionaries:
 
 ```toml
@@ -870,7 +867,7 @@ Currently,
 [the ability to add to your user dictionary while running Helix is not supported](https://github.com/ltex-plus/ltex-ls-plus/issues/95),
 so adding words to the config is the best workaround.
 
-### `markdown-oxide`
+### markdown-oxide
 
 An alternative to `marksman` that provides support for advanced markdown PKM
 systems in your favorite text editor. It features complete compatibility with
