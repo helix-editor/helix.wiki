@@ -841,37 +841,34 @@ Windows:
 scoop install marksman
 ```
 
-### ltex-ls
+### ltex-ls-plus
 
-As an alternative you can use `ltex-ls` which provides grammar and spelling
-errors in markup documents: https://valentjn.github.io/ltex/
+As an alternative you can use `ltex-ls-plus` which provides grammar and spelling
+errors in markup documents: https://github.com/ltex-plus/ltex-ls-plus
 
 ```toml
 [[language]]
 name = "markdown"
-language-servers = [ "marksman", "ltex-ls" ]
+language-servers = [ "marksman", "ltex-ls-plus" ]
 ```
 
-Additional configuration settings can be added, for example to disable the
-profanity rules and add the word `builtin` to two dictionaries:
+Additional configuration settings can be added, for example:
+
+- Lower the log level to prevent spamming Helix's log
+- Change the diagnostic level to warning so errors are not all anxiety inducing red
+- Disable the profanity rules and add the word `builtin` to two dictionaries:
 
 ```toml
-[language-server.ltex-ls.config]
+[language-server.ltex-ls-plus.config]
+ltex.ltex-ls.logLevel = "warning"
+ltex.diagnosticSeverity = "warning"
 ltex.disabledRules = { "en-US" = ["PROFANITY"], "en-GB" = ["PROFANITY"] }
 ltex.dictionary = { "en-US" = ["builtin"], "en-GB" = ["builtin"] }
 ```
 
 Currently,
-[the ability to add to your user dictionary while running Helix is not supported](https://github.com/valentjn/ltex-ls/issues/231),
+[the ability to add to your user dictionary while running Helix is not supported](https://github.com/ltex-plus/ltex-ls-plus/issues/95),
 so adding words to the config is the best workaround.
-
-> [!important]
-> `ltex-ls` has not been updated in a while, but there is a new fork with bug fixes and new features to try here: https://github.com/ltex-plus/ltex-ls-plus. If your build of Helix is before 16th Dec 24 you need to add:
->
-> ```toml
-> [language-server]
-> ltex-ls-plus = { command = "ltex-ls-plus" }
-> ```
 
 ### `markdown-oxide`
 
