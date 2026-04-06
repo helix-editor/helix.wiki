@@ -631,6 +631,20 @@ If not using RuboCop via Bundler, you can modify the `formatter` command accordi
 formatter = { command = "rubocop", args = ["--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
 ```
 
+Also worth a try:
+
+```toml
+[[language]]
+name = "ruby"
+formatter = { command = "rubocop", args = ["--stdin", "foo.rb", "-a", "--stderr", "--fail-level", "fatal"] }
+auto-format = true
+
+
+[[language-server.solargraph.config]]
+diagnostics = true
+formatting = false
+```
+
 # Rust
 
 ## dioxus fmt
