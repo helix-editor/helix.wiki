@@ -590,6 +590,29 @@ https://github.com/graphql/graphiql/blob/main/packages/graphql-language-service-
 npm i -g graphql-language-service-cli
 ```
 
+## Groovy
+https://github.com/GroovyLanguageServer/groovy-language-server
+
+Clone the repo then build
+
+```sh
+./gradlew build
+```
+
+Example configuration in `languages.toml`
+```toml
+[[language]]
+name = "groovy"
+scope = "source.groovy"
+file-types = ["groovy", "gradle", "Jenkinsfile"]
+language-servers = ["groovyls"]
+
+[language-server.groovyls]
+command = "java"
+args = ["-jar", "path_to_groovy-language-server-all.jar"]
+
+``` 
+
 ## Haskell
 
 Haskell Language Server.
