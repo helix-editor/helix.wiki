@@ -1597,6 +1597,25 @@ the `typescript-svelte-plugin`
 Further information on `js` and `ts` integration for svelte can be found
 [here](https://github.com/sveltejs/language-tools/tree/master/packages/typescript-plugin).
 
+## SVG
+
+OXVG is a language server for linting and formatting SVG. Follow the [installation guide](https://github.com/noahbald/oxvg#building) and [linting setup](https://github.com/noahbald/oxvg/wiki/Linter).
+
+```toml
+[[language]]
+name = "svg"
+scope = "source.svg"
+file-types = ["svg"]
+grammar = "xml"
+language-servers = ["oxvg"]
+formatter = { command = "oxvg", args = ["format"] }
+auto-format = true
+
+[language-server.oxvg]
+command = "oxvg"
+args = ["lint", "serve"]
+```
+
 ## Swift
 
 A language server for Swift, formatting provided via swift-format
