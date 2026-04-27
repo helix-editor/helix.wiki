@@ -9,7 +9,7 @@ Helix requires a fairly modern terminal for things like [truecolor support](http
 |[Rio]      | ✅           | ✅              | ✅               | ✅                  | ✅ (with config)           |
 |[Windows Terminal] | ✅   | ✅ [(borked)](https://github.com/crossterm-rs/crossterm/issues/737)      | ✅               | ✅ | ✅ |
 | [iTerm2]  | ✅           | ✅              | ✅               | ✅                  | ✅ |
-| [Warp]    | ✅           | ✅              | ✅               | ❌                  | ❌ ([warpdotdev/Warp#2528](https://github.com/warpdotdev/Warp/issues/2528))    |
+| [Warp]    | ✅           | ✅              | ✅               | ❌                  | ✅ |
 | [GNOME Terminal] | ✅    | ✅              | ✅               | ✅                  | ❌ ([vte#2601](https://gitlab.gnome.org/GNOME/vte/-/issues/2601))                        |
 |[Ghostty]    | ✅           | ✅              | ✅               | ✅                  | ✅                         |
 ## 
