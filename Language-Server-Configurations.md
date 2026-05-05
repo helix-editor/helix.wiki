@@ -1825,6 +1825,16 @@ rules and high compatibility with existing tools like Prettier.
 npm install --save-dev --save-exact @biomejs/biome
 ```
 
+Example config:
+
+```toml
+[language-server.biome.config.biome]
+experimental.rename = true
+
+[language-server.biome.config.biome.inlineConfig]
+linter.rules.suspicious.noConsole = "off"
+```
+
 Follow the official instructions on
 [how to configure Biome for Helix](https://biomejs.dev/guides/editors/third-party-extensions/#helix).
 
