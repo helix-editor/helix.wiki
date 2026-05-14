@@ -63,6 +63,21 @@ C-r = [
 ]
 ```
 
+For an improved experience with scooter, use the following wrapper script as `scooterhx %{selection}` instead of `scooter --no-stdin`. 
+
+```bash
+#!/usr/bin/env bash
+printf "\x1b[?2004l" > /dev/tty
+args=()
+if [[ -n "$1" ]]; then
+  args+=(--search-text "$1")
+fi
+scooter --no-stdin "${args[@]}" >/dev/tty
+code=$?
+printf "\x1b[?1049h\x1b[?2004h" >/dev/tty
+exit $code
+```
+
 
 ## Remap Caps Lock to Escape
 
