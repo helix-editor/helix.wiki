@@ -136,6 +136,8 @@ npm i -g "awk-language-server@>=0.5.2"
 
 ## Bash
 
+### bash-language-server
+
 Language server for Bash, written using tree-sitter in TypeScript.
 
 https://github.com/mads-hartmann/bash-language-server
@@ -152,6 +154,35 @@ Note that `bash-language-server` has external dependencies for certain features!
 | ------- | ------ |
 | Diagnostics | `shellcheck` |
 | Formatting | `shfmt` |
+
+
+### bashls
+
+Language server for Bash, written in Rust.
+
+Install via Cargo:
+
+```sh
+cargo install bashls
+```
+
+Configure in languages.toml:
+```toml
+[[language]]
+name = "bash"
+language-servers = ["bashls"]
+
+[language-server.bashls]
+command = "bashls"
+```
+
+Note that `bashls` has external dependencies for certain features!
+
+| Feature | Binary |
+| ------- | ------ |
+| Diagnostics | `shellcheck` |
+| Formatting | `shfmt` |
+
 
 ## Bass
 
