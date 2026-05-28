@@ -160,6 +160,8 @@ Note that `bash-language-server` has external dependencies for certain features!
 
 Language server for Bash, written in Rust.
 
+https://github.com/k8s-1/bashls
+
 Install via Cargo:
 
 ```sh
