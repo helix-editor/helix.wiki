@@ -280,6 +280,20 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 ```
 
+## Oxfmt
+
+```toml
+[[language]]
+name = "html"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.html"] }
+auto-format = true
+
+[[language]]
+name = "css"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.css"] }
+auto-format = true
+```
+
 # Java
 
 ## google-java-format
@@ -401,6 +415,30 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 ```
 
+### Oxfmt
+
+```toml
+[[language]]
+name = "javascript"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.js"] }
+auto-format = true
+
+[[language]]
+name = "typescript"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.ts"] }
+auto-format = true
+
+[[language]]
+name = "jsx"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.jsx"] }
+auto-format = true
+
+[[language]]
+name = "tsx"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.tsx"] }
+auto-format = true
+```
+
 # JSON and JSONC
 
 ## Deno
@@ -456,6 +494,20 @@ auto-format = true
 [[language]]
 name = "jsonc"
 formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.jsonc"] }
+auto-format = true
+```
+
+## Oxfmt
+
+```toml
+[[language]]
+name = "json"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.json"] }
+auto-format = true
+
+[[language]]
+name = "jsonc"
+formatter = { command = 'pnpm', args = ["exec", "oxfmt", "--stdin-filepath=buffer.jsonc"] }
 auto-format = true
 ```
 
