@@ -415,7 +415,7 @@ formatter = { command = 'biome', args = ["format", "--stdin-file-path", "buffer.
 auto-format = true
 ```
 
-### Oxfmt
+## Oxfmt
 
 ```toml
 [[language]]
