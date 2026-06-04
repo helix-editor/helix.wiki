@@ -1912,7 +1912,7 @@ language-servers = [
 ]
 ```
 
-3. [Install ESL](https://eslint.org/docs/latest/use/getting-started)
+3. [Install ESLint](https://eslint.org/docs/latest/use/getting-started)
 
 ## TypeSpec
 
