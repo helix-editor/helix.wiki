@@ -91,11 +91,17 @@ You can use [`keyd`](https://github.com/rvaiya/keyd), which is a modern alternat
 
 1. Install `keyd` using your system's package manager
 
-1. Start the `keyd` daemon:
+1. Enable the `keyd` daemon:
 
    ```sh
    sudo systemctl enable keyd
    ```
+
+1. Acitvate the `keyd` daemon:
+
+   ```sh
+   sudo systemctl start keyd
+
 
 1. Place the following in `/etc/keyd/default.conf`
 
