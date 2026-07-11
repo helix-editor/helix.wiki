@@ -101,7 +101,7 @@ You can use [`keyd`](https://github.com/rvaiya/keyd), which is a modern alternat
 
    ```sh
    sudo systemctl start keyd
-
+   ```
 
 1. Place the following in `/etc/keyd/default.conf`
 
