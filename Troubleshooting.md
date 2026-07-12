@@ -93,7 +93,7 @@ set-option -sa terminal-overrides ",xterm*:Tc"
 
 ## `(` and `)` does not cycle the selections
 
-Some themes do not highlight the primary and secondary selections differently and so you will not see a visible difference. Collapsing the selections with `,` or using a theme that highlights them differently will reveal that the selections are being cycled.
+Some themes (including the default) do not highlight the primary and secondary selections differently and so you will not see a visible difference. Collapsing the selections with `,` or using a theme that highlights them differently will reveal that the selections are being cycled.
 
 ## `Alt-*` key combinations do not work on MacOS iTerm2
 
