@@ -147,6 +147,12 @@ As of February 2024, this is being worked on in https://github.com/helix-editor/
 
 Releases don't have exact timelines. The maintainers aim for a few releases per year and cut a release when they feel that enough changes have collected in master and the branch has stabilized.
 
+If you want the latest revision ("nightly"), you must https://docs.helix-editor.com/master/building-from-source.html[build from source].
+
+If you want to be _ahead_ of the latest revision (try out non-merged PRs and patches), you can `gh pr checkout` (see `git remote add`) branches from forks, or `git switch` to an upstream branch.
+
+If you don't want to manually choose PRs, or don't want the burden of resolving merge-conflicts (`git rebase`, `git cherry-pick`, etc.), or you just want pre-built executables, you can download assets from this repo: https://github.com/gj1118/helix
+
 ==== Is a Vi/Vim keymap planned?
 
 We are not interested in supporting alternative paradigms. The core of Helix's editing is based on `Selection -> Action`, and it would require extensive changes to create a true Vi/Vim keymap. However, there is a:
