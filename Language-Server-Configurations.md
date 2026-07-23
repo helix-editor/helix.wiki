@@ -401,6 +401,19 @@ https://github.com/microsoft/compose-language-service
 ```sh
 npm install -g @microsoft/compose-language-service
 ```
+It is configured this way, to be picked up by helix:
+```toml
+[language-server.docker-compose]
+command = "docker-compose-langserver"
+args = ["--stdio"]
+
+[[language]]
+name = "yaml"
+language-servers = ["docker-compose"]
+scope = "source.yml"
+file-types = ["yml", "yaml"]
+grammar = "yaml"
+```
 
 ## dot Graphviz
 
