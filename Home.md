@@ -9,5 +9,4 @@ Official resources:
 
 Community resources:
 - Subreddit: https://www.reddit.com/r/HelixEditor/
-- Helix Golf (with daily challenges): https://keygli.de/
 - Helix Golf (11 examples): https://nik-rev.github.io/helix-golf/
