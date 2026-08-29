@@ -1064,6 +1064,25 @@ You can download it from its
 $ go install github.com/kitagry/regols@latest
 ```
 
+## Pascal
+
+https://github.com/genericptr/pascal-language-server
+
+Also needs Lazarus installed, as it relies on [CodeTools](https://wiki.lazarus.freepascal.org/Codetools) as a backend.
+
+You may need to update the paths specified in the environment variables to work with your system.
+
+```toml
+[language-server.pasls]
+command = "pasls"
+environment = { "FPCDIR" = "/usr/lib/fpc/src", "LAZARUSDIR" = "/usr/lib/lazarus", "FP" = "/usr/lib/fpc" }
+file-types = ["pp", "pas"]
+
+[[language]]
+name = "pascal"
+language-servers = [ "pasls" ]
+```
+
 ## Perl
 
 https://github.com/bscan/PerlNavigator
