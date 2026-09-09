@@ -17,7 +17,7 @@ Go to line start | `0` | `gh`
 Go to line first non-blank character | `^` | `gs`
 Go to line end | `$` | `gl`
 Delete to line end | `D` | `vgld` or `t<ret>d` | Note: `v` is used along with `gl` (go to line end), because [`gl` does not select text](https://github.com/helix-editor/helix/issues/1630).<br>`t<ret>` selects "'til" the newline represented by `<ret>`.
-Delete entire line | `dd` | `xd` | Note: `x` selects the entire line under the cursor
+Delete entire line | `dd` | `Xd` | Note: `X` selects the entire line under the cursor
 Jump to matching bracket | `%` | `mm`
 Auto complete | `C-p` | `C-x`
 Comment lines | `gc` | `Space-c`
