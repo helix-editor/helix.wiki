@@ -1853,8 +1853,9 @@ https://github.com/typescript-language-server/typescript-language-server
 installed via `npm`:
 
 ```sh
-npm install -g typescript typescript-language-server
+npm install -g typescript@6 typescript-language-server
 ```
+`typescript-language-server` is not compatible with TypeScript 7, so make sure to install TypeScript 6 instead.
 
 To configure type language server, add a
 [`tsconfig.json`](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html)
