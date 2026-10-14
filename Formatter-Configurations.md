@@ -210,7 +210,7 @@ Fourmolu is a formatter for Haskell source code. It is a fork of Ormolu, with th
 ```toml
 [[language]]
 name = "haskell"
-formatter = { command = "zsh", args = ["-c", "fourmolu --stdin-input-file $(pwd)" ] }
+formatter = { command = "bash", args = ["-c", "fourmolu --stdin-input-file \"$(pwd)\"" ] }
 auto-format = true
 ```
 
