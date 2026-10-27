@@ -700,6 +700,27 @@ language-servers = [{ name = "superhtml", except-features = ["format"] }, "vscod
 auto-format = true
 ```
 
+### html-class-lsp
+
+https://github.com/gobijan/html-class-lsp
+
+Completes CSS class names in `class` attributes from the stylesheets the page loads, jumps to their definitions and warns about classes nothing defines.
+
+```sh
+go install github.com/gobijan/html-class-lsp@latest
+```
+
+Until it's one of the default HTML servers (helix-editor/helix#16420), add it yourself:
+
+```toml
+[language-server.html-class-lsp]
+command = "html-class-lsp"
+
+[[language]]
+name = "html"
+language-servers = ["vscode-html-language-server", "superhtml", "html-class-lsp"]
+```
+
 ## Java
 
 https://github.com/eclipse/eclipse.jdt.ls
