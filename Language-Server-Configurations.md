@@ -953,9 +953,21 @@ ltex.disabledRules = { "en-US" = ["PROFANITY"], "en-GB" = ["PROFANITY"] }
 ltex.dictionary = { "en-US" = ["builtin"], "en-GB" = ["builtin"] }
 ```
 
-Currently,
-[the ability to add to your user dictionary while running Helix is not supported](https://github.com/ltex-plus/ltex-ls-plus/issues/95),
-so adding words to the config is the best workaround.
+Since `19.0.0`, you can configure your dictionary to live on your local machine and add to it via a code action. Here is a sample setup:
+
+```toml
+[language-server.ltex-ls-plus.config.ltex]
+externalFiles.managedByEditor = false
+[language-server.ltex-ls-plus.config.ltex.dictionary]
+"en-US" = [":~/.config/ltex/ltex.dictionary.en-US.txt"]
+"en-GB" = [":~/.config/ltex/ltex.dictionary.en-GB.txt"]
+[language-server.ltex-ls-plus.config.ltex.disabledRules]
+"en-US" = [":~/.config/ltex/ltex.disabledRules.en-US.txt"]
+"en-GB" = [":~/.config/ltex/ltex.disabledRules.en-GB.txt"]
+[language-server.ltex-ls-plus.config.ltex.hiddenFalsePositives]
+"en-US" = [":~/.config/ltex/ltex.hiddenFalsePositives.en-US.txt"]
+"en-GB" = [":~/.config/ltex/ltex.hiddenFalsePositives.en-GB.txt"]
+```
 
 ### markdown-oxide
 
