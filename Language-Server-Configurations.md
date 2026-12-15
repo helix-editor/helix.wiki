@@ -1992,11 +1992,9 @@ npm install -g @typespec/compiler
 
 ## Typst
 
-<https://github.com/uben0/tree-sitter-typst/>
+<https://github.com/Myriad-Dreamin/tinymist>
 
-```sh
-cargo install --git https://github.com/nvarner/typst-lsp typst-lsp
-```
+`tinymist` is supported out of the box, make sure it is in `path`
 
 ## Uiua
 
